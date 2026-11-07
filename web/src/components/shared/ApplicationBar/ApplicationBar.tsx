@@ -96,6 +96,9 @@ const ApplicationBar = () => {
       case "about":
         navigate(localizedPath(routes.about));
         break;
+      case "blog":
+        navigate(localizedPath(routes.blog));
+        break;
       case "compliance-finma":
         navigate(localizedPath(routes.compliance.finma));
         break;

@@ -592,5 +592,14 @@
     "subscriptionEnd": "Ihr Abonnement endet am <b>{{date}}</b>.",
     "goToProfile": "Zum Profil",
     "createPlanProjects": "{{plan}}-Projekte erstellen"
+  },
+  "blog": {
+    "pageTitle": "Blog",
+    "seoDescription": "Forschung, Leitfäden und News zum Testen und Bewerten von KI-Agenten in Banken und Finanzwesen.",
+    "title": "Aus dem Blog",
+    "subtitle": "Forschung und Leitfäden zu Risiko, Tests und Compliance von KI-Agenten im Finanzwesen.",
+    "ctaTitle": "Wie robust ist Ihr KI-Agent?",
+    "ctaBody": "Buchen Sie eine Demo und erhalten Sie ein unabhängiges Verhaltens-Risikorating für Ihren Agenten.",
+    "ctaButton": "Demo buchen"
   }
 }

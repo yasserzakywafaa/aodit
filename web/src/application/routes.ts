@@ -26,6 +26,7 @@ const publicPages = {
   about: "about-us",
   pricing: "pricing",
   contact: "contact",
+  blog: "blog",
   privacyPolicy: "privacy-policy",
   termsAndConditions: "terms-and-conditions",
   dataProcessingAgreement: "data-processing-agreement",
@@ -49,6 +50,8 @@ export const routes = {
   ...publicPages,
   compliance: complianceSegments,
   landingPages: landingPagesRoutes,
+  /** One blog post (a segment, like the public pages): localizedPath(routes.blogPost(slug)). */
+  blogPost: (slug: string) => `blog/${slug}`,
   auth: {
     login: "/login",
     register: "/register",
@@ -126,6 +129,7 @@ export const INDEXABLE_SEGMENTS: PublicPageSegment[] = [
   routes.compliance.finma,
   routes.compliance.euAiAct,
   routes.contact,
+  routes.blog,
   ...landingPageSegments,
 ];
 

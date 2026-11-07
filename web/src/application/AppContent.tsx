@@ -50,6 +50,13 @@ const IndustriesHubPage = lazy(
   () => import("../Pages/Industries/IndustriesHub"),
 );
 
+const BlogIndexPage = lazy(() =>
+  import("../Pages/Blog").then((blog) => ({ default: blog.BlogIndexPage })),
+);
+const BlogPostPage = lazy(() =>
+  import("../Pages/Blog").then((blog) => ({ default: blog.BlogPostPage })),
+);
+
 const LoginPage = lazy(() => import("../Pages/Login"));
 const RegisterPage = lazy(() => import("../Pages/Register"));
 
@@ -297,6 +304,11 @@ const AppContent = () => {
                 />
                 <Route path={routes.pricing} element={<PricingPage />} />
                 <Route path={routes.contact} element={<ContactPage />} />
+                <Route path={routes.blog} element={<BlogIndexPage />} />
+                <Route
+                  path={`${routes.blog}/:slug`}
+                  element={<BlogPostPage />}
+                />
                 <Route
                   path={routes.privacyPolicy}
                   element={<PrivacyPolicyPage />}

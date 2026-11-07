@@ -37,6 +37,19 @@ Then ask, for example: *"Write a 1,200-word post about … and publish it on the
 | `get_post` | One post with its body. |
 | `delete_post` | Deletes a post for good. |
 
+### GA4 reports (keys with the `ga` scope)
+
+Set the key as `name:<key>:blog+ga` in `MCP_KEYS` (the connector link stays `/mcp/<key>`). Read-only, aggregate numbers only:
+
+| Tool | What it does |
+|---|---|
+| `ga_traffic_summary` | Users and sessions, compared with the period before. |
+| `ga_top_pages` | Most viewed pages (`pathPrefix: "/en/blog"` for posts only). |
+| `ga_traffic_sources` | Channels and source / medium. |
+| `ga_key_events` | Per-day counts of the events in `GA4_KEY_EVENTS`. |
+
+Needs `GA4_PROPERTY_ID` (numeric), `GA4_SERVICE_ACCOUNT_JSON` (service account as JSON or base64, Viewer on the property) and optionally `GA4_KEY_EVENTS`. Details: server-core README.
+
 Titles not in Latin letters (e.g. Arabic) need a `slug` in Latin letters; the tool tells the AI so.
 
 ## Protection
@@ -48,6 +61,6 @@ Titles not in Latin letters (e.g. Arabic) need a `slug` in Latin letters; the to
 
 ## Where the code is
 
-- **Server: `@yasserzakywafaa/server-core` ≥ 0.7.0** (`createBlogMcp`): MCP endpoint, keys, rate limit (in MongoDB), tools, storage, checks, the Vercel rebuild and the public read API. The app adds one line: `app.use(createBlogMcp({ getDb: () => database, siteUrl: CONFIG.APP_URL }))`, plus `@modelcontextprotocol/sdk` and `zod`. See the server-core README for every option.
+- **Server: `@yasserzakywafaa/server-core` ≥ 0.8.0** (`createBlogMcp`): MCP endpoint, keys, rate limit (in MongoDB), tools, storage, checks, the Vercel rebuild and the public read API. The app adds one line: `app.use(createBlogMcp({ getDb: () => database, siteUrl: CONFIG.APP_URL }))`, plus `@modelcontextprotocol/sdk` and `zod`. See the server-core README for every option.
 - **Web: `@yasserzakywafaa/client-core` ≥ 0.10.0** (`/web/blog`, `createBlogPages`): list and post pages, Markdown rendering (tables, code, quotes, task lists). The app's only file is `web/src/Pages/Blog/index.tsx` (API and site URLs, page shell, routes); its `blog.*` keys in `page.json` replace the package's default text.
 - `web/vite.config.ts`: prerenders each post and adds it to the sitemap.

@@ -19,6 +19,9 @@ const getPublicURL = (): string => {
 
 const publicApiUrl = getPublicURL();
 
+/** Origin of the API (local, dev or prod; "" on-prem, same origin). */
+export const PUBLIC_API_URL = publicApiUrl;
+
 const END_POINTS = {
   PUBLIC_DEMO: {
     START: `${publicApiUrl}/api/v1/public/demo/start`,

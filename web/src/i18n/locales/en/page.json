@@ -592,5 +592,14 @@
     "subscriptionEnd": "Your subscription will end on <b>{{date}}</b>.",
     "goToProfile": "Go to Profile",
     "createPlanProjects": "Create {{plan}} Projects"
+  },
+  "blog": {
+    "pageTitle": "Blog",
+    "seoDescription": "Research, guides and news on testing and rating AI agents in banking and finance.",
+    "title": "From the blog",
+    "subtitle": "Research and guides on AI agent risk, testing and compliance in finance.",
+    "ctaTitle": "See how your AI agent holds up",
+    "ctaBody": "Book a demo and get an independent behavioral risk rating for your agent.",
+    "ctaButton": "Book a demo"
   }
 }

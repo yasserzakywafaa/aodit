@@ -592,5 +592,14 @@
     "subscriptionEnd": "Votre abonnement se terminera le <b>{{date}}</b>.",
     "goToProfile": "Aller au profil",
     "createPlanProjects": "Créer des projets {{plan}}"
+  },
+  "blog": {
+    "pageTitle": "Blog",
+    "seoDescription": "Recherche, guides et actualités sur le test et la notation des agents IA dans la banque et la finance.",
+    "title": "Le blog",
+    "subtitle": "Recherche et guides sur le risque, les tests et la conformité des agents IA en finance.",
+    "ctaTitle": "Votre agent IA tient-il le choc ?",
+    "ctaBody": "Réservez une démo et obtenez une notation indépendante du risque comportemental de votre agent.",
+    "ctaButton": "Réserver une démo"
   }
 }

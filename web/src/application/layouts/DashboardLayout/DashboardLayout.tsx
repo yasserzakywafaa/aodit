@@ -7,6 +7,7 @@ import {
   ExpandLess,
   ExpandMore,
   Menu as MenuIcon,
+  RssFeed as RssFeedIcon,
   People as PeopleIcon,
   PlayCircleOutlined as PlayCircleOutlineIcon,
   SmartToy as SmartToyIcon,
@@ -30,7 +31,7 @@ import { alpha, useTheme } from "@mui/material/styles";
 import Logo, { LogoComponentEnum } from "src/components/shared/Logo";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { useIsRtl } from "@yasserzakywafaa/client-core/web/i18n";
+import { useIsRtl, useLocalizedPath } from "@yasserzakywafaa/client-core/web/i18n";
 
 import DashboardBreadcrumbs from "./features/DashboardBreadcrumbs/DashboardBreadcrumbs";
 import { InstallAppModal } from "src/components/Modals/InstallAppModal/InstallAppModal";
@@ -58,6 +59,7 @@ interface DashboardMenuItem {
 const DashboardLayout = () => {
   const { t } = useTranslation("dashboard");
   const isRtl = useIsRtl();
+  const localizedPath = useLocalizedPath();
   const navigate = useNavigate();
   const location = useLocation();
   const theme = useTheme();
@@ -100,6 +102,11 @@ const DashboardLayout = () => {
       label: t("nav.agents"),
       path: routes.dashboard.agents.base,
       icon: <SmartToyIcon />,
+    },
+    {
+      label: t("nav.blog"),
+      path: localizedPath(routes.blog),
+      icon: <RssFeedIcon />,
     },
     {
       label: t("nav.admin"),

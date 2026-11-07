@@ -21,6 +21,7 @@
     "compliance": "Compliance",
     "security": "Sicherheit",
     "about": "Über uns",
+    "blog": "Blog",
     "requestEvaluation": "Bewertung anfragen",
     "demo": "Demo",
     "viewAllIndustries": "Alle Branchen anzeigen"
@@ -60,6 +61,7 @@
     "tryLiveDemo": "Live-Demo testen",
     "finmaGuidance": "FINMA-Leitlinien",
     "about": "Über uns",
+    "blog": "Blog",
     "contact": "Kontakt",
     "privacyPolicy": "Datenschutzerklärung",
     "termsAndConditions": "AGB",

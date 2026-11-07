@@ -43,6 +43,7 @@ const NAV_LINKS = [
   },
   { id: "security", labelKey: "nav.security", route: routes.security },
   { id: "about", labelKey: "nav.about", route: routes.about },
+  { id: "blog", labelKey: "nav.blog", route: routes.blog },
   { id: "contact", labelKey: "nav.contact", route: routes.contact },
 ] as const;
 

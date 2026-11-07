@@ -42,6 +42,7 @@ const FOOTER_SECTIONS_GLOBAL = [
     titleKey: "footer.company",
     links: [
       { labelKey: "footer.about", segment: routes.about },
+      { labelKey: "footer.blog", segment: routes.blog },
       { labelKey: "footer.contact", segment: routes.contact },
     ],
   },

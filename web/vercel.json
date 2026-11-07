@@ -72,6 +72,11 @@
       "permanent": true
     },
     {
+      "source": "/blog",
+      "destination": "/en/blog",
+      "permanent": true
+    },
+    {
       "source": "/privacy-policy",
       "destination": "/en/privacy-policy",
       "permanent": true

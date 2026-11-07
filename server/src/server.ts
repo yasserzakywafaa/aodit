@@ -1,10 +1,11 @@
-import { closeDatabase, databaseInit } from "./models/mongoDb";
+import { closeDatabase, database, databaseInit } from "./models/mongoDb";
 import express, { NextFunction, Request, Response } from "express";
 
 import CONFIG from "./config";
 import { agendaInit } from "./services/agenda/agendaService";
 import authRoutes from "./routes/authRoutes";
 import compression from "compression";
+import { createBlogMcp } from "@yasserzakywafaa/server-core";
 import contactRoutes from "./routes/contactRoutes";
 import cookieParser from "cookie-parser";
 import dashboardRoutes from "./routes/dashboardRoutes";
@@ -99,6 +100,10 @@ expressApp.use(paymentsRoutes);
 expressApp.use(scheduleRoutes);
 expressApp.use(dashboardRoutes);
 expressApp.use(publicDemoRoutes);
+
+// Blog: MCP connector for AI tools (/mcp) + public read API (/api/v1/blog/posts).
+// Settings from env: MCP_KEYS, MCP_SITE_NAME, MCP_SITE_ABOUT, BLOG_LANGUAGES, VERCEL_DEPLOY_HOOK_URL (see MCP.md).
+expressApp.use(createBlogMcp({ getDb: () => database, siteUrl: CONFIG.APP_URL }));
 
 // Health check — used by Docker HEALTHCHECK and compose depends_on
 expressApp.get("/api/health", (_req: Request, res: Response) => {

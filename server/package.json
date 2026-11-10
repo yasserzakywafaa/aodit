@@ -29,7 +29,7 @@
     "@google-analytics/data": "5.2.2",
     "@modelcontextprotocol/sdk": "1.32.1",
     "@types/puppeteer": "^7.0.4",
-    "@yasserzakywafaa/server-core": "0.8.1",
+    "@yasserzakywafaa/server-core": "0.11.0",
     "agenda": "5.0.0",
     "axios": "^1.18.1",
     "bcryptjs": "^3.0.3",

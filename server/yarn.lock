@@ -888,10 +888,10 @@
   dependencies:
     "@types/node" "*"
 
-"@yasserzakywafaa/server-core@0.8.1":
-  version "0.8.1"
-  resolved "https://npm.pkg.github.com/download/@yasserzakywafaa/server-core/0.8.1/6a8ea14fd928a84ac5256da1780845acab102a56#6a8ea14fd928a84ac5256da1780845acab102a56"
-  integrity sha512-HOJjp6GPPrYuMMaQC0EfvQ7bd6zbnyuysSKu15UKaXBhWI7VJiOyBghPtcfss7uVTNqNGyW+ORc1M4sUbseQsg==
+"@yasserzakywafaa/server-core@0.11.0":
+  version "0.11.0"
+  resolved "https://npm.pkg.github.com/download/@yasserzakywafaa/server-core/0.11.0/5d32b126a87e998ac974d097807131cfd5ff37e6#5d32b126a87e998ac974d097807131cfd5ff37e6"
+  integrity sha512-Mj7w7+2uU/7ZhhJNHaYQytXtAwt0IWZ33jSHdFTKq3Ee/1BF5HarOqqmGKMY+6JL5dsTGCdGqgI2BAp40UkqPg==
 
 accepts@^2.0.0:
   version "2.0.0"

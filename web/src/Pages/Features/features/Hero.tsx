@@ -84,7 +84,11 @@ const Hero = ({ content }: HeroProps) => {
             letterSpacing: "-0.02em",
           }}
         >
-          {resolved.titleLead}{" "}
+          {/* Lead in its own span: the prerendered HTML merges "lead" + " " into
+              one text node while React renders two, and Chrome then sizes the
+              re-rendered H1 as a new, larger LCP. span / " " / span is the
+              same in both. */}
+          <span>{resolved.titleLead}</span>{" "}
           <Typography
             component="span"
             sx={{

@@ -6,7 +6,7 @@ import { CacheProvider } from "@emotion/react";
 import createCache from "@emotion/cache";
 import { Buffer } from "buffer";
 import { isPrerendering } from "@yasserzakywafaa/client-core/web";
-import { createRoot, hydrateRoot } from "react-dom/client";
+import { createRoot } from "react-dom/client";
 
 // react-pdf expects Node's Buffer to exist in browser contexts.
 if (!globalThis.Buffer) {
@@ -43,16 +43,7 @@ if (rootElement) {
     </CacheProvider>)
   );
 
-  // Prerendered pages arrive with the full markup: hydrate it instead of
-  // replacing it. createRoot threw the painted DOM away and drew it again,
-  // which Chrome counts as a new, later LCP (mobile LCP ~8-10 s).
-  if (rootElement.hasChildNodes() && !isPrerendering()) {
-    hydrateRoot(rootElement, app, {
-      onRecoverableError: (error) => console.warn("Hydration fell back to client render:", error),
-    });
-  } else {
-    createRoot(rootElement).render(app);
-  }
+  createRoot(rootElement).render(app);
 } else {
   console.error("Failed to find the root element");
 }

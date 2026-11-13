@@ -40,6 +40,25 @@ function resolveTarget(
   return country === "CH" ? "ch" : "global";
 }
 
+/** Locales that have prerendered pages (dist/<locale>/index.html). */
+const LOCALES = ["en", "de", "fr", "ar"] as const;
+type Locale = (typeof LOCALES)[number];
+
+/** Best supported locale from Accept-Language (q-ordered), else "en". */
+export function pickLocale(acceptLanguage: string): Locale {
+  const tags = acceptLanguage
+    .split(",")
+    .map((part, index) => {
+      const [tag, ...params] = part.trim().split(";");
+      const q = params.find((p) => p.trim().startsWith("q="));
+      return { lang: tag.trim().toLowerCase().split("-")[0], q: q ? Number(q.trim().slice(2)) || 0 : 1, index };
+    })
+    .filter((t) => t.lang && t.q > 0)
+    .sort((a, b) => b.q - a.q || a.index - b.index);
+  const hit = tags.find((t) => (LOCALES as readonly string[]).includes(t.lang));
+  return (hit?.lang as Locale) ?? "en";
+}
+
 export default function middleware(req: Request) {
   const url = new URL(req.url);
   const country = req.headers.get("x-vercel-ip-country") ?? "";
@@ -59,6 +78,16 @@ export default function middleware(req: Request) {
     target === "ch"
   ) {
     return rewrite(new URL("/ch", url), { headers });
+  }
+
+  // "/" has no prerendered HTML of its own: serving the SPA shell made the
+  // browser download and run the whole app before LocaleRedirect could show
+  // anything (mobile LCP ~10 s). Serve the prerendered locale home instead;
+  // LocaleRedirect still moves the URL to the stored/browser locale.
+  if (url.pathname === "/") {
+    const locale = pickLocale(req.headers.get("accept-language") ?? "");
+    headers.set("vary", "Accept-Language");
+    return rewrite(new URL(`/${locale}`, url), { headers });
   }
 
   if (url.pathname === "/ch" && target === "global") {

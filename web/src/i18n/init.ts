@@ -1,4 +1,5 @@
 import { createAppI18n } from "@yasserzakywafaa/client-core/web/i18n";
+import { isPrerendering } from "@yasserzakywafaa/client-core/web";
 
 import enCommon from "./locales/en/common.json";
 import enAuth from "./locales/en/auth.json";
@@ -87,5 +88,14 @@ const i18n = createAppI18n({
     "demo",
   ],
 });
+
+// Flat routes outside /:locale (the Swiss home /ch) have no locale to sync
+// from, so i18next keeps the language detected from localStorage. The
+// prerender browser renders every route in one origin, so /ch was captured
+// in whichever language the previous route had saved (live: Arabic, rtl).
+// Prerender those pages in English, matching their hreflang (en-CH).
+if (isPrerendering() && !/^\/(en|de|fr|ar)(\/|$)/.test(window.location.pathname)) {
+  void i18n.changeLanguage("en");
+}
 
 export default i18n;

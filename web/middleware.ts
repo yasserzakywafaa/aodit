@@ -82,12 +82,16 @@ export default function middleware(req: Request) {
 
   // "/" has no prerendered HTML of its own: serving the SPA shell made the
   // browser download and run the whole app before LocaleRedirect could show
-  // anything (mobile LCP ~10 s). Serve the prerendered locale home instead;
-  // LocaleRedirect still moves the URL to the stored/browser locale.
+  // anything (mobile LCP ~10 s). Redirect at the edge to the prerendered home
+  // for the browser's language instead (as Hopover does); a redirect rather
+  // than a rewrite so the URL matches the markup and React can hydrate it.
   if (url.pathname === "/") {
     const locale = pickLocale(req.headers.get("accept-language") ?? "");
+    const location = new URL(`/${locale}${url.search}`, url);
+    headers.set("location", location.toString());
     headers.set("vary", "Accept-Language");
-    return rewrite(new URL(`/${locale}`, url), { headers });
+    headers.set("cache-control", "private, no-store");
+    return new Response(null, { status: 307, headers });
   }
 
   if (url.pathname === "/ch" && target === "global") {

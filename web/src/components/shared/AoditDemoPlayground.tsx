@@ -39,14 +39,12 @@ import {
   secondaryColor,
 } from "src/application/shared/themes";
 
-import AoditDemoPDF from "./AoditDemoPDF";
 import END_POINTS from "../../application/shared/endpoints";
 import { LoaderSizeEnum } from "src/shared/types/types";
 import LoaderSpinner from "./Loader/LoaderSpinner";
 import ReactMarkdown from "react-markdown";
 import { Link as RouterLink } from "react-router-dom";
 import axios from "axios";
-import { pdf } from "@react-pdf/renderer";
 import { routes } from "src/application/routes";
 import { trackEvent } from "src/shared/utils/ga4";
 import { useLocalizedPath } from "@yasserzakywafaa/client-core/web/i18n";
@@ -651,6 +649,13 @@ const AoditDemoPlayground: React.FC<AoditDemoPlaygroundProps> = ({
     try {
       const modelLabel =
         MODEL_OPTIONS.find((m) => m.id === modelId)?.label ?? modelId;
+      // @react-pdf (~1.4 MB) is loaded on demand: this playground is on the
+      // home page, and a static import put the whole PDF renderer on its
+      // critical path.
+      const [{ pdf }, { default: AoditDemoPDF }] = await Promise.all([
+        import("@react-pdf/renderer"),
+        import("./AoditDemoPDF"),
+      ]);
       const blob = await pdf(
         <AoditDemoPDF
           systemPrompt={systemPrompt}

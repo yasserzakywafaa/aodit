@@ -1,3 +1,9 @@
+// font-display: optional (with the preloads in index.html): the prerendered
+// page paints before the fonts arrive; with "swap" the app's re-render then
+// draws the hero in the web font, larger than the fallback-font first paint,
+// and Chrome records that as a second LCP once the app has booted (~7-8 s on
+// mobile). With "optional" a page keeps whichever font it first painted with;
+// cached fonts (repeat visits) are used from the first paint.
 // Playfair Display (serif – headings); weights 400, 700, 900
 @font-face {
   font-family: "Playfair Display";
@@ -5,7 +11,7 @@
     format("woff2");
   font-weight: 400;
   font-style: normal;
-  font-display: swap;
+  font-display: optional;
 }
 @font-face {
   font-family: "Playfair Display";
@@ -13,7 +19,7 @@
     format("woff2");
   font-weight: 700;
   font-style: normal;
-  font-display: swap;
+  font-display: optional;
 }
 @font-face {
   font-family: "Playfair Display";
@@ -21,7 +27,7 @@
     format("woff2");
   font-weight: 900;
   font-style: normal;
-  font-display: swap;
+  font-display: optional;
 }
 
 // Inter (sans-serif – body / UI); variable font covers all weights.
@@ -32,7 +38,7 @@
     format("woff2");
   font-weight: 100 900;
   font-style: normal;
-  font-display: swap;
+  font-display: optional;
 }
 
 $font-family-base: "Inter", sans-serif;

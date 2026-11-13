@@ -110,7 +110,7 @@ const Hero = ({ content }: HeroProps) => {
             fontFamily: fontFamilyInter,
             mb: 4
           }}>
-          {resolved.subtitleLine1} <br />
+          <span>{resolved.subtitleLine1}</span> <br />
           <Typography
             component="span"
             className="text-underline"

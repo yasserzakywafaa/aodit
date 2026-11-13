@@ -1,34 +1,35 @@
 // Playfair Display (serif – headings); weights 400, 700, 900
 @font-face {
   font-family: "Playfair Display";
-  src: url("../fonts/Playfair_Display/PlayfairDisplay-Regular.ttf")
-    format("truetype");
+  src: url("../fonts/Playfair_Display/PlayfairDisplay-Regular.woff2")
+    format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Playfair Display";
-  src: url("../fonts/Playfair_Display/PlayfairDisplay-Bold.ttf")
-    format("truetype");
+  src: url("../fonts/Playfair_Display/PlayfairDisplay-Bold.woff2")
+    format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Playfair Display";
-  src: url("../fonts/Playfair_Display/PlayfairDisplay-Black.ttf")
-    format("truetype");
+  src: url("../fonts/Playfair_Display/PlayfairDisplay-Black.woff2")
+    format("woff2");
   font-weight: 900;
   font-style: normal;
   font-display: swap;
 }
 
-// Inter (sans-serif – body / UI); variable font covers all weights
+// Inter (sans-serif – body / UI); variable font covers all weights.
+// Fonts are Latin-subset WOFF2 (pyftsubset): Inter 874 KB TTF -> 118 KB.
 @font-face {
   font-family: "Inter";
-  src: url("../fonts/Inter/Inter-VariableFont_opsz,wght.ttf")
-    format("truetype");
+  src: url("../fonts/Inter/Inter-Variable-latin.woff2")
+    format("woff2");
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;

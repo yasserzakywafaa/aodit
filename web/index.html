@@ -49,6 +49,13 @@
     <!-- apple-touch-startup-image -->
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-title" content="aodit" />
+    <!-- Preload the fonts the first paint uses (H1: Playfair 700 + 400 highlight, body: Inter).
+         Without them the prerendered H1 paints in the fallback font and the
+         app's re-render in Playfair is larger, so Chrome records a second,
+         much later LCP. Vite rewrites these to the hashed asset URLs. -->
+    <link rel="preload" href="/src/assets/fonts/Playfair_Display/PlayfairDisplay-Bold.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/src/assets/fonts/Playfair_Display/PlayfairDisplay-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/src/assets/fonts/Inter/Inter-Variable-latin.woff2" as="font" type="font/woff2" crossorigin />
     <!-- Apple Splash Screens -->
     <!-- iPhone SE (2nd generation) and later, iPhone 8, iPhone 7, iPhone 6 -->
     <link

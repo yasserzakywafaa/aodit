@@ -295,7 +295,10 @@
       "message": "Describe your AI agent or use case",
       "submit": "SUBMIT REQUEST →",
       "privacy": "No spam. Your details are used only to process your rating request."
-    }
+    },
+    "verifying": "Checking you're human…",
+    "rateLimited": "Too many messages. Please try again later.",
+    "verificationFailed": "We couldn't verify you're human. Please try again."
   },
   "pricing": {
     "pageTitle": "Pricing | aodit",

@@ -1,5 +1,6 @@
 import { Box, Button, Grid, TextField } from "@mui/material";
 
+import ContactSecurity, { useContactVerified } from "./ContactSecurity";
 import { primaryColorOpaqueTen } from "src/application/shared/themes";
 import { useContactContext } from "../store/Provider";
 import { useTranslation } from "react-i18next";
@@ -24,6 +25,7 @@ const ContactForm = () => {
     store: { state },
     manager: { handleUpdateContactForm, handleSubmitContactForm },
   } = useContactContext();
+  const verified = useContactVerified();
 
   const handleChange =
     (key: string) =>
@@ -38,6 +40,8 @@ const ContactForm = () => {
 
   const handleSubmit = (event: React.FormEvent) => {
     event.preventDefault();
+    // Enter key or requestSubmit(): same rule as the disabled button.
+    if (!verified || state.isFetching) return;
     handleSubmitContactForm(state.contactForm);
   };
 
@@ -49,6 +53,7 @@ const ContactForm = () => {
             required
             fullWidth
             name="name"
+            slotProps={{ htmlInput: { maxLength: 100 } }}
             placeholder={t("contact.form.name")}
             value={state.contactForm.name}
             onChange={handleChange("name")}
@@ -60,6 +65,7 @@ const ContactForm = () => {
             required
             fullWidth
             name="company"
+            slotProps={{ htmlInput: { maxLength: 200 } }}
             placeholder={t("contact.form.company")}
             value={state.contactForm.company}
             onChange={handleChange("company")}
@@ -72,6 +78,7 @@ const ContactForm = () => {
             fullWidth
             type="email"
             name="email"
+            slotProps={{ htmlInput: { maxLength: 254 } }}
             placeholder={t("contact.form.email")}
             value={state.contactForm.email}
             onChange={handleChange("email")}
@@ -85,6 +92,7 @@ const ContactForm = () => {
             multiline
             rows={3}
             name="message"
+            slotProps={{ htmlInput: { maxLength: 5000 } }}
             placeholder={t("contact.form.message")}
             value={state.contactForm.message}
             onChange={handleChange("message")}
@@ -92,10 +100,13 @@ const ContactForm = () => {
           />
         </Grid>
         <Grid size={12}>
+          <ContactSecurity />
+        </Grid>
+        <Grid size={12}>
           <Button
             type="submit"
             variant="contained"
-            disabled={state.isFetching}
+            disabled={!verified || state.isFetching}
             sx={{
               width: "100%",
               py: 2,
@@ -109,7 +120,7 @@ const ContactForm = () => {
               "&:hover": { bgcolor: "secondary.main" },
             }}
           >
-            {t("contact.form.submit")}
+            {verified ? t("contact.form.submit") : t("contact.verifying")}
           </Button>
           <Box
             component="p"

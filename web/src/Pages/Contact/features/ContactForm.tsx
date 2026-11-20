@@ -51,6 +51,7 @@ const ContactForm = () => {
             required
             fullWidth
             name="name"
+            slotProps={{ htmlInput: { maxLength: 100 } }}
             placeholder={t("contact.form.name")}
             value={state.contactForm.name}
             onChange={handleChange("name")}
@@ -62,6 +63,7 @@ const ContactForm = () => {
             required
             fullWidth
             name="company"
+            slotProps={{ htmlInput: { maxLength: 200 } }}
             placeholder={t("contact.form.company")}
             value={state.contactForm.company}
             onChange={handleChange("company")}
@@ -74,6 +76,7 @@ const ContactForm = () => {
             fullWidth
             type="email"
             name="email"
+            slotProps={{ htmlInput: { maxLength: 254 } }}
             placeholder={t("contact.form.email")}
             value={state.contactForm.email}
             onChange={handleChange("email")}
@@ -87,6 +90,7 @@ const ContactForm = () => {
             multiline
             rows={3}
             name="message"
+            slotProps={{ htmlInput: { maxLength: 5000 } }}
             placeholder={t("contact.form.message")}
             value={state.contactForm.message}
             onChange={handleChange("message")}

@@ -1,5 +1,6 @@
 import { Box, Button, Grid, TextField } from "@mui/material";
 
+import ContactSecurity, { useContactVerified } from "./ContactSecurity";
 import { primaryColorOpaqueTen } from "src/application/shared/themes";
 import { useContactContext } from "../store/Provider";
 import { useTranslation } from "react-i18next";
@@ -24,6 +25,7 @@ const ContactForm = () => {
     store: { state },
     manager: { handleUpdateContactForm, handleSubmitContactForm },
   } = useContactContext();
+  const verified = useContactVerified();
 
   const handleChange =
     (key: string) =>
@@ -92,10 +94,13 @@ const ContactForm = () => {
           />
         </Grid>
         <Grid size={12}>
+          <ContactSecurity />
+        </Grid>
+        <Grid size={12}>
           <Button
             type="submit"
             variant="contained"
-            disabled={state.isFetching}
+            disabled={!verified || state.isFetching}
             sx={{
               width: "100%",
               py: 2,
@@ -109,7 +114,7 @@ const ContactForm = () => {
               "&:hover": { bgcolor: "secondary.main" },
             }}
           >
-            {t("contact.form.submit")}
+            {verified ? t("contact.form.submit") : t("contact.verifying")}
           </Button>
           <Box
             component="p"

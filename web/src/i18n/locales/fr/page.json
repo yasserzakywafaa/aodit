@@ -295,7 +295,10 @@
       "message": "Décrivez votre agent IA ou cas d'usage",
       "submit": "ENVOYER LA DEMANDE →",
       "privacy": "Pas de spam. Vos coordonnées servent uniquement à traiter votre demande de notation."
-    }
+    },
+    "verifying": "Vérification que vous êtes humain…",
+    "rateLimited": "Trop de messages. Veuillez réessayer dans quelques minutes.",
+    "verificationFailed": "Nous n'avons pas pu vérifier que vous êtes humain. Veuillez réessayer."
   },
   "pricing": {
     "pageTitle": "Tarifs | aodit",

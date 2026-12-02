@@ -237,6 +237,18 @@
       "continue": true
     },
     {
+      "src": "^/sitemap\\.xml$",
+      "dest": "/api/blog?sitemap=1"
+    },
+    {
+      "src": "^/(en|de|fr|ar)/blog$",
+      "dest": "/api/blog?lang=$1"
+    },
+    {
+      "src": "^/(en|de|fr|ar)/blog/([a-z0-9-]{1,80})$",
+      "dest": "/api/blog?lang=$1&slug=$2"
+    },
+    {
       "handle": "filesystem"
     },
     {

@@ -4,6 +4,7 @@ import express, { NextFunction, Request, Response } from "express";
 import CONFIG from "./config";
 import { agendaInit } from "./services/agenda/agendaService";
 import authRoutes from "./routes/authRoutes";
+import { blogPublishOptions } from "./services/blog/blogCachePurge";
 import compression from "compression";
 import { createBlogMcp } from "@yasserzakywafaa/server-core";
 import contactRoutes from "./routes/contactRoutes";
@@ -103,7 +104,8 @@ expressApp.use(publicDemoRoutes);
 
 // Blog: MCP connector for AI tools (/mcp) + public read API (/api/v1/blog/posts).
 // Settings from env: MCP_KEYS, MCP_SITE_NAME, MCP_SITE_ABOUT, BLOG_LANGUAGES, VERCEL_DEPLOY_HOOK_URL (see MCP.md).
-expressApp.use(createBlogMcp({ getDb: () => database, siteUrl: CONFIG.APP_URL }));
+// A published change rebuilds the site (deploy hook) or, with BLOG_CACHE_PURGE=vercel, purges the blog's CDN cache.
+expressApp.use(createBlogMcp({ getDb: () => database, siteUrl: CONFIG.APP_URL, ...blogPublishOptions() }));
 
 // Health check — used by Docker HEALTHCHECK and compose depends_on
 expressApp.get("/api/health", (_req: Request, res: Response) => {

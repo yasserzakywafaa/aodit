@@ -47,3 +47,6 @@ yarn-error.log*
 
 # Blog server bundle (built by web/vite.ssr.config.ts)
 web/server-dist/
+
+# Vercel CLI output
+.vercel/

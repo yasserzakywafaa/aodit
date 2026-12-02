@@ -13,7 +13,8 @@ import { sitemapPaths } from "src/application/routes";
 declare const process: { env: Record<string, string | undefined> };
 
 export const handleBlogRequest = createBlogHandler({
-  apiUrl: process.env.BLOG_API_URL || PUBLIC_API_URL,
+  // Same fallback the build used when it read the posts (a relative "" can't be fetched on the server).
+  apiUrl: process.env.BLOG_API_URL || PUBLIC_API_URL || "https://api.aodit.ai",
   siteUrl: process.env.BLOG_SITE_URL || getBaseUrl(),
   shells,
   sitemapPaths,

@@ -37,7 +37,8 @@
     "themeDark": "Dark",
     "themeToggle": "Theme toggle button",
     "install": "Install",
-    "refreshApp": "Refresh App"
+    "refreshApp": "Refresh App",
+    "language": "Language"
   },
   "badges": {
     "basic": "Basic",

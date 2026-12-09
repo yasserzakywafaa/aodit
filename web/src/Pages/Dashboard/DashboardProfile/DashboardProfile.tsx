@@ -55,6 +55,7 @@ const TabPanel = ({ children, value, index }: TabPanelProps) => {
 
 const DashboardProfilePage = () => {
   const { t } = useTranslation(["dashboard", "common"]);
+  const { t: tCommon } = useTranslation("common");
   const navigate = useNavigate();
   const localizedPath = useLocalizedPath();
   const { store, manager: { handleThemePreferenceChange } } = useApplicationContext();
@@ -330,6 +331,7 @@ const DashboardProfilePage = () => {
                     </Typography>
                     <ThemeSwitcher
                       showLabel={false}
+                      t={tCommon}
                       value={themePreference}
                       onChange={handleThemePreferenceChange}
                       accentColor={primaryColor}

@@ -1,7 +1,7 @@
 import "./Page.scss";
 
 import { CSSProperties, useEffect } from "react";
-import { Box, Container, ContainerTypeMap } from "@mui/material";
+import { Container, ContainerTypeMap } from "@mui/material";
 import {
   black,
   darkTheme,
@@ -24,6 +24,7 @@ import { PageSeoConfig, usePageSeo } from "@yasserzakywafaa/client-core/web/seo"
 import { trackEvent } from "src/shared/utils/ga4";
 import { useAppResolvedThemeMode } from "src/application/hooks/useAppResolvedThemeMode";
 import { useApplicationContext } from "src/application/store/Provider";
+import { MainLandmark } from "./MainLandmark";
 
 export interface HreflangAlternate {
   hreflang: string;
@@ -270,7 +271,7 @@ const Page = (params: PageProps) => {
 
         <ScrollToTopButton />
 
-        <Box component="main">{children}</Box>
+        <MainLandmark>{children}</MainLandmark>
 
         {isPageLoading && <LoaderSpinner position="fixed" />}
 

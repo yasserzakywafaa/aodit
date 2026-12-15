@@ -1,13 +1,9 @@
-import * as React from "react";
-
-import { Box, ListItemIcon, Typography } from "@mui/material";
 import { Dispatch, SetStateAction } from "react";
+import { ListItemButton, ListItemIcon, ListItemText } from "@mui/material";
 import { InstallMobileOutlined, RefreshOutlined, Settings } from "@mui/icons-material";
 
 import { LanguageSwitcher } from "@yasserzakywafaa/client-core/web/i18n";
-import { ThemeSwitcher } from "@yasserzakywafaa/client-core/web";
-import Menu from "@mui/material/Menu";
-import MenuItem from "@mui/material/MenuItem";
+import { SettingsPanel, SettingsPanelRow, ThemeSwitcher } from "@yasserzakywafaa/client-core/web";
 import { SupportedLang } from "@yasserzakywafaa/client-core";
 import { useApplicationContext } from "src/application/store/Provider";
 import { useDetectBrowserType } from "@yasserzakywafaa/client-core/web";
@@ -31,23 +27,7 @@ const SettingsMenuButton = (props: SettingsMenuButtonProps) => {
   const { isInStandaloneMode } = useDetectBrowserType();
   const { changeLocale } = useLocaleContext();
   const muiTheme = useTheme();
-  const [element, setElement] = React.useState<null | HTMLElement>(null);
-
-  const isOpen = Boolean(element);
-
-  const handleMenuButtonClick = (event: React.MouseEvent<HTMLElement>) => {
-    setElement(event.currentTarget);
-  };
-
-  const handleCloseMenu = () => setElement(null);
-
-  const handleOnInstallClick = () => {
-    props.setIsInstallAppDialogOpen(true);
-  };
-
-  const handleOnRefreshClick = () => {
-    window.location.reload();
-  };
+  const accentColor = muiTheme.palette.primary.main;
 
   const handleOnLanguageChange = async (lang: SupportedLang) => {
     changeLocale(lang);
@@ -59,84 +39,54 @@ const SettingsMenuButton = (props: SettingsMenuButtonProps) => {
     }
   };
 
-  const accentColor = muiTheme.palette.primary.main;
-
-  const buttonHoverStylePrimary = {
-    "&:hover": {
-      "& .MuiTypography-root": { color: accentColor },
-      "& .MuiSvgIcon-root": { color: accentColor },
-    },
-  };
-
   return (
-    <>
-      <Box
-        id="settings-button"
-        aria-haspopup="true"
-        aria-expanded={isOpen ? "true" : undefined}
-        aria-controls={isOpen ? "settings-button" : undefined}
-        sx={{
-          display: "flex",
-          alignItems: "center",
-          cursor: "pointer",
-        }}
-        onClick={handleMenuButtonClick}
-      >
-        <Settings fontSize="medium" color="primary" />
-
-        {props.children}
-      </Box>
-
-      <Menu
-        open={isOpen}
-        anchorEl={element}
-        disableScrollLock
-        id="settings-menu"
-        slotProps={{
-          list: {
-            "aria-labelledby": "settings-button",
-          },
-        }}
-        variant="menu"
-        onClose={handleCloseMenu}
-      >
-        <ThemeSwitcher
-          value={themePreference}
-          onChange={handleThemePreferenceChange}
-          accentColor={muiTheme.palette.primary.main}
-        />
-
-        <LanguageSwitcher
-          styles={{ ...buttonHoverStylePrimary }}
-          onLanguageChange={handleOnLanguageChange}
-        />
-
-        {!isInStandaloneMode && (
-          <MenuItem
-            sx={{ ...buttonHoverStylePrimary }}
-            onClick={handleOnInstallClick}
-          >
+    <SettingsPanel
+      id="settings-button"
+      label={t("settings.menu")}
+      icon={
+        <>
+          <Settings fontSize="medium" color="primary" />
+          {props.children}
+        </>
+      }
+    >
+      {(close) => (
+        <>
+          <ThemeSwitcher
+            value={themePreference}
+            onChange={handleThemePreferenceChange}
+            t={t}
+            accentColor={accentColor}
+          />
+          <SettingsPanelRow label={t("settings.language")}>
+            <LanguageSwitcher
+              variant="segmented"
+              label={t("settings.language")}
+              onLanguageChange={handleOnLanguageChange}
+            />
+          </SettingsPanelRow>
+          {!isInStandaloneMode && (
+            <ListItemButton
+              onClick={() => {
+                close();
+                props.setIsInstallAppDialogOpen(true);
+              }}
+            >
+              <ListItemIcon>
+                <InstallMobileOutlined fontSize="medium" color="primary" />
+              </ListItemIcon>
+              <ListItemText primary={t("settings.install")} />
+            </ListItemButton>
+          )}
+          <ListItemButton onClick={() => window.location.reload()}>
             <ListItemIcon>
-              <InstallMobileOutlined
-                fontSize="medium"
-                color="primary"
-                sx={{ mr: 1 }}
-              />
+              <RefreshOutlined fontSize="medium" color="primary" />
             </ListItemIcon>
-
-            <Typography variant="body1">{t("settings.install")}</Typography>
-          </MenuItem>
-        )}
-
-        <MenuItem
-          sx={{ ...buttonHoverStylePrimary }}
-          onClick={handleOnRefreshClick}
-        >
-          <RefreshOutlined fontSize="medium" color="primary" sx={{ mr: 1 }} />
-          <Typography variant="body1">{t("settings.refreshApp")}</Typography>
-        </MenuItem>
-      </Menu>
-    </>
+            <ListItemText primary={t("settings.refreshApp")} />
+          </ListItemButton>
+        </>
+      )}
+    </SettingsPanel>
   );
 };
 

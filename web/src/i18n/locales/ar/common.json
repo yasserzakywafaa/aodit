@@ -37,7 +37,8 @@
     "themeDark": "داكن",
     "themeToggle": "زر تبديل المظهر",
     "install": "تثبيت",
-    "refreshApp": "تحديث التطبيق"
+    "refreshApp": "تحديث التطبيق",
+    "language": "اللغة"
   },
   "badges": {
     "basic": "أساسي",

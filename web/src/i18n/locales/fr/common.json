@@ -37,7 +37,8 @@
     "themeDark": "Sombre",
     "themeToggle": "Bouton de changement de thème",
     "install": "Installer",
-    "refreshApp": "Actualiser l'application"
+    "refreshApp": "Actualiser l'application",
+    "language": "Langue"
   },
   "badges": {
     "basic": "Basic",

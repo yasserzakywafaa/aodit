@@ -37,7 +37,8 @@
     "themeDark": "Dunkel",
     "themeToggle": "Design umschalten",
     "install": "Installieren",
-    "refreshApp": "App aktualisieren"
+    "refreshApp": "App aktualisieren",
+    "language": "Sprache"
   },
   "badges": {
     "basic": "Basic",

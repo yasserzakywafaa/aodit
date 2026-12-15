@@ -681,11 +681,13 @@ export const LANDING_PAGES: LandingPageContent[] = [
     slug: slug("procurement-supply-chain-agent"),
     categoryId: "financeOperations",
     title: "Procurement & Supply Chain Agent",
-    keyword: "AI procurement risk assessment",
+    // Lead with "testing … AI agent": the old title drew searches for procurement
+    // and supply-chain *services* (BPO, sourcing vendors) at positions 35–77.
+    keyword: "AI procurement agent testing",
     pageTitle:
-      "AI Procurement & Supply Chain Agent Risk Assessment | aodit",
+      "AI Procurement Agent Testing: Bias & Hallucination Risk | aodit",
     metaDescription:
-      "Assess AI procurement agents for vendor-bias risk, contract non-compliance, and lead-time hallucinations. Improve sourcing control with independent behavioral testing.",
+      "Independent behavioral testing for AI procurement agents (not a procurement service): vendor-bias, policy-bypass and invented prices or lead times, with audit-ready evidence.",
     schemaName: "AI Procurement Agent Evaluation",
     schemaDescription:
       "Behavioral evaluation for procurement and supply chain AI agents under adversarial pressure.",

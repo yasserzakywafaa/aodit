@@ -200,6 +200,7 @@ const FeaturesPage = ({
         <Container maxWidth="md">
           <Typography
             variant="h4"
+            component="h2"
             sx={{
               fontSize: { xs: "1.5rem", md: "1.85rem" },
               mb: 2.5,
@@ -296,6 +297,7 @@ const FeaturesPage = ({
         <Container maxWidth="md">
           <Typography
             variant="h4"
+            component="h2"
             sx={{
               fontSize: { xs: "1.5rem", md: "1.85rem" },
               mb: 3,
@@ -369,6 +371,7 @@ const FeaturesPage = ({
           <Box sx={{ borderLeft: `3px solid ${primaryColor}`, pl: 3 }}>
             <Typography
               variant="h4"
+              component="h2"
               sx={{
                 fontSize: { xs: "1.5rem", md: "1.85rem" },
                 mb: 2,
@@ -417,6 +420,7 @@ const FeaturesPage = ({
         <Container maxWidth="md">
           <Typography
             variant="h4"
+            component="h2"
             sx={{
               fontSize: { xs: "1.5rem", md: "1.85rem" },
               mb: 2,
@@ -496,6 +500,7 @@ const FeaturesPage = ({
             >
               <Typography
                 variant="h4"
+                component="h2"
                 sx={{
                   fontSize: { xs: "1.5rem", md: "1.85rem" },
                   mb: 2.5,
@@ -553,6 +558,7 @@ const FeaturesPage = ({
         <Container maxWidth="sm">
           <Typography
             variant="h3"
+            component="h2"
             sx={{
               fontSize: { xs: "1.75rem", md: "2.5rem" },
               mb: 2,

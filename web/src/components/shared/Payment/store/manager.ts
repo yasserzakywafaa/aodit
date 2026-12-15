@@ -5,6 +5,7 @@ import axios, { AxiosResponse } from "axios";
 import END_POINTS from "src/application/shared/endpoints";
 import { PaymentStore } from "./store";
 import { getAxiosError } from "src/shared/utils/getAxiosError";
+import { isRealVisitor } from "src/shared/utils/ga4";
 // "/pure" defers injecting js.stripe.com until loadStripe() is first called
 // (checkout), instead of on import: every page used to download ~290 KB of Stripe.
 import { loadStripe } from "@stripe/stripe-js/pure";
@@ -132,6 +133,9 @@ export const usePaymentManager = (store: PaymentStore): PaymentManager => {
             )}`,
             cancel_url: `${window.location.href}`,
             googleAnalyticsClientId: trackingInfo.clientId,
+            // The server sends begin_checkout/purchase to GA itself: tell it to skip
+            // bots and internal browsers, as the page's own tag does.
+            excludeFromAnalytics: !isRealVisitor(),
             mode: options?.mode ?? "subscription",
             credits: options?.credits,
           },

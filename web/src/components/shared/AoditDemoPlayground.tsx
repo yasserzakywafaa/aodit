@@ -777,7 +777,7 @@ const AoditDemoPlayground: React.FC<AoditDemoPlaygroundProps> = ({
             {/* ------------------------------------------------------------------ */}
             {/* Header                                                              */}
             {/* ------------------------------------------------------------------ */}
-            <Typography variant="h6" gutterBottom sx={{
+            <Typography variant="h6" component="h2" gutterBottom sx={{
               fontWeight: 700
             }}>
               {t("playground.title")}

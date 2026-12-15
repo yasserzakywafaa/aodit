@@ -36,6 +36,11 @@ export const isGa4Enabled = (): boolean =>
   Boolean(APP_CONSTANTS.GOOGLE_ANALYTICS_ID) &&
   !isPrerendering();
 
+/** Set by the guard in index.html: false for bots, internal browsers (?internal=1) and other hosts. */
+export const isRealVisitor = (): boolean =>
+  typeof window !== "undefined" &&
+  (window as Window & { gaAllowed?: boolean }).gaAllowed === true;
+
 export const trackGa4PageView = ga4Tracker.trackGa4PageView;
 
 /**

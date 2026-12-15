@@ -122,7 +122,11 @@ export const createCheckoutSession = async (
     success_url,
     cancel_url,
     googleAnalyticsClientId,
+    excludeFromAnalytics,
   } = request.body.metadata;
+  // Kept on the subscription so the purchase sent from the invoice webhook is skipped too.
+  const analyticsOptOut: Record<string, string> =
+    excludeFromAnalytics === true ? { excludeFromAnalytics: "true" } : {};
   const user = await getUserDataById(userId);
 
   try {
@@ -150,6 +154,7 @@ export const createCheckoutSession = async (
         userId,
         subscriptionPlan,
         googleAnalyticsClientId,
+        ...analyticsOptOut,
       },
       customer: user.stripeCustomerId ?? undefined,
       subscription_data: {
@@ -157,12 +162,13 @@ export const createCheckoutSession = async (
           userId,
           subscriptionPlan,
           googleAnalyticsClientId,
+          ...analyticsOptOut,
         },
       },
       expand: ["subscription"],
     });
 
-    if (CONFIG.IS_PROD) {
+    if (CONFIG.IS_PROD && excludeFromAnalytics !== true) {
       try {
         // Send current session to Google Analytics
         const timeStamp = session.created * 1000;
@@ -461,6 +467,7 @@ export const handleSendSubscriptionToGoogleAnalytics = async (
     console.error(`❌  'subscriptionId' is required!`);
     return;
   }
+  if (invoice.subscription_details?.metadata?.excludeFromAnalytics === "true") return;
   const payload: GoogleAnalyticsPayload = {
     timestamp_micros: invoice.created * 1000,
     client_id:

@@ -1,4 +1,5 @@
 import { createGa4Tracker, isPrerendering } from "@yasserzakywafaa/client-core/web";
+import { shouldLoadGa4, type LoadGa4Options } from "@yasserzakywafaa/client-core/web/analytics";
 import APP_CONSTANTS from "src/application/shared/app_constants";
 
 export interface Ga4PageViewParams {
@@ -24,22 +25,23 @@ export type AnalyticsEventParams = Record<
   string | number | boolean | undefined
 >;
 
-const ga4Tracker = createGa4Tracker({
-  isEnabled: () =>
-    APP_CONSTANTS.IS_PROD &&
-    Boolean(APP_CONSTANTS.GOOGLE_ANALYTICS_ID) &&
-    !isPrerendering(),
-});
-
 export const isGa4Enabled = (): boolean =>
   APP_CONSTANTS.IS_PROD &&
   Boolean(APP_CONSTANTS.GOOGLE_ANALYTICS_ID) &&
   !isPrerendering();
 
-/** Set by the guard in index.html: false for bots, internal browsers (?internal=1) and other hosts. */
+/** Read by <Analytics>: production host only, no bots, automated browsers or team browsers (?internal=1). */
+export const GA4_OPTIONS: LoadGa4Options = {
+  measurementId: APP_CONSTANTS.GOOGLE_ANALYTICS_ID,
+  enabled: isGa4Enabled(),
+  allowedHosts: ["www.aodit.ai", "aodit.ai"],
+};
+
+const ga4Tracker = createGa4Tracker({ isEnabled: isGa4Enabled });
+
+/** False for bots, automated browsers, team browsers (?internal=1) and other hosts. */
 export const isRealVisitor = (): boolean =>
-  typeof window !== "undefined" &&
-  (window as Window & { gaAllowed?: boolean }).gaAllowed === true;
+  shouldLoadGa4({ ...GA4_OPTIONS, enabled: true }).allowed;
 
 export const trackGa4PageView = ga4Tracker.trackGa4PageView;
 

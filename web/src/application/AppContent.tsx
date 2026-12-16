@@ -8,6 +8,7 @@ import APP_CONSTANTS from "./shared/app_constants";
 import CookiePolicy from "src/components/shared/CookiePolicy/CookiePolicy";
 import { CssBaseline } from "@mui/material";
 import CustomCursor from "src/components/shared/CustomCursor/CustomCursor";
+import { Analytics } from "@yasserzakywafaa/client-core/web/analytics";
 import Ga4PageView from "src/components/analytics/Ga4PageView";
 import Ga4ScrollDepth from "src/components/analytics/Ga4ScrollDepth";
 import { LANDING_PAGES } from "./shared/landingPages";
@@ -24,6 +25,7 @@ import {
 } from "./routes";
 import { useAppResolvedThemeMode } from "./hooks/useAppResolvedThemeMode";
 import { useApplicationContext } from "./store/Provider";
+import { GA4_OPTIONS } from "src/shared/utils/ga4";
 import { applyThemeToDOM } from "./store/store";
 import { useDeviceSize } from "@yasserzakywafaa/client-core/web";
 import {
@@ -161,6 +163,7 @@ const AppContent = () => {
   return (
     <ThemeProvider theme={theme}>
       <CssBaseline />
+      <Analytics {...GA4_OPTIONS} />
       {isDesktop && <CustomCursor />}
 
       {state.isFetchingUserInfo && (

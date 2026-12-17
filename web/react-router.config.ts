@@ -7,8 +7,19 @@ import { resolveAppUrl, resolveBlogBuildApi } from "./src/application/shared/bui
 import type { SitemapEntry } from "./src/framework/vite/sitemap";
 import { writeSitemap } from "./src/framework/vite/sitemap";
 
-/** `react-router build` builds in production mode. */
-const env = () => loadEnv(process.env.NODE_ENV === "development" ? "development" : "production", process.cwd(), "REACT_APP_");
+/**
+ * The Vite mode of this run (`--mode`/`-m`, else Vite's default for the
+ * command), so the prerender and sitemap read the same env as the app.
+ */
+const viteMode = (argv = process.argv.slice(2)): string => {
+  const i = argv.findIndex((arg) => arg === "--mode" || arg === "-m");
+  const inline = argv.find((arg) => arg.startsWith("--mode="));
+  return (
+    (i >= 0 ? argv[i + 1] : inline?.slice("--mode=".length)) ??
+    (argv[0] === "dev" ? "development" : "production")
+  );
+};
+const env = () => loadEnv(viteMode(), process.cwd(), "REACT_APP_");
 const posts = () => fetchBuildBlogPosts(resolveBlogBuildApi(env()));
 
 /** The homes link to each other (en, en-CH) in the sitemap. */

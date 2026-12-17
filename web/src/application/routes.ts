@@ -155,7 +155,11 @@ export const sitemapPaths: string[] = [
  * Paths with prerendered HTML: "/", the Swiss home and every locale page
  * (incl. blog posts). Everything else (login, dashboard) is the SPA fallback.
  */
-export const isPrerenderedPath = (pathname: string): boolean =>
-  pathname === routes.root ||
-  pathname === routes.featuresCh ||
-  parseLocalizedPathname(pathname).locale !== null;
+export const isPrerenderedPath = (pathname: string): boolean => {
+  const path = pathname.replace(/\/+$/, "") || routes.root;
+  return (
+    path === routes.root ||
+    path === routes.featuresCh ||
+    parseLocalizedPathname(path).locale !== null
+  );
+};

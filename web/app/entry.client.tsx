@@ -16,9 +16,11 @@ if (!globalThis.Buffer) {
   globalThis.Buffer = Buffer;
 }
 
-// Hydrate in the language the page was prerendered in.
-if (isPrerenderedPath(window.location.pathname)) {
-  void i18n.changeLanguage(languageForPath(window.location.pathname));
+// Hydrate in the language the page was prerendered in. Not at "/": that is
+// the SPA fallback, and LocaleRedirect sends visitors to their detected locale.
+const { pathname } = window.location;
+if (pathname !== "/" && isPrerenderedPath(pathname)) {
+  void i18n.changeLanguage(languageForPath(pathname));
 }
 
 // CSP: Emotion inserts its styles with the nonce generate-nonce.js wrote

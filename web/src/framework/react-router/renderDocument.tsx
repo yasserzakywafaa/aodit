@@ -38,5 +38,6 @@ export const insertIntoHead = (
     const at = match.index + match[0].length;
     return `${html.slice(0, at)}${fragment}${html.slice(at)}`;
   }
-  return html.replace("</head>", `${fragment}</head>`);
+  const at = html.indexOf("</head>");
+  return at === -1 ? html : `${html.slice(0, at)}${fragment}${html.slice(at)}`;
 };

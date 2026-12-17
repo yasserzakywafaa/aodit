@@ -32,7 +32,6 @@ import { useDeviceSize } from "src/shared/hooks/useDeviceSize";
 import {
   LocaleLayout,
   LocaleProvider,
-  LocaleRedirect,
   useAppDirection,
 } from "@yasserzakywafaa/client-core/web/i18n";
 import i18n from "src/i18n/init";
@@ -179,8 +178,6 @@ const AppContent = () => {
           <Ga4PageView />
           <Ga4ScrollDepth />
           <Routes>
-            <Route path={routes.root} element={<LocaleRedirect />} />
-
             {/* Flat routes — outside /:locale (auth, Swiss home, app) */}
             <Route path={routes.auth.login} element={<LoginPage />} />
             {!APP_CONSTANTS.IS_PROD && (

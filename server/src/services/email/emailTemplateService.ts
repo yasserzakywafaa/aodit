@@ -4,9 +4,19 @@ import * as path from "path";
 
 import { BaseEmailData } from "./types";
 import CONFIG from "../../config";
+import { getS3Storage } from "@yasserzakywafaa/server-core";
 
-// Logo URL constant
-export const LOGO_URL = `https://s3.eu-west-2.amazonaws.com/${CONFIG.HOST_AWS_S3_BUCKET_NAME}/logo/aodit_logo.webp`;
+/** Shared logo in the bucket's assets folder: <product>/assets/logo/aodit_logo.webp. */
+export const getLogoUrl = (): string => {
+  try {
+    const storage = getS3Storage();
+    return storage.publicUrl(storage.key("logo/aodit_logo.webp", "assets"));
+  } catch (error) {
+    // S3 not configured (local, tests): send the email without the logo rather than fail.
+    console.warn("⚠️ Email logo unavailable:", (error as Error).message);
+    return "";
+  }
+};
 
 // Template cache
 const templateCache: Map<string, HandlebarsTemplateDelegate> = new Map();
@@ -55,9 +65,7 @@ const registerPartials = (): void => {
  */
 const registerHelpers = (): void => {
   // Logo URL helper
-  Handlebars.registerHelper("logoUrl", () => {
-    return LOGO_URL;
-  });
+  Handlebars.registerHelper("logoUrl", () => getLogoUrl());
 
   // App URL helper
   Handlebars.registerHelper("appUrl", () => {
@@ -134,7 +142,7 @@ export const renderEmailTemplate = <T extends BaseEmailData>(
       ...data,
       appUrl: data.appUrl || CONFIG.APP_URL,
       docsUrl: data.docsUrl || CONFIG.APP_DOCS_LINK,
-      logoUrl: LOGO_URL,
+      logoUrl: getLogoUrl(),
       currentYear: currentYear,
     };
 
@@ -146,9 +154,3 @@ export const renderEmailTemplate = <T extends BaseEmailData>(
   }
 };
 
-/**
- * Get the logo URL
- */
-export const getLogoUrl = (): string => {
-  return LOGO_URL;
-};

@@ -70,7 +70,8 @@
   },
   "cookiePolicy": {
     "message": "Durch die weitere Nutzung dieser Website stimmen Sie der Verwendung von Cookies zur Verbesserung Ihrer Erfahrung und zur Analyse des Datenverkehrs zu. Weitere Informationen finden Sie in unserer <privacyLink>Datenschutzerklärung</privacyLink>.",
-    "ok": "OK"
+    "ok": "Akzeptieren",
+    "decline": "Ablehnen"
   },
   "save": "Speichern",
   "viewEdit": "Anzeigen/Bearbeiten",

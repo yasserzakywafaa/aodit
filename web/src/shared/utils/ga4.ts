@@ -1,4 +1,5 @@
-import { createGa4Tracker, isPrerendering } from "@yasserzakywafaa/client-core/web";
+import { createGa4Tracker } from "@yasserzakywafaa/client-core/web";
+import { isPrerendering } from "src/framework/react-router/isPrerendering";
 import { shouldLoadGa4, type LoadGa4Options } from "@yasserzakywafaa/client-core/web/analytics";
 import APP_CONSTANTS from "src/application/shared/app_constants";
 

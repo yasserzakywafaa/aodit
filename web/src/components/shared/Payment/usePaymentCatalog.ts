@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { isPrerendering } from "@yasserzakywafaa/client-core/web";
+import { isPrerendering } from "src/framework/react-router/isPrerendering";
 import { usePaymentContext } from "./store/Provider";
 
 let catalogInitStarted = false;

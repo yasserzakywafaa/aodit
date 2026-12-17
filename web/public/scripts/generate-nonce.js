@@ -6,7 +6,8 @@ const {
   countRoots,
 } = require("../../scripts/sanitize-prerender-html.js");
 
-const OUTPUT_DIR_NAME = "dist";
+// React Router build output (static files served to the browser).
+const OUTPUT_DIR_NAME = path.join("build", "client");
 const INDEX_HTML_FILE_NAME = "index.html";
 const NONCE_FILE_NAME = ".csp-nonce";
 const CUSTOM_HEADERS_FILE_NAME = "customHttp.yml";
@@ -73,8 +74,8 @@ const writeFile = (filePath, content) => {
 };
 
 /**
- * Recursively finds every index.html under a directory (e.g. Vite prerender output:
- * dist/index.html, dist/contact/index.html, …).
+ * Recursively finds every index.html under a directory (prerender output:
+ * build/client/index.html, build/client/en/contact/index.html, …).
  * @param {string} dir - Root directory to search.
  * @returns {string[]} - Absolute paths to index.html files.
  */
@@ -165,7 +166,7 @@ const processBuildFiles = () => {
   // --- Generate Nonce ---
   const nonce = generateNonce();
 
-  // --- Process every index.html (root + vite-plugin-prerender routes) ---
+  // --- Process every index.html (SPA fallback + prerendered routes) ---
   const indexHtmlPaths = findAllIndexHtmlFiles(buildDir);
   if (indexHtmlPaths.length === 0) {
     console.error(

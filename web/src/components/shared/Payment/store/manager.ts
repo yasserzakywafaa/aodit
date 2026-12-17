@@ -9,7 +9,7 @@ import { isRealVisitor } from "src/shared/utils/ga4";
 // "/pure" defers injecting js.stripe.com until loadStripe() is first called
 // (checkout), instead of on import: every page used to download ~290 KB of Stripe.
 import { loadStripe } from "@stripe/stripe-js/pure";
-import { isPrerendering } from "@yasserzakywafaa/client-core/web";
+import { isPrerendering } from "src/framework/react-router/isPrerendering";
 import { routes } from "src/application/routes";
 import { useApplicationContext } from "src/application/store/Provider";
 

@@ -1,5 +1,5 @@
 import "src/application/shared/axiosConfig"; // Axios interceptors
-import i18n from "src/i18n/init";
+import "src/i18n/init";
 
 import { startTransition } from "react";
 import { Buffer } from "buffer";
@@ -9,7 +9,7 @@ import createCache from "@emotion/cache";
 import { hydrateRoot } from "react-dom/client";
 import { isPrerenderedPath } from "src/application/routes";
 import { isPrerenderMismatch } from "src/framework/react-router/prerenderPath";
-import { languageForPath } from "src/i18n/languageForPath";
+import { setLanguageOfPrerenderedPage } from "src/i18n/prerenderLanguage";
 
 // react-pdf expects Node's Buffer to exist in browser contexts.
 if (!globalThis.Buffer) {
@@ -20,7 +20,7 @@ if (!globalThis.Buffer) {
 // the SPA fallback, and LocaleRedirect sends visitors to their detected locale.
 const { pathname } = window.location;
 if (pathname !== "/" && isPrerenderedPath(pathname)) {
-  void i18n.changeLanguage(languageForPath(pathname));
+  setLanguageOfPrerenderedPage(pathname);
 }
 
 // CSP: Emotion inserts its styles with the nonce generate-nonce.js wrote

@@ -5,6 +5,7 @@ import { BlogPageShellProps, createBlogPages } from "@yasserzakywafaa/client-cor
 
 import Page from "src/components/shared/Page/Page";
 import { routes } from "src/application/routes";
+import { useBlogPrerenderHead } from "./useBlogPrerenderHead";
 
 /*
  * The blog's list and post pages come from client-core; this is aodit's part.
@@ -13,10 +14,18 @@ import { routes } from "src/application/routes";
  */
 /** The site's page shell; `blog-content` keeps the global link style (App.scss) off the blog's own links. */
 const BlogPage = ({ children, ...props }: BlogPageShellProps) => (
-  <Page {...props}>
+  <Page {...props} prerenderHead={useBlogPrerenderHead(props.seo?.segment, publisher)}>
     <div className="blog-content">{children}</div>
   </Page>
 );
+
+/** The publisher in the posts' JSON-LD. */
+const publisher = () => ({
+  "@type": "Organization",
+  name: "Swiss Lab of Intelligence (SwissLI AG)",
+  url: getBaseUrl(),
+  logo: getImageUrl("/icons/icon_512x512.png"),
+});
 
 export const { BlogIndexPage, BlogPostPage } = createBlogPages({
   apiUrl: PUBLIC_API_URL,
@@ -26,11 +35,5 @@ export const { BlogIndexPage, BlogPostPage } = createBlogPages({
   blogPath: routes.blog,
   // The call to action under each post books a demo.
   ctaPath: (localizedPath) => localizedPath(routes.demo),
-  // The publisher in the posts' JSON-LD.
-  publisher: () => ({
-    "@type": "Organization",
-    name: "Swiss Lab of Intelligence (SwissLI AG)",
-    url: getBaseUrl(),
-    logo: getImageUrl("/icons/icon_512x512.png"),
-  }),
+  publisher,
 });

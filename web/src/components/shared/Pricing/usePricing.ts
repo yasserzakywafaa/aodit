@@ -38,6 +38,7 @@ export const usePricing = () => {
   const {
     store: {
       state: {
+        isFetchingUserInfo,
         auth: { user, isAuthenticated },
         userType: {
           isFreeUser,
@@ -140,6 +141,9 @@ export const usePricing = () => {
   const handleOnSubscribeClick = async (
     subscriptionPlan: SubscriptionPlanEnum,
   ) => {
+    // Until the signed-in user is known, a click would open the register modal.
+    if (isFetchingUserInfo) return;
+
     trackEvent("subscribe_click", {
       plan: subscriptionPlan,
       is_authenticated: isAuthenticated,
@@ -564,9 +568,13 @@ export const usePricing = () => {
     },
   ];
 
+  /** Plan buttons wait for the signed-in user (prerendered pages show them first). */
+  const untilUserKnown = <T extends { buttonDisabled?: boolean }>(list: T[]) =>
+    isFetchingUserInfo ? list.map((plan) => ({ ...plan, buttonDisabled: true })) : list;
+
   return {
-    plans,
-    plansForTable,
+    plans: untilUserKnown(plans),
+    plansForTable: untilUserKnown(plansForTable),
     prices,
     getPrice,
     getCurrency,

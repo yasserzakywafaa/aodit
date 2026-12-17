@@ -1,10 +1,10 @@
 import FeaturesPage from "./FeaturesPage";
 import {
-  getEffectiveRegion,
   parseRegionOverride,
   setRegionCookie,
 } from "src/application/shared/regionContent";
 import { useEffect } from "react";
+import { useEffectiveRegion } from "src/shared/hooks/useEffectiveRegion";
 import { useLocation } from "react-router-dom";
 
 /**
@@ -12,8 +12,8 @@ import { useLocation } from "react-router-dom";
  * Edge Middleware sets the cookie on Vercel; locally we rely on query + cookie.
  */
 const FeaturesHomeRoute = () => {
-  const { pathname, search } = useLocation();
-  const region = getEffectiveRegion(pathname, search);
+  const { search } = useLocation();
+  const region = useEffectiveRegion();
 
   useEffect(() => {
     const explicit = parseRegionOverride(

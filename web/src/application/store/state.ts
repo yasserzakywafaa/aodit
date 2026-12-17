@@ -53,7 +53,10 @@ export const resolveThemePreferenceForUser = (
 export const getThemePreference = resolveThemePreferenceForUser;
 
 export const getApplicationInitialState = (): ApplicationInitialState => {
-  const storedUser = localStorage.getItem(APP_CONSTANTS.LOCAL_STORAGE.USER);
+  const storedUser =
+    typeof window === "undefined"
+      ? null
+      : localStorage.getItem(APP_CONSTANTS.LOCAL_STORAGE.USER);
   const parsedUser = storedUser ? JSON.parse(storedUser) : null;
 
   return {

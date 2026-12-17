@@ -51,6 +51,7 @@ import {
   getHreflangAlternates,
 } from "src/application/shared/regionContent";
 import { useRegionHomeContent } from "src/i18n/useRegionHomeContent";
+import { useVisitorLanguageAfterHydration } from "src/i18n/prerenderLanguage";
 
 interface FeaturesPageProps {
   /**
@@ -70,6 +71,8 @@ const FeaturesPage = ({
   landingContent,
 }: FeaturesPageProps = {}) => {
   const { t } = useTranslation(["page", "common"]);
+  // /ch hydrates in English, then shows the visitor's own language.
+  useVisitorLanguageAfterHydration();
   const navigate = useNavigate();
   const localizedPath = useLocalizedPath();
   const {

@@ -1,4 +1,7 @@
-import { getPrerenderPaths } from "@yasserzakywafaa/client-core/web/i18n";
+import {
+  getPrerenderPaths,
+  parseLocalizedPathname,
+} from "@yasserzakywafaa/client-core/web/i18n";
 
 import {
   LANDING_PAGES,
@@ -147,3 +150,16 @@ export const sitemapPaths: string[] = [
   ...localeSitemapPaths,
   routes.featuresCh,
 ];
+
+/**
+ * Paths with prerendered HTML: "/", the Swiss home and every locale page
+ * (incl. blog posts). Everything else (login, dashboard) is the SPA fallback.
+ */
+export const isPrerenderedPath = (pathname: string): boolean => {
+  const path = pathname.replace(/\/+$/, "") || routes.root;
+  return (
+    path === routes.root ||
+    path === routes.featuresCh ||
+    parseLocalizedPathname(path).locale !== null
+  );
+};

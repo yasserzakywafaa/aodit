@@ -25,6 +25,7 @@ import { trackEvent } from "src/shared/utils/ga4";
 import { useAppResolvedThemeMode } from "src/application/hooks/useAppResolvedThemeMode";
 import { useApplicationContext } from "src/application/store/Provider";
 import { MainLandmark } from "./MainLandmark";
+import { usePrerenderHead } from "./usePrerenderHead";
 
 export interface HreflangAlternate {
   hreflang: string;
@@ -46,7 +47,12 @@ export interface PageProps {
   style?: CSSProperties;
   children?: React.ReactNode;
   containerProps?: OverridableComponent<ContainerTypeMap<{}, "div">>;
+  /** Extra head tags for the prerendered HTML (after the page's own). */
+  prerenderHead?: Array<[string, string]>;
 }
+
+/** Stable reference: usePageSeo lists it as an effect dependency. */
+const getAppUrl = () => APP_CONSTANTS.APP_URL;
 
 const Page = (params: PageProps) => {
   const {
@@ -152,11 +158,13 @@ const Page = (params: PageProps) => {
     }
   }, [location.hash]);
 
+  usePrerenderHead(params);
+
   usePageSeo({
     title,
     noIndex,
     seo,
-    getAppUrl: () => APP_CONSTANTS.APP_URL,
+    getAppUrl,
   });
 
   useEffect(() => {

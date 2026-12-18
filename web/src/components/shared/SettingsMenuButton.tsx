@@ -6,7 +6,7 @@ import { LanguageSwitcher } from "@yasserzakywafaa/client-core/web/i18n";
 import { SettingsPanel, SettingsPanelRow, ThemeSwitcher } from "@yasserzakywafaa/client-core/web";
 import { SupportedLang } from "@yasserzakywafaa/client-core";
 import { useApplicationContext } from "src/application/store/Provider";
-import { useDetectBrowserType } from "@yasserzakywafaa/client-core/web";
+import { useDetectBrowserType } from "src/shared/hooks/useDetectBrowserType";
 import { useLocaleContext } from "@yasserzakywafaa/client-core/web/i18n";
 import { useTheme } from "@mui/material/styles";
 import { useTranslation } from "react-i18next";

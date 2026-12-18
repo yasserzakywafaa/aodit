@@ -78,12 +78,16 @@ const IndustriesHub = () => {
     >
       <Box
         component="section"
-        sx={{
-          py: { xs: 8, md: 12 },
-          borderBottom: "1px solid",
-          borderColor: "divider",
-          background: (theme) =>
-            `linear-gradient(180deg, ${alpha(theme.palette.primary.main, theme.palette.mode === "dark" ? 0.14 : 0.06)} 0%, ${theme.palette.background.default} 65%)`,
+        sx={(theme) => {
+          const hero = (strength: number) =>
+            `linear-gradient(180deg, ${alpha(theme.palette.primary.main, strength)} 0%, ${theme.vars.palette.background.default} 65%)`;
+          return {
+            py: { xs: 8, md: 12 },
+            borderBottom: "1px solid",
+            borderColor: "divider",
+            background: hero(0.14),
+            ...theme.applyStyles("light", { background: hero(0.06) }),
+          };
         }}
       >
         <Container maxWidth="lg">
@@ -153,13 +157,12 @@ const IndustriesHub = () => {
                     borderColor: "divider",
                     transition:
                       "transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease",
-                    "&:hover": {
-                      boxShadow: (theme) =>
-                        `0 12px 28px ${alpha(
-                          theme.palette.primary.main,
-                          theme.palette.mode === "dark" ? 0.28 : 0.18,
-                        )}`,
-                    },
+                    "&:hover": (theme) => ({
+                      boxShadow: `0 12px 28px ${alpha(theme.palette.primary.main, 0.28)}`,
+                      ...theme.applyStyles("light", {
+                        boxShadow: `0 12px 28px ${alpha(theme.palette.primary.main, 0.18)}`,
+                      }),
+                    }),
                   }}
                 >
                   <CardContent sx={{ p: { xs: 1.5, sm: 2 }, flexGrow: 1 }}>
@@ -172,19 +175,18 @@ const IndustriesHub = () => {
                         mb: 1.5
                       }}>
                       <Box
-                        sx={{
+                        sx={(theme) => ({
                           display: "inline-flex",
                           alignItems: "center",
                           justifyContent: "center",
                           p: 0.75,
                           borderRadius: 1.5,
                           color: "primary.main",
-                          bgcolor: (theme) =>
-                            alpha(
-                              theme.palette.primary.main,
-                              theme.palette.mode === "dark" ? 0.18 : 0.1,
-                            ),
-                        }}
+                          bgcolor: alpha(theme.palette.primary.main, 0.18),
+                          ...theme.applyStyles("light", {
+                            bgcolor: alpha(theme.palette.primary.main, 0.1),
+                          }),
+                        })}
                       >
                         <IndustryIcon fontSize="small" />
                       </Box>

@@ -1,11 +1,9 @@
 import "./Footer.scss";
 
 import Logo, { LogoComponentEnum } from "../Logo";
-import {
-  getEffectiveRegion,
-  setRegionCookie,
-} from "src/application/shared/regionContent";
-import { useLocation, useNavigate } from "react-router-dom";
+import { setRegionCookie } from "src/application/shared/regionContent";
+import { useEffectiveRegion } from "src/shared/hooks/useEffectiveRegion";
+import { useNavigate } from "react-router-dom";
 
 import Box from "@mui/material/Box";
 import Container from "@mui/material/Container";
@@ -65,9 +63,8 @@ const FOOTER_SECTIONS_GLOBAL = [
 const Footer = () => {
   const { t } = useTranslation("common");
   const navigate = useNavigate();
-  const location = useLocation();
   const localizedPath = useLocalizedPath();
-  const region = getEffectiveRegion(location.pathname, location.search);
+  const region = useEffectiveRegion();
   const [regionAnchor, setRegionAnchor] = useState<null | HTMLElement>(null);
 
   const handleSectionClick = (href: string) => (e: React.MouseEvent) => {

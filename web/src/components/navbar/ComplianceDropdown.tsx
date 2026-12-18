@@ -4,8 +4,7 @@ import { Box, Button, Menu, MenuItem, Stack, Typography } from "@mui/material";
 import SwissFlag from "src/assets/images/switzerland_flag.png";
 import { routes } from "src/application/routes";
 import { useLocalizedPath } from "@yasserzakywafaa/client-core/web/i18n";
-import { getEffectiveRegion } from "src/application/shared/regionContent";
-import { useLocation } from "react-router-dom";
+import { useEffectiveRegion } from "src/shared/hooks/useEffectiveRegion";
 import { useTranslation } from "react-i18next";
 
 const COMPLIANCE_ITEMS = [
@@ -19,9 +18,8 @@ const COMPLIANCE_ITEMS = [
 
 const ComplianceDropdown = () => {
   const { t } = useTranslation("common");
-  const location = useLocation();
   const localizedPath = useLocalizedPath();
-  const region = getEffectiveRegion(location.pathname, location.search);
+  const region = useEffectiveRegion();
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
 

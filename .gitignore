@@ -44,3 +44,10 @@ aodit*.tar.gz.sha256
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# React Router typegen
+.react-router/
+
+# Build output (old SSR folder, Vercel preset result)
+**/server-dist/
+.vercel/

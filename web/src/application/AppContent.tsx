@@ -1,8 +1,8 @@
 import "./App.scss";
 
-import { BrowserRouter, Route, Routes } from "react-router-dom";
-import { getThemedTheme } from "./shared/themes";
-import { lazy, useEffect } from "react";
+import { Route, Routes, useLocation } from "react-router-dom";
+import { createAppTheme } from "./shared/themes";
+import { lazy, useEffect, useMemo } from "react";
 
 import APP_CONSTANTS from "./shared/app_constants";
 import CookiePolicy from "src/components/shared/CookiePolicy/CookiePolicy";
@@ -20,21 +20,22 @@ import { ThemeProvider } from "@mui/material/styles";
 import { hasAdminRights } from "src/shared/utils/getUserRoles";
 import {
   ALL_PUBLIC_SEGMENTS,
+  isPrerenderedPath,
   routes,
   toPublicSegment,
 } from "./routes";
-import { useAppResolvedThemeMode } from "./hooks/useAppResolvedThemeMode";
 import { useApplicationContext } from "./store/Provider";
+import { ColorSchemeSync } from "./ColorSchemeSync";
+import { DEFAULT_THEME_PREFERENCE } from "./store/state";
 import { GA4_OPTIONS } from "src/shared/utils/ga4";
-import { applyThemeToDOM } from "./store/store";
-import { useDeviceSize } from "@yasserzakywafaa/client-core/web";
+import { useDeviceSize } from "src/shared/hooks/useDeviceSize";
 import {
   LocaleLayout,
   LocaleProvider,
-  LocaleRedirect,
   useAppDirection,
 } from "@yasserzakywafaa/client-core/web/i18n";
 import i18n from "src/i18n/init";
+import { ErrorBoundary } from "src/components/shared/ErrorBoundary";
 
 const FeaturesPage = lazy(() => import("../Pages/Features/FeaturesPage"));
 const FeaturesHomeRoute = lazy(
@@ -149,35 +150,38 @@ const AppContent = () => {
   } = useApplicationContext();
   const { isDesktop } = useDeviceSize();
   const direction = useAppDirection();
-  const resolvedThemeMode = useAppResolvedThemeMode();
-  const theme = getThemedTheme(resolvedThemeMode, direction);
+  const theme = useMemo(() => createAppTheme(direction), [direction]);
+  const { pathname } = useLocation();
+  // Prerendered (public) pages render straight away, so the HTML hydrates
+  // as is; the app pages wait for the signed-in user as before.
+  const isWaitingForUser =
+    state.isFetchingUserInfo && !isPrerenderedPath(pathname);
 
   useEffect(() => {
     handleInitialAuthentication();
   }, []);
 
-  useEffect(() => {
-    applyThemeToDOM(resolvedThemeMode);
-  }, [resolvedThemeMode]);
-
   return (
-    <ThemeProvider theme={theme}>
+    <ThemeProvider
+      theme={theme}
+      defaultMode={DEFAULT_THEME_PREFERENCE}
+      modeStorageKey={APP_CONSTANTS.DESIGN.LOCAL_STORAGE_APP_THEME}
+    >
+      <ColorSchemeSync preference={state.themePreference} />
       <CssBaseline />
       <Analytics {...GA4_OPTIONS} />
       {isDesktop && <CustomCursor />}
 
-      {state.isFetchingUserInfo && (
-        <LoaderSpinner variant={LoaderVariantEnum.Dots} />
-      )}
+      {isWaitingForUser && <LoaderSpinner variant={LoaderVariantEnum.Dots} />}
 
-      {!state.isFetchingUserInfo && (
-        <BrowserRouter>
-          <LocaleProvider publicSegments={ALL_PUBLIC_SEGMENTS} i18n={i18n}>
-            <Ga4PageView />
-            <Ga4ScrollDepth />
+      {!isWaitingForUser && (
+        <LocaleProvider publicSegments={ALL_PUBLIC_SEGMENTS} i18n={i18n}>
+          <Ga4PageView />
+          <Ga4ScrollDepth />
+          {/* A page that fails as a whole (not just its content) still
+              leaves the app running: the next link resets it. */}
+          <ErrorBoundary resetKey={pathname}>
             <Routes>
-              <Route path={routes.root} element={<LocaleRedirect />} />
-
               {/* Flat routes — outside /:locale (auth, Swiss home, app) */}
               <Route path={routes.auth.login} element={<LoginPage />} />
               {!APP_CONSTANTS.IS_PROD && (
@@ -329,9 +333,9 @@ const AppContent = () => {
 
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
-            <CookiePolicy />
-          </LocaleProvider>
-        </BrowserRouter>
+          </ErrorBoundary>
+          <CookiePolicy />
+        </LocaleProvider>
       )}
     </ThemeProvider>
   );

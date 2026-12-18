@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { headTag, useServerHead } from "@yasserzakywafaa/client-core/web/framework";
 
 /**
  * Hook to inject Schema.org JSON-LD structured data into the page
@@ -9,6 +10,11 @@ export const useSchemaOrg = (
   schema: object | null,
   id: string = "schema-org"
 ) => {
+  // Prerender: the effect below never runs on the server.
+  useServerHead(
+    typeof window === "undefined" && schema ? [headTag.jsonLd(id, schema)] : null,
+  );
+
   useEffect(() => {
     if (!schema) {
       // Remove existing schema if schema is null

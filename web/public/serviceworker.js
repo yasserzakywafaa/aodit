@@ -77,9 +77,13 @@ const onFetch = (event) => {
           });
           return networkResponse;
         })
-        .catch(() => {
-          return caches.match(event.request);
-        }),
+        // Offline and not cached: a network error, not undefined (which
+        // throws "Failed to convert value to 'Response'").
+        .catch(() =>
+          caches
+            .match(event.request)
+            .then((cached) => cached ?? Response.error()),
+        ),
     );
   }
 };

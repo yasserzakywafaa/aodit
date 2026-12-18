@@ -48,7 +48,7 @@ const CONFIG = {
   // Paths
   FRONTEND_DEV_PATH: path.resolve("../web/public"),
   FRONTEND_BUILD_PATH:
-    process.env.FRONTEND_BUILD_PATH || path.resolve("../web/dist"),
+    process.env.FRONTEND_BUILD_PATH || path.resolve("../web/build/client"),
   SERVE_STATIC_CONTENT: process.env.SERVE_STATIC_CONTENT,
 
   // GitLab

@@ -1,4 +1,6 @@
-import { Theme, createTheme } from "@mui/material/styles";
+import { Theme, ThemeOptions, createTheme } from "@mui/material/styles";
+// Types theme.vars (CSS variables) as always present.
+import type {} from "@mui/material/themeCssVarsAugmentation";
 
 export const white = "#FFFFFF";
 export const lightGreen = "#F7F8FA";
@@ -54,14 +56,8 @@ export const dataGridStyle = (theme: Theme): object => ({
   },
 });
 
-export const theme = createTheme({
-  palette: {
-    primary: {
-      main: primaryColor,
-    },
-    secondary: { main: secondaryColor },
-    error: { main: red },
-  },
+/** Typography and component styles shared by the light and dark schemes. */
+const themeOptions: ThemeOptions = {
   typography: {
     fontFamily: fontFamilyInter,
     h1: {
@@ -161,36 +157,41 @@ export const theme = createTheme({
       },
     },
   },
-});
+};
 
-export const lightTheme = createTheme({
-  ...theme,
-  palette: {
-    mode: "light",
-    primary: { main: primaryColor },
-    secondary: { main: secondaryColor },
-    background: { default: white },
-    text: { primary: secondaryColor, secondary: grey },
-    divider: "rgba(27, 42, 74, 0.12)",
-  },
-});
+const lightPalette = {
+  primary: { main: primaryColor },
+  secondary: { main: secondaryColor },
+  error: { main: red },
+  background: { default: white },
+  text: { primary: secondaryColor, secondary: grey },
+  divider: "rgba(27, 42, 74, 0.12)",
+};
 
-export const darkTheme = createTheme({
-  ...theme,
-  palette: {
-    mode: "dark",
-    primary: { main: primaryColor },
-    secondary: { main: white },
-    background: { default: black },
-    text: { primary: white, secondary: white },
-    divider: "rgba(255, 255, 255, 0.12)",
-  },
-});
+const darkPalette = {
+  primary: { main: primaryColor },
+  secondary: { main: white },
+  error: { main: red },
+  background: { default: black },
+  text: { primary: white, secondary: white },
+  divider: "rgba(255, 255, 255, 0.12)",
+};
 
-export function getThemedTheme(
-  mode: "light" | "dark",
-  direction: "ltr" | "rtl" = "ltr",
-) {
-  const base = mode === "light" ? lightTheme : darkTheme;
-  return createTheme({ ...base, direction });
-}
+/**
+ * One theme for both schemes, written as CSS variables: the server renders
+ * the same HTML for everyone and the `light`/`dark` class on <html> (set
+ * before the first paint by InitColorSchemeScript) picks the colours.
+ * Dark is the default. In sx, branch on the scheme with theme.applyStyles
+ * and read scheme colours from theme.vars, never from theme.palette.mode.
+ */
+export const createAppTheme = (direction: "ltr" | "rtl" = "ltr") =>
+  createTheme({
+    ...themeOptions,
+    direction,
+    cssVariables: { colorSchemeSelector: "class" },
+    defaultColorScheme: "dark",
+    colorSchemes: {
+      light: { palette: lightPalette },
+      dark: { palette: darkPalette },
+    },
+  });

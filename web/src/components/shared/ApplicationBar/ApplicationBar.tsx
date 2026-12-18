@@ -11,7 +11,8 @@ import { routes } from "src/application/routes";
 import { scrollToSection } from "@yasserzakywafaa/client-core/web";
 import { trackEvent } from "src/shared/utils/ga4";
 import { useApplicationContext } from "src/application/store/Provider";
-import { useDetectScroll, useDeviceSize } from "@yasserzakywafaa/client-core/web";
+import { useDetectScroll } from "@yasserzakywafaa/client-core/web";
+import { useDeviceSize } from "src/shared/hooks/useDeviceSize";
 import { useLocalizedPath } from "@yasserzakywafaa/client-core/web/i18n";
 import { useLoginModalContext } from "src/components/Modals/LoginModal/store/Provider";
 import { useRegisterModalContext } from "src/components/Modals/RegisterModal/store/Provider";
@@ -139,7 +140,7 @@ const ApplicationBar = () => {
             boxShadow: 0,
             bgcolor: "background.default",
             backgroundImage: "none",
-            borderBottom: `1px solid ${theme.palette.divider}`,
+            borderBottom: `1px solid ${theme.vars.palette.divider}`,
             backdropFilter: "blur(12px)",
           })}
         >

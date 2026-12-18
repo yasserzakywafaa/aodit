@@ -2,12 +2,7 @@ import "./Page.scss";
 
 import { CSSProperties, useEffect } from "react";
 import { Container, ContainerTypeMap } from "@mui/material";
-import {
-  black,
-  darkTheme,
-  lightTheme,
-  white,
-} from "src/application/shared/themes";
+import { black, white } from "src/application/shared/themes";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 
 import APP_CONSTANTS from "src/application/shared/app_constants";
@@ -25,6 +20,8 @@ import { trackEvent } from "src/shared/utils/ga4";
 import { useAppResolvedThemeMode } from "src/application/hooks/useAppResolvedThemeMode";
 import { useApplicationContext } from "src/application/store/Provider";
 import { MainLandmark } from "./MainLandmark";
+import { ErrorBoundary } from "src/components/shared/ErrorBoundary";
+import { usePrerenderHead } from "./usePrerenderHead";
 
 export interface HreflangAlternate {
   hreflang: string;
@@ -46,7 +43,12 @@ export interface PageProps {
   style?: CSSProperties;
   children?: React.ReactNode;
   containerProps?: OverridableComponent<ContainerTypeMap<{}, "div">>;
+  /** Extra head tags for the prerendered HTML (after the page's own). */
+  prerenderHead?: Array<[string, string]>;
 }
+
+/** Stable reference: usePageSeo lists it as an effect dependency. */
+const getAppUrl = () => APP_CONSTANTS.APP_URL;
 
 const Page = (params: PageProps) => {
   const {
@@ -66,7 +68,7 @@ const Page = (params: PageProps) => {
   } = params;
   const {
     store: {
-      state: { isFetching, themePreference },
+      state: { isFetching },
       setPreviousUrl,
     },
     manager: { handleFetchUserInfo, handleSetAuthInfo },
@@ -116,10 +118,6 @@ const Page = (params: PageProps) => {
   };
 
   useEffect(() => {
-    localStorage.setItem(
-      APP_CONSTANTS.DESIGN.LOCAL_STORAGE_APP_THEME,
-      themePreference,
-    );
     const themeColorMetaTag = document.getElementById("theme-color");
     themeColorMetaTag &&
       themeColorMetaTag.setAttribute(
@@ -132,7 +130,7 @@ const Page = (params: PageProps) => {
     return () => {
       setPreviousUrl(location.pathname);
     };
-  }, [themePreference, resolvedThemeMode, location.pathname]);
+  }, [resolvedThemeMode, location.pathname]);
 
   useEffect(() => {
     if (authStatus && provider && userId) {
@@ -152,11 +150,13 @@ const Page = (params: PageProps) => {
     }
   }, [location.hash]);
 
+  usePrerenderHead(params);
+
   usePageSeo({
     title,
     noIndex,
     seo,
-    getAppUrl: () => APP_CONSTANTS.APP_URL,
+    getAppUrl,
   });
 
   useEffect(() => {
@@ -254,30 +254,22 @@ const Page = (params: PageProps) => {
   }, [isPageLoading]);
 
   return (
-    <>
-      <div
-        style={{
-          background:
-            resolvedThemeMode === "dark"
-              ? darkTheme.palette.background.default
-              : lightTheme.palette.background.default,
-        }}
-      />
+    <Container id={id} style={style} className={pageClassNames} {...containerProps}>
+      <Notification />
 
-      <Container id={id} style={style} className={pageClassNames} {...containerProps}>
-        <Notification />
+      <ApplicationBar />
 
-        <ApplicationBar />
+      <ScrollToTopButton />
 
-        <ScrollToTopButton />
+      <MainLandmark>
+        {/* A crash in the page's content keeps the header and footer. */}
+        <ErrorBoundary resetKey={location.pathname}>{children}</ErrorBoundary>
+      </MainLandmark>
 
-        <MainLandmark>{children}</MainLandmark>
+      {isPageLoading && <LoaderSpinner position="fixed" />}
 
-        {isPageLoading && <LoaderSpinner position="fixed" />}
-
-        <Footer />
-      </Container>
-    </>
+      <Footer />
+    </Container>
   );
 };
 

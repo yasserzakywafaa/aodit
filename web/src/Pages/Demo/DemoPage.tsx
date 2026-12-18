@@ -27,11 +27,11 @@ import Page from "src/components/shared/Page/Page";
 import { alpha } from "@mui/material/styles";
 import { routes } from "src/application/routes";
 import { trackEvent } from "src/shared/utils/ga4";
-import { useAppResolvedThemeMode } from "src/application/hooks/useAppResolvedThemeMode";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { useLocalizedPath } from "@yasserzakywafaa/client-core/web/i18n";
+import { ErrorBoundary } from "src/components/shared/ErrorBoundary";
 
 // ---------------------------------------------------------------------------
 // Sub-components
@@ -112,9 +112,6 @@ const DemoPage = () => {
   const { t } = useTranslation("demo");
   const navigate = useNavigate();
   const localizedPath = useLocalizedPath();
-  const resolvedThemeMode = useAppResolvedThemeMode();
-
-  const isDark = resolvedThemeMode === "dark";
 
   useEffect(() => {
     trackEvent("demo_start", {
@@ -254,12 +251,17 @@ const DemoPage = () => {
       {/* ================================================================== */}
       <Box
         component="section"
-        sx={{
+        sx={(theme) => ({
           py: { xs: 5, md: 7 },
-          bgcolor: isDark ? alpha("#000", 0.4) : alpha(primaryColor, 0.025),
-        }}
+          bgcolor: alpha("#000", 0.4),
+          ...theme.applyStyles("light", {
+            bgcolor: alpha(primaryColor, 0.025),
+          }),
+        })}
       >
-        <AoditDemoPlayground sourceLabel={t("page.sourceLabel")} />
+        <ErrorBoundary variant="section">
+          <AoditDemoPlayground sourceLabel={t("page.sourceLabel")} />
+        </ErrorBoundary>
       </Box>
       {/* ================================================================== */}
       {/* HOW IT WORKS                                                        */}
@@ -290,16 +292,19 @@ const DemoPage = () => {
               gap: { xs: 4, sm: 5 },
             }}
           >
-            {(t("page.steps", { returnObjects: true }) as { title: string; body: string }[]).map(
-              (step, i) => (
-                <HowItWorksStep
-                  key={step.title}
-                  number={`0${i + 1}`}
-                  title={step.title}
-                  body={step.body}
-                />
-              ),
-            )}
+            {(
+              t("page.steps", { returnObjects: true }) as {
+                title: string;
+                body: string;
+              }[]
+            ).map((step, i) => (
+              <HowItWorksStep
+                key={step.title}
+                number={`0${i + 1}`}
+                title={step.title}
+                body={step.body}
+              />
+            ))}
           </Box>
 
           <Divider sx={{ my: 6, borderColor: alpha(primaryColor, 0.12) }} />
@@ -345,13 +350,12 @@ const DemoPage = () => {
       {/* ================================================================== */}
       <Box
         component="section"
-        sx={{
+        sx={(theme) => ({
           py: { xs: 6, md: 8 },
-          bgcolor: isDark
-            ? alpha(secondaryColor, 0.1)
-            : primaryColorOpaqueEight,
+          bgcolor: alpha(secondaryColor, 0.1),
           borderTop: `1px solid ${alpha(primaryColor, 0.1)}`,
-        }}
+          ...theme.applyStyles("light", { bgcolor: primaryColorOpaqueEight }),
+        })}
       >
         <Container maxWidth="md">
           <Typography
@@ -399,13 +403,15 @@ const DemoPage = () => {
                 key={row.score}
                 direction="row"
                 spacing={1.5}
-                sx={{
+                sx={(theme) => ({
                   alignItems: "flex-start",
                   p: 1.75,
                   border: `1px solid`,
                   borderColor: "divider",
-                  bgcolor: isDark ? alpha("#000", 0.2) : "#fff"
-                }}>
+                  bgcolor: alpha("#000", 0.2),
+                  ...theme.applyStyles("light", { bgcolor: "#fff" }),
+                })}
+              >
                 <Chip
                   label={row.score}
                   color={

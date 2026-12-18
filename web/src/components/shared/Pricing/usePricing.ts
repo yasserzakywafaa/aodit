@@ -38,6 +38,7 @@ export const usePricing = () => {
   const {
     store: {
       state: {
+        isFetchingUserInfo,
         auth: { user, isAuthenticated },
         userType: {
           isFreeUser,
@@ -53,10 +54,22 @@ export const usePricing = () => {
 
   const {
     store: {
-      state: { products, prices },
+      state: { products: rawProducts, prices: rawPrices },
     },
     manager: { handleCreateCheckoutSession },
   } = usePaymentContext();
+
+  // A bad or empty API response must not crash the page: treat it as no plans.
+  const products = Array.isArray(rawProducts) ? rawProducts.filter(Boolean) : [];
+  // Each product carries its own prices; the global list is only the first
+  // page Stripe returns, so it can miss some.
+  const prices = [
+    ...(Array.isArray(rawPrices) ? rawPrices : []),
+    ...products.flatMap((product) => product.prices ?? []),
+  ].filter(
+    (price, index, all) =>
+      price && all.findIndex((other) => other?.id === price.id) === index,
+  );
 
   const {
     store: {
@@ -75,7 +88,7 @@ export const usePricing = () => {
       const productName = product.name.toLocaleLowerCase();
       if (
         productName.includes(planName) &&
-        product.prices.find((price) => price.recurring?.interval === "month")
+        product.prices?.find((price) => price.recurring?.interval === "month")
       ) {
         return product;
       } else return;
@@ -88,7 +101,7 @@ export const usePricing = () => {
     const currentPlan = products.find((product) => {
       if (
         product.name.toLocaleLowerCase().includes(plan) &&
-        product.prices.find((price) => price.recurring?.interval === "year")
+        product.prices?.find((price) => price.recurring?.interval === "year")
       ) {
         return product;
       } else return;
@@ -106,7 +119,7 @@ export const usePricing = () => {
   };
 
   const getPrice = (product: Product) => {
-    const currentProductPrices = product.prices.flatMap((price) => price.id);
+    const currentProductPrices = (product.prices ?? []).flatMap((price) => price.id);
 
     const monthlyPrice = prices.find(
       (price) =>
@@ -140,6 +153,9 @@ export const usePricing = () => {
   const handleOnSubscribeClick = async (
     subscriptionPlan: SubscriptionPlanEnum,
   ) => {
+    // Until the signed-in user is known, a click would open the register modal.
+    if (isFetchingUserInfo) return;
+
     trackEvent("subscribe_click", {
       plan: subscriptionPlan,
       is_authenticated: isAuthenticated,
@@ -564,9 +580,31 @@ export const usePricing = () => {
     },
   ];
 
+  /**
+   * Paid plans need their product and a price to be shown (not at 0) and
+   * bought; plan buttons wait for the signed-in user (prerendered pages show
+   * them first).
+   */
+  const forSale = <
+    T extends { title: SubscriptionPlanEnum; product?: Product; buttonDisabled?: boolean },
+  >(
+    list: T[],
+  ) =>
+    list
+      .filter(
+        (plan) =>
+          plan.title === SubscriptionPlanEnum.Free ||
+          (plan.product && getPrice(plan.product).monthly > 0),
+      )
+      .map((plan) =>
+        isFetchingUserInfo ? { ...plan, buttonDisabled: true } : plan,
+      );
+
   return {
-    plans,
-    plansForTable,
+    plans: forSale(plans),
+    /** Every plan, priced or not (the plan a subscriber is on). */
+    allPlans: plans,
+    plansForTable: forSale(plansForTable),
     prices,
     getPrice,
     getCurrency,

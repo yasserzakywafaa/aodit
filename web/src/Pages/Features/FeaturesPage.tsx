@@ -34,7 +34,7 @@ import ComplianceLogosSection from "./features/ComplianceLogosSection";
 import DownloadReportSection from "./features/DownloadReportSection";
 import type { LandingPageContent } from "src/application/shared/landingPages";
 import Page from "src/components/shared/Page/Page";
-import { alpha } from "@mui/material/styles";
+import { Theme, alpha } from "@mui/material/styles";
 import APP_CONSTANTS from "src/application/shared/app_constants";
 import euHostedImg from "src/assets/images/eu_hosted.webp";
 import { routes, toPublicSegment } from "src/application/routes";
@@ -51,6 +51,8 @@ import {
   getHreflangAlternates,
 } from "src/application/shared/regionContent";
 import { useRegionHomeContent } from "src/i18n/useRegionHomeContent";
+import { useVisitorLanguageAfterHydration } from "src/i18n/prerenderLanguage";
+import { ErrorBoundary } from "src/components/shared/ErrorBoundary";
 
 interface FeaturesPageProps {
   /**
@@ -65,11 +67,19 @@ interface FeaturesPageProps {
   landingContent?: LandingPageContent;
 }
 
+/** A faint band behind alternate rows and quiet sections. */
+const subtleBandSx = (theme: Theme) => ({
+  bgcolor: "rgba(255,255,255,0.02)",
+  ...theme.applyStyles("light", { bgcolor: "rgba(0,0,0,0.015)" }),
+});
+
 const FeaturesPage = ({
   region = "global",
   landingContent,
 }: FeaturesPageProps = {}) => {
   const { t } = useTranslation(["page", "common"]);
+  // /ch hydrates in English, then shows the visitor's own language.
+  useVisitorLanguageAfterHydration();
   const navigate = useNavigate();
   const localizedPath = useLocalizedPath();
   const {
@@ -267,15 +277,17 @@ const FeaturesPage = ({
         </Container>
       </Box>
       <Box component="section" sx={{ py: { xs: 6, md: 8 } }}>
-        <AoditDemoPlayground
-          defaultSystemPrompt={demoDefaultSystemPrompt}
-          storageKey={demoStorageKey}
-          sourceLabel={
-            landingContent?.breadcrumbLabel ??
-            landingContent?.schemaName ??
-            t("cta.home")
-          }
-        />
+        <ErrorBoundary variant="section">
+          <AoditDemoPlayground
+            defaultSystemPrompt={demoDefaultSystemPrompt}
+            storageKey={demoStorageKey}
+            sourceLabel={
+              landingContent?.breadcrumbLabel ??
+              landingContent?.schemaName ??
+              t("cta.home")
+            }
+          />
+        </ErrorBoundary>
       </Box>
       {/* ===== SECTION 3 — FEATURED REPORT ===== */}
       <Box component="section" sx={{ py: { xs: 6, md: 8 } }}>
@@ -286,13 +298,13 @@ const FeaturesPage = ({
       {/* ===== SECTION 4 — WHERE AODIT FITS ===== */}
       <Box
         component="section"
-        sx={{
+        sx={(t) => ({
           py: { xs: 6, md: 8 },
-          bgcolor: (t) =>
-            t.palette.mode === "dark"
-              ? alpha(t.palette.primary.main, 0.04)
-              : alpha(t.palette.primary.main, 0.02),
-        }}
+          bgcolor: alpha(t.palette.primary.main, 0.04),
+          ...t.applyStyles("light", {
+            bgcolor: alpha(t.palette.primary.main, 0.02),
+          }),
+        })}
       >
         <Container maxWidth="md">
           <Typography
@@ -341,16 +353,10 @@ const FeaturesPage = ({
                 ).map(({ phase, role }, i) => (
                   <TableRow
                     key={phase}
-                    sx={{
-                      "&:last-child td": { borderBottom: 0 },
-                      bgcolor:
-                        i % 2 === 1
-                          ? (t) =>
-                              t.palette.mode === "dark"
-                                ? "rgba(255,255,255,0.02)"
-                                : "rgba(0,0,0,0.015)"
-                          : "transparent",
-                    }}
+                    sx={[
+                      { "&:last-child td": { borderBottom: 0 } },
+                      i % 2 === 1 && subtleBandSx,
+                    ]}
                   >
                     <TableCell sx={{ fontWeight: 600, py: 2 }}>
                       {phase}
@@ -407,16 +413,7 @@ const FeaturesPage = ({
         </Container>
       </Box>
       {/* ===== SECTION 6 — SCOPE BOUNDARIES ===== */}
-      <Box
-        component="section"
-        sx={{
-          py: { xs: 6, md: 8 },
-          bgcolor: (t) =>
-            t.palette.mode === "dark"
-              ? "rgba(255,255,255,0.02)"
-              : "rgba(0,0,0,0.015)",
-        }}
-      >
+      <Box component="section" sx={[{ py: { xs: 6, md: 8 } }, subtleBandSx]}>
         <Container maxWidth="md">
           <Typography
             variant="h4"
@@ -581,7 +578,7 @@ const FeaturesPage = ({
             direction={{ xs: "column", sm: "row" }}
             spacing={1.5}
             sx={{
-              justifyContent: "center"
+              justifyContent: "center",
             }}
           >
             <Button

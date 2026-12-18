@@ -46,27 +46,14 @@ hr {
   text-decoration: underline solid var(--aodit-secondary);
 }
 
-.dark {
-  // The blog styles its own links (list rows, contents, Markdown).
-  a:not(.MuiButtonBase-root):not(.blog-content a) {
+// Same in both schemes (:root keeps the weight the .light/.dark rules had).
+// The blog styles its own links (list rows, contents, Markdown).
+:root a:not(.MuiButtonBase-root):not(.blog-content a) {
+  color: var(--aodit-primary);
+  font-weight: 400;
+  text-decoration: underline solid var(--aodit-secondary) !important;
+  &:visited {
     color: var(--aodit-primary);
-    font-weight: 400;
-    text-decoration: underline solid var(--aodit-secondary) !important;
-    &:visited {
-      color: var(--aodit-primary);
-    }
-  }
-}
-
-.light {
-  // The blog styles its own links (list rows, contents, Markdown).
-  a:not(.MuiButtonBase-root):not(.blog-content a) {
-    color: var(--aodit-primary);
-    font-weight: 400;
-    text-decoration: underline solid var(--aodit-secondary) !important;
-    &:visited {
-      color: var(--aodit-primary);
-    }
   }
 }
 

@@ -57,7 +57,8 @@ export default async function handleRequest(
   const pageHead: HeadTags = new Map();
   // window.__PRERENDER_INJECTED for this render only (browser code reads it).
   const html = await runWithPrerenderInjected(
-    { isPrerendering: true, blog: { posts } },
+    // ok: false (API refresh failed): a post missing from `posts` isn't a 404.
+    { isPrerendering: true, blog: { posts, ok: blog.ok } },
     () =>
       renderDocumentToString(
         <I18nextProvider i18n={i18nForRequest}>

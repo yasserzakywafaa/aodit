@@ -55,8 +55,14 @@ const send = (res, file) => {
 
 http
   .createServer((req, res) => {
-    const { pathname } = new URL(req.url ?? "/", "http://localhost");
-    const file = fileFor(decodeURIComponent(pathname));
+    let file;
+    try {
+      const { pathname } = new URL(req.url ?? "/", "http://localhost");
+      file = fileFor(decodeURIComponent(pathname));
+    } catch {
+      res.statusCode = 400;
+      return res.end("Bad request");
+    }
     if (file) return send(res, file);
     if (render) return render(req, res);
     send(res, path.join(client, "index.html"));

@@ -60,8 +60,16 @@ export const usePricing = () => {
   } = usePaymentContext();
 
   // A bad or empty API response must not crash the page: treat it as no plans.
-  const prices = Array.isArray(rawPrices) ? rawPrices.filter(Boolean) : [];
   const products = Array.isArray(rawProducts) ? rawProducts.filter(Boolean) : [];
+  // Each product carries its own prices; the global list is only the first
+  // page Stripe returns, so it can miss some.
+  const prices = [
+    ...(Array.isArray(rawPrices) ? rawPrices : []),
+    ...products.flatMap((product) => product.prices ?? []),
+  ].filter(
+    (price, index, all) =>
+      price && all.findIndex((other) => other?.id === price.id) === index,
+  );
 
   const {
     store: {

@@ -32,6 +32,10 @@ export default defineConfig(({ mode }) => {
     resolve: {
       alias: {
         src: path.resolve(__dirname, "src"),
+        // In v7 react-router-dom only re-exports react-router. Its CommonJS
+        // build requires react-router/dom, which Vercel's file tracing leaves
+        // out, so the server function crashed on every request.
+        "react-router-dom": "react-router",
       },
     },
   };

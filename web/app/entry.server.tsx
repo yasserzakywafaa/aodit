@@ -1,4 +1,3 @@
-import { AsyncLocalStorage } from "node:async_hooks";
 import type { EntryContext } from "react-router";
 import { ServerRouter } from "react-router";
 import { CacheProvider } from "@emotion/react";
@@ -9,6 +8,7 @@ import {
   createEmotionSsr,
   insertIntoHead,
   renderDocumentToString,
+  runWithPrerenderInjected,
 } from "@yasserzakywafaa/client-core/web/framework/server";
 import {
   HeadCollector,
@@ -25,17 +25,6 @@ import { isPrerenderedPath } from "src/application/routes";
 import { languageForPath } from "src/i18n/languageForPath";
 import { defaultHead } from "./document/defaultHead";
 import staticHead from "./document/staticHead.html?raw";
-
-/**
- * Data browser code reads from window.__PRERENDER_INJECTED (globalThis on
- * the server, see the prerenderGlobals Vite plugin), kept per request so
- * concurrent renders never see each other's posts.
- */
-const injected = new AsyncLocalStorage<Record<string, unknown>>();
-Object.defineProperty(globalThis, "__PRERENDER_INJECTED", {
-  configurable: true,
-  get: () => injected.getStore(),
-});
 
 /**
  * Renders a page to complete HTML: the prerendered public pages at build
@@ -66,7 +55,8 @@ export default async function handleRequest(
 
   const emotion = createEmotionSsr({ key: "css" });
   const pageHead: HeadTags = new Map();
-  const html = await injected.run(
+  // window.__PRERENDER_INJECTED for this render only (browser code reads it).
+  const html = await runWithPrerenderInjected(
     { isPrerendering: true, blog: { posts } },
     () =>
       renderDocumentToString(

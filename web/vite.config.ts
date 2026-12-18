@@ -20,9 +20,10 @@ export default defineConfig(({ mode }) => {
       include: ["@emotion/styled", "@emotion/react", "buffer"],
     },
     ssr: {
-      // Bundled into the prerender build so prerenderGlobals can rewrite it
-      // and its CSS/asset imports resolve.
-      noExternal: ["@yasserzakywafaa/client-core"],
+      // Bundled into the server build: client-core so prerenderGlobals can
+      // rewrite it and its CSS/asset imports resolve; react-syntax-highlighter
+      // because its "esm" files aren't marked as ES modules for Node.
+      noExternal: ["@yasserzakywafaa/client-core", "react-syntax-highlighter"],
     },
     server: {
       port: Number(env.REACT_APP_PORT),

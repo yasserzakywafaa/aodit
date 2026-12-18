@@ -98,6 +98,7 @@
     "cancel": "Cancel"
   },
   "errorFallback": {
+    "kicker": "Page error",
     "title": "Oops, something went wrong",
     "body": "This part of the page couldn't load. Reload to try again, or go back to the home page.",
     "reload": "Reload",

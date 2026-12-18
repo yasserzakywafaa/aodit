@@ -11,8 +11,9 @@ const HOMES = ["/en", "/ch"];
 
 /**
  * /sitemap.xml: the public pages and every published post. Rendered on
- * request and cached at the CDN for an hour, so a new post shows up without
- * a redeploy (prerendered once at build time for on-prem).
+ * request and cached at the CDN for up to an hour, so a new post shows up
+ * without a redeploy (prerendered once at build time for on-prem). Not cached
+ * when the blog API couldn't be reached, so it never sticks without posts.
  */
 export async function loader() {
   const origin = resolveAppUrl(import.meta.env).replace(/\/$/, "");
@@ -21,7 +22,7 @@ export async function loader() {
     { hreflang: "en-CH", href: `${origin}/ch` },
     { hreflang: "x-default", href: `${origin}/en` },
   ];
-  const posts = await fetchBlogPosts(resolveBlogBuildApi(import.meta.env), {
+  const { posts, ok } = await fetchBlogPosts(resolveBlogBuildApi(import.meta.env), {
     maxAgeMs: 60_000,
   });
   const entries: SitemapEntry[] = [
@@ -40,8 +41,9 @@ export async function loader() {
   return new Response(buildSitemapXml(origin, entries), {
     headers: {
       "Content-Type": "application/xml; charset=utf-8",
-      "Cache-Control":
-        "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400",
+      "Cache-Control": ok
+        ? "public, max-age=0, s-maxage=1800, stale-while-revalidate=1800"
+        : "no-store",
     },
   });
 }

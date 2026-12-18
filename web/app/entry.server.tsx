@@ -27,9 +27,12 @@ import { languageForPath } from "src/i18n/languageForPath";
 import { defaultHead } from "./document/defaultHead";
 import staticHead from "./document/staticHead.html?raw";
 
-/** Blog pages at the CDN: fresh for 5 min, then served stale while one request refreshes. */
+/**
+ * Blog pages at the CDN: fresh for 5 min, then up to 10 more served stale
+ * while one request refreshes, so a removed post is gone within 15 min.
+ */
 const BLOG_CACHE_CONTROL =
-  "public, max-age=0, s-maxage=300, stale-while-revalidate=86400";
+  "public, max-age=0, s-maxage=300, stale-while-revalidate=600";
 
 /**
  * Data browser code reads from window.__PRERENDER_INJECTED (globalThis on
@@ -56,11 +59,11 @@ export default async function handleRequest(
   const pathname = new URL(request.url).pathname.replace(/(.)\/+$/, "$1");
   const isBlog = isBlogPath(pathname);
 
-  const posts = isBlog
+  const { posts, ok } = isBlog
     ? await fetchBlogPosts(resolveBlogBuildApi(import.meta.env), {
         maxAgeMs: 60_000,
       })
-    : [];
+    : { posts: [], ok: true };
   const language = isPrerenderedPath(pathname)
     ? languageForPath(pathname)
     : "en";
@@ -99,7 +102,10 @@ export default async function handleRequest(
   );
 
   responseHeaders.set("Content-Type", "text/html; charset=utf-8");
-  if (isBlog) responseHeaders.set("Cache-Control", BLOG_CACHE_CONTROL);
+  // Without the API the page has no posts: don't let the CDN keep it.
+  if (isBlog) {
+    responseHeaders.set("Cache-Control", ok ? BLOG_CACHE_CONTROL : "no-store");
+  }
   return new Response(document, {
     headers: responseHeaders,
     status: responseStatusCode,

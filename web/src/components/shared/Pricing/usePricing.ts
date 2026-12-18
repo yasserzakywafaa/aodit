@@ -60,8 +60,8 @@ export const usePricing = () => {
   } = usePaymentContext();
 
   // A bad or empty API response must not crash the page: treat it as no plans.
-  const products = Array.isArray(rawProducts) ? rawProducts.filter(Boolean) : [];
   const prices = Array.isArray(rawPrices) ? rawPrices.filter(Boolean) : [];
+  const products = Array.isArray(rawProducts) ? rawProducts.filter(Boolean) : [];
 
   const {
     store: {
@@ -572,13 +572,31 @@ export const usePricing = () => {
     },
   ];
 
-  /** Plan buttons wait for the signed-in user (prerendered pages show them first). */
-  const untilUserKnown = <T extends { buttonDisabled?: boolean }>(list: T[]) =>
-    isFetchingUserInfo ? list.map((plan) => ({ ...plan, buttonDisabled: true })) : list;
+  /**
+   * Paid plans need their product and a price to be shown (not at 0) and
+   * bought; plan buttons wait for the signed-in user (prerendered pages show
+   * them first).
+   */
+  const forSale = <
+    T extends { title: SubscriptionPlanEnum; product?: Product; buttonDisabled?: boolean },
+  >(
+    list: T[],
+  ) =>
+    list
+      .filter(
+        (plan) =>
+          plan.title === SubscriptionPlanEnum.Free ||
+          (plan.product && getPrice(plan.product).monthly > 0),
+      )
+      .map((plan) =>
+        isFetchingUserInfo ? { ...plan, buttonDisabled: true } : plan,
+      );
 
   return {
-    plans: untilUserKnown(plans),
-    plansForTable: untilUserKnown(plansForTable),
+    plans: forSale(plans),
+    /** Every plan, priced or not (the plan a subscriber is on). */
+    allPlans: plans,
+    plansForTable: forSale(plansForTable),
     prices,
     getPrice,
     getCurrency,

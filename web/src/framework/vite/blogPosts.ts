@@ -10,29 +10,42 @@ export interface BuildBlogPost {
 
 const CACHE_KEY = Symbol.for("framework.blogPosts");
 
+export interface BlogPostsResult {
+  posts: BuildBlogPost[];
+  /** False when the API couldn't be reached: the posts may be stale or none. */
+  ok: boolean;
+}
+
 interface Cached {
   at: number;
-  posts: Promise<BuildBlogPost[]>;
+  result: Promise<BlogPostsResult>;
 }
 
 /**
  * Published blog posts (with bodies) from the API, shared by every caller in
  * the process: the prerender list, the sitemap and the page render read the
  * same fetch. `maxAgeMs` (default: the whole build) lets a server refresh
- * them. Without an API, or if it can't be reached, callers get the last
- * posts it had (none on a first failure): pages still load in the browser.
+ * them. A failed fetch isn't kept, so the next call tries again; meanwhile
+ * callers get the last posts loaded (none on a first failure) and `ok: false`,
+ * so they don't cache the response.
  */
 export const fetchBlogPosts = (
   api: string,
   { maxAgeMs = Number.POSITIVE_INFINITY }: { maxAgeMs?: number } = {},
-): Promise<BuildBlogPost[]> => {
+): Promise<BlogPostsResult> => {
   const store = globalThis as unknown as Record<symbol, Cached | undefined>;
   const cached = store[CACHE_KEY];
-  if (cached && Date.now() - cached.at < maxAgeMs) return cached.posts;
-  const previous = cached?.posts ?? Promise.resolve([]);
-  const posts = load(api).then((loaded) => loaded ?? previous);
-  store[CACHE_KEY] = { at: Date.now(), posts };
-  return posts;
+  if (cached && Date.now() - cached.at < maxAgeMs) return cached.result;
+  const entry: Cached = {
+    at: Date.now(),
+    result: load(api).then(async (posts) => {
+      if (posts) return { posts, ok: true };
+      if (store[CACHE_KEY] === entry) store[CACHE_KEY] = cached;
+      return { posts: cached ? (await cached.result).posts : [], ok: false };
+    }),
+  };
+  store[CACHE_KEY] = entry;
+  return entry.result;
 };
 
 const load = async (api: string): Promise<BuildBlogPost[] | null> => {

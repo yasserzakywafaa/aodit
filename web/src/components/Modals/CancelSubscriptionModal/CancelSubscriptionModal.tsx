@@ -28,9 +28,9 @@ export const CancelSubscriptionModal = () => {
   const {
     manager: { handleCancelSubscription },
   } = useDashboardProfileContext();
-  const { plans } = usePricing();
+  const { allPlans } = usePricing();
 
-  const currentPlan = plans.find(
+  const currentPlan = allPlans.find(
     (plan) => plan.title === auth.user?.subscription.type,
   );
 

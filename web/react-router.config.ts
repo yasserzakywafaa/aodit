@@ -35,7 +35,7 @@ export default {
   presets: ssr ? [vercelPreset()] : [],
   async prerender() {
     if (ssr) return prerenderPaths.filter((path) => !/\/blog$/.test(path));
-    const posts = await fetchBlogPosts(resolveBlogBuildApi(env));
+    const { posts } = await fetchBlogPosts(resolveBlogBuildApi(env));
     return [...prerenderPaths, ...posts.map(blogPostPath), "/sitemap.xml"];
   },
 } satisfies Config;

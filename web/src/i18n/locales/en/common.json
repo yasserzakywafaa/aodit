@@ -96,5 +96,13 @@
     "getDemo": "Get a Demo",
     "contactUs": "Contact Us",
     "cancel": "Cancel"
+  },
+  "errorFallback": {
+    "title": "Oops, something went wrong",
+    "body": "This part of the page couldn't load. Reload to try again, or go back to the home page.",
+    "reload": "Reload",
+    "home": "Home",
+    "section": "This section couldn't load.",
+    "retry": "Try again"
   }
 }

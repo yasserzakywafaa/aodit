@@ -23,13 +23,8 @@ if (pathname !== "/" && isPrerenderedPath(pathname)) {
   setLanguageOfPrerenderedPage(pathname);
 }
 
-// CSP: Emotion inserts its styles with the nonce generate-nonce.js wrote
-// into the csp-nonce meta, and adopts the prerendered <style> tags (key "css").
-const nonce = document.querySelector<HTMLMetaElement>('meta[name="csp-nonce"]')?.content;
-if (!nonce) {
-  console.warn("CSP Nonce meta tag not found. MUI styles might be blocked.");
-}
-const cache = createCache({ key: "css", prepend: true, nonce, speedy: true });
+// Emotion adopts the server-rendered <style> tags (key "css").
+const cache = createCache({ key: "css", prepend: true, speedy: true });
 
 // Read before hydrating: a recovery re-render can replace the head.
 const expectedMismatch = isPrerenderMismatch();

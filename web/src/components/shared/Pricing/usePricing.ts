@@ -54,10 +54,14 @@ export const usePricing = () => {
 
   const {
     store: {
-      state: { products, prices },
+      state: { products: rawProducts, prices: rawPrices },
     },
     manager: { handleCreateCheckoutSession },
   } = usePaymentContext();
+
+  // A bad or empty API response must not crash the page: treat it as no plans.
+  const products = Array.isArray(rawProducts) ? rawProducts.filter(Boolean) : [];
+  const prices = Array.isArray(rawPrices) ? rawPrices.filter(Boolean) : [];
 
   const {
     store: {
@@ -76,7 +80,7 @@ export const usePricing = () => {
       const productName = product.name.toLocaleLowerCase();
       if (
         productName.includes(planName) &&
-        product.prices.find((price) => price.recurring?.interval === "month")
+        product.prices?.find((price) => price.recurring?.interval === "month")
       ) {
         return product;
       } else return;
@@ -89,7 +93,7 @@ export const usePricing = () => {
     const currentPlan = products.find((product) => {
       if (
         product.name.toLocaleLowerCase().includes(plan) &&
-        product.prices.find((price) => price.recurring?.interval === "year")
+        product.prices?.find((price) => price.recurring?.interval === "year")
       ) {
         return product;
       } else return;
@@ -107,7 +111,7 @@ export const usePricing = () => {
   };
 
   const getPrice = (product: Product) => {
-    const currentProductPrices = product.prices.flatMap((price) => price.id);
+    const currentProductPrices = (product.prices ?? []).flatMap((price) => price.id);
 
     const monthlyPrice = prices.find(
       (price) =>

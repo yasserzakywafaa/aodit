@@ -9,6 +9,12 @@ import { isPrerenderedPath } from "src/application/routes";
 import { useTranslation } from "react-i18next";
 import LoaderSpinner from "src/components/shared/Loader/LoaderSpinner";
 import { LoaderVariantEnum } from "src/shared/types/types";
+import { CssBaseline, ThemeProvider } from "@mui/material";
+import InitColorSchemeScript from "@mui/material/InitColorSchemeScript";
+import { createAppTheme } from "src/application/shared/themes";
+import APP_CONSTANTS from "src/application/shared/app_constants";
+import { DEFAULT_THEME_PREFERENCE } from "src/application/store/state";
+import { ErrorFallback } from "src/components/shared/ErrorBoundary/ErrorFallback";
 
 /** Above-the-fold fonts, preloaded as index.html did. */
 export const links = () =>
@@ -21,8 +27,8 @@ export const links = () =>
   }));
 
 /**
- * The document. Head tags beyond charset/viewport (SEO, icons, CSP nonce
- * meta, service worker) are added as HTML by app/entry.server.tsx, and
+ * The document. Head tags beyond charset/viewport (SEO, icons, service
+ * worker) are added as HTML by app/entry.server.tsx, and
  * i18n keeps <html lang/dir> in step in the browser.
  */
 export function Layout({ children }: { children: ReactNode }) {
@@ -35,14 +41,20 @@ export function Layout({ children }: { children: ReactNode }) {
       ? documentLanguageForPath(pathname)
       : { lang: i18n.language, dir: i18n.dir() };
   return (
-    <html lang={lang} dir={dir} suppressHydrationWarning>
+    // Built dark; the script below swaps in the saved scheme before first paint.
+    <html lang={lang} dir={dir} className="dark" suppressHydrationWarning>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <Meta />
         <Links />
       </head>
-      <body className="light" suppressHydrationWarning>
+      <body suppressHydrationWarning>
+        <InitColorSchemeScript
+          attribute="class"
+          defaultMode={DEFAULT_THEME_PREFERENCE}
+          modeStorageKey={APP_CONSTANTS.DESIGN.LOCAL_STORAGE_APP_THEME}
+        />
         {/* A page that differs from its HTML (middleware.ts serves /en or /ch
             at another URL) is re-rendered inside this boundary only, keeping
             the head and scripts. */}
@@ -61,4 +73,18 @@ export default function Root() {
 /** The SPA fallback (app routes that are not prerendered) shows the loader. */
 export function HydrateFallback() {
   return <LoaderSpinner variant={LoaderVariantEnum.Dots} />;
+}
+
+/** Last safety net: anything the page boundaries miss still gets a branded page. */
+export function ErrorBoundary() {
+  return (
+    <ThemeProvider
+      theme={createAppTheme()}
+      defaultMode={DEFAULT_THEME_PREFERENCE}
+      modeStorageKey={APP_CONSTANTS.DESIGN.LOCAL_STORAGE_APP_THEME}
+    >
+      <CssBaseline />
+      <ErrorFallback />
+    </ThemeProvider>
+  );
 }

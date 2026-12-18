@@ -1,8 +1,8 @@
 import "./App.scss";
 
 import { Route, Routes, useLocation } from "react-router-dom";
-import { getThemedTheme } from "./shared/themes";
-import { lazy, useEffect } from "react";
+import { createAppTheme } from "./shared/themes";
+import { lazy, useEffect, useMemo } from "react";
 
 import APP_CONSTANTS from "./shared/app_constants";
 import CookiePolicy from "src/components/shared/CookiePolicy/CookiePolicy";
@@ -24,10 +24,10 @@ import {
   routes,
   toPublicSegment,
 } from "./routes";
-import { useAppResolvedThemeMode } from "./hooks/useAppResolvedThemeMode";
 import { useApplicationContext } from "./store/Provider";
+import { ColorSchemeSync } from "./ColorSchemeSync";
+import { DEFAULT_THEME_PREFERENCE } from "./store/state";
 import { GA4_OPTIONS } from "src/shared/utils/ga4";
-import { applyThemeToDOM } from "./store/store";
 import { useDeviceSize } from "src/shared/hooks/useDeviceSize";
 import {
   LocaleLayout,
@@ -35,6 +35,7 @@ import {
   useAppDirection,
 } from "@yasserzakywafaa/client-core/web/i18n";
 import i18n from "src/i18n/init";
+import { ErrorBoundary } from "src/components/shared/ErrorBoundary/ErrorBoundary";
 
 const FeaturesPage = lazy(() => import("../Pages/Features/FeaturesPage"));
 const FeaturesHomeRoute = lazy(
@@ -149,8 +150,7 @@ const AppContent = () => {
   } = useApplicationContext();
   const { isDesktop } = useDeviceSize();
   const direction = useAppDirection();
-  const resolvedThemeMode = useAppResolvedThemeMode();
-  const theme = getThemedTheme(resolvedThemeMode, direction);
+  const theme = useMemo(() => createAppTheme(direction), [direction]);
   const { pathname } = useLocation();
   // Prerendered (public) pages render straight away, so the HTML hydrates
   // as is; the app pages wait for the signed-in user as before.
@@ -161,12 +161,13 @@ const AppContent = () => {
     handleInitialAuthentication();
   }, []);
 
-  useEffect(() => {
-    applyThemeToDOM(resolvedThemeMode);
-  }, [resolvedThemeMode]);
-
   return (
-    <ThemeProvider theme={theme}>
+    <ThemeProvider
+      theme={theme}
+      defaultMode={DEFAULT_THEME_PREFERENCE}
+      modeStorageKey={APP_CONSTANTS.DESIGN.LOCAL_STORAGE_APP_THEME}
+    >
+      <ColorSchemeSync preference={state.themePreference} />
       <CssBaseline />
       <Analytics {...GA4_OPTIONS} />
       {isDesktop && <CustomCursor />}
@@ -177,158 +178,162 @@ const AppContent = () => {
         <LocaleProvider publicSegments={ALL_PUBLIC_SEGMENTS} i18n={i18n}>
           <Ga4PageView />
           <Ga4ScrollDepth />
-          <Routes>
-            {/* Flat routes — outside /:locale (auth, Swiss home, app) */}
-            <Route path={routes.auth.login} element={<LoginPage />} />
-            {!APP_CONSTANTS.IS_PROD && (
-              <Route path={routes.auth.register} element={<RegisterPage />} />
-            )}
-
-            <Route
-              path={routes.featuresCh}
-              element={<FeaturesPage region="swiss" />}
-            />
-
-            <Route
-              path={routes.dashboard.base}
-              element={
-                <ProtectedRoute>
-                  <DashboardLayout />
-                </ProtectedRoute>
-              }
-            >
-              <Route index element={<DashboardPage />} />
+          {/* A page that fails as a whole (not just its content) still
+              leaves the app running: the next link resets it. */}
+          <ErrorBoundary resetKey={pathname}>
+            <Routes>
+              {/* Flat routes — outside /:locale (auth, Swiss home, app) */}
+              <Route path={routes.auth.login} element={<LoginPage />} />
+              {!APP_CONSTANTS.IS_PROD && (
+                <Route path={routes.auth.register} element={<RegisterPage />} />
+              )}
 
               <Route
-                path={routes.dashboard.reports.base}
-                element={<DashboardReportsPage />}
+                path={routes.featuresCh}
+                element={<FeaturesPage region="swiss" />}
               />
 
               <Route
-                path={routes.dashboard.reports.reportById(":reportId")}
-                element={<DashboardReportPage />}
-              />
+                path={routes.dashboard.base}
+                element={
+                  <ProtectedRoute>
+                    <DashboardLayout />
+                  </ProtectedRoute>
+                }
+              >
+                <Route index element={<DashboardPage />} />
 
-              <Route
-                path={routes.dashboard.reports.reportLiveFeed(":reportId")}
-                element={<DashboardLiveFeedPage />}
-              />
-
-              <Route
-                path={routes.dashboard.reports.create}
-                element={<DashboardCreateReportPage />}
-              />
-
-              <Route
-                path={routes.dashboard.agents.base}
-                element={<DashboardAgentsPage />}
-              />
-
-              <Route
-                path={routes.dashboard.agents.agentById(":agentId")}
-                element={<DashboardAgentPage />}
-              />
-
-              <Route
-                path={routes.dashboard.agents.create}
-                element={<DashboardCreateAgentPage />}
-              />
-
-              <Route
-                path={routes.dashboard.user.profile}
-                element={<MyProfilePage />}
-              />
-
-              <Route
-                path={routes.dashboard.billing.paymentStatus(":sessionId")}
-                element={<PaymentStatusPage />}
-              />
-
-              {state.auth.isAuthenticated &&
-                !!state.auth.user &&
-                hasAdminRights(state.auth.user) && (
-                  <>
-                    <Route
-                      path={routes.dashboard.admin.users.base}
-                      element={<DashboardAdminUsersPage />}
-                    />
-
-                    <Route
-                      path={routes.dashboard.user.userById(":userId")}
-                      element={<DashboardAdminUserPage />}
-                    />
-
-                    <Route
-                      path={routes.dashboard.admin.agents.base}
-                      element={<DashboardAdminAgentsPage />}
-                    />
-
-                    <Route
-                      path={routes.dashboard.admin.reports.base}
-                      element={<DashboardAdminReportsPage />}
-                    />
-
-                    <Route
-                      path={routes.dashboard.admin.demos.base}
-                      element={<DashboardAdminDemosPage />}
-                    />
-
-                    <Route
-                      path={routes.dashboard.admin.demos.demoById(":demoId")}
-                      element={<DashboardAdminDemoPage />}
-                    />
-                  </>
-                )}
-            </Route>
-
-            <Route path="/:locale" element={<LocaleLayout i18n={i18n} />}>
-              <Route index element={<FeaturesHomeRoute />} />
-              <Route path={routes.industries} element={<IndustriesHubPage />} />
-
-              {LANDING_PAGES.map((landingPage) => (
                 <Route
-                  key={landingPage.key}
-                  path={toPublicSegment(landingPage.slug)}
-                  element={<IndustryLandingPage content={landingPage} />}
+                  path={routes.dashboard.reports.base}
+                  element={<DashboardReportsPage />}
                 />
-              ))}
 
-              <Route path={routes.demo} element={<DemoPage />} />
-              <Route path={routes.methodology} element={<MethodologyPage />} />
-              <Route path={routes.security} element={<SecurityPage />} />
-              <Route path={routes.about} element={<AboutPage />} />
-              <Route
-                path={routes.compliance.finma}
-                element={<ComplianceFinmaPage />}
-              />
-              <Route
-                path={routes.compliance.euAiAct}
-                element={<ComplianceEuAiActPage />}
-              />
-              <Route path={routes.pricing} element={<PricingPage />} />
-              <Route path={routes.contact} element={<ContactPage />} />
-              <Route path={routes.blog} element={<BlogIndexPage />} />
-              <Route
-                path={`${routes.blog}/:slug`}
-                element={<BlogPostPage />}
-              />
-              <Route
-                path={routes.privacyPolicy}
-                element={<PrivacyPolicyPage />}
-              />
-              <Route
-                path={routes.termsAndConditions}
-                element={<TermsAndConditionsPage />}
-              />
-              <Route
-                path={routes.dataProcessingAgreement}
-                element={<DataProcessingAgreementPage />}
-              />
+                <Route
+                  path={routes.dashboard.reports.reportById(":reportId")}
+                  element={<DashboardReportPage />}
+                />
+
+                <Route
+                  path={routes.dashboard.reports.reportLiveFeed(":reportId")}
+                  element={<DashboardLiveFeedPage />}
+                />
+
+                <Route
+                  path={routes.dashboard.reports.create}
+                  element={<DashboardCreateReportPage />}
+                />
+
+                <Route
+                  path={routes.dashboard.agents.base}
+                  element={<DashboardAgentsPage />}
+                />
+
+                <Route
+                  path={routes.dashboard.agents.agentById(":agentId")}
+                  element={<DashboardAgentPage />}
+                />
+
+                <Route
+                  path={routes.dashboard.agents.create}
+                  element={<DashboardCreateAgentPage />}
+                />
+
+                <Route
+                  path={routes.dashboard.user.profile}
+                  element={<MyProfilePage />}
+                />
+
+                <Route
+                  path={routes.dashboard.billing.paymentStatus(":sessionId")}
+                  element={<PaymentStatusPage />}
+                />
+
+                {state.auth.isAuthenticated &&
+                  !!state.auth.user &&
+                  hasAdminRights(state.auth.user) && (
+                    <>
+                      <Route
+                        path={routes.dashboard.admin.users.base}
+                        element={<DashboardAdminUsersPage />}
+                      />
+
+                      <Route
+                        path={routes.dashboard.user.userById(":userId")}
+                        element={<DashboardAdminUserPage />}
+                      />
+
+                      <Route
+                        path={routes.dashboard.admin.agents.base}
+                        element={<DashboardAdminAgentsPage />}
+                      />
+
+                      <Route
+                        path={routes.dashboard.admin.reports.base}
+                        element={<DashboardAdminReportsPage />}
+                      />
+
+                      <Route
+                        path={routes.dashboard.admin.demos.base}
+                        element={<DashboardAdminDemosPage />}
+                      />
+
+                      <Route
+                        path={routes.dashboard.admin.demos.demoById(":demoId")}
+                        element={<DashboardAdminDemoPage />}
+                      />
+                    </>
+                  )}
+              </Route>
+
+              <Route path="/:locale" element={<LocaleLayout i18n={i18n} />}>
+                <Route index element={<FeaturesHomeRoute />} />
+                <Route path={routes.industries} element={<IndustriesHubPage />} />
+
+                {LANDING_PAGES.map((landingPage) => (
+                  <Route
+                    key={landingPage.key}
+                    path={toPublicSegment(landingPage.slug)}
+                    element={<IndustryLandingPage content={landingPage} />}
+                  />
+                ))}
+
+                <Route path={routes.demo} element={<DemoPage />} />
+                <Route path={routes.methodology} element={<MethodologyPage />} />
+                <Route path={routes.security} element={<SecurityPage />} />
+                <Route path={routes.about} element={<AboutPage />} />
+                <Route
+                  path={routes.compliance.finma}
+                  element={<ComplianceFinmaPage />}
+                />
+                <Route
+                  path={routes.compliance.euAiAct}
+                  element={<ComplianceEuAiActPage />}
+                />
+                <Route path={routes.pricing} element={<PricingPage />} />
+                <Route path={routes.contact} element={<ContactPage />} />
+                <Route path={routes.blog} element={<BlogIndexPage />} />
+                <Route
+                  path={`${routes.blog}/:slug`}
+                  element={<BlogPostPage />}
+                />
+                <Route
+                  path={routes.privacyPolicy}
+                  element={<PrivacyPolicyPage />}
+                />
+                <Route
+                  path={routes.termsAndConditions}
+                  element={<TermsAndConditionsPage />}
+                />
+                <Route
+                  path={routes.dataProcessingAgreement}
+                  element={<DataProcessingAgreementPage />}
+                />
+                <Route path="*" element={<NotFoundPage />} />
+              </Route>
+
               <Route path="*" element={<NotFoundPage />} />
-            </Route>
-
-            <Route path="*" element={<NotFoundPage />} />
-          </Routes>
+            </Routes>
+          </ErrorBoundary>
           <CookiePolicy />
         </LocaleProvider>
       )}

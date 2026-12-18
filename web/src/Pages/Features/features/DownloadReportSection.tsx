@@ -2,7 +2,7 @@ import {
   Notify,
   ToastTypes,
 } from "src/components/shared/Notification/Notification";
-import { alpha, useTheme } from "@mui/material/styles";
+import { alpha } from "@mui/material/styles";
 import {
   fontFamilyInter,
   fontFamilyPlayfairDisplay,
@@ -38,8 +38,6 @@ const DownloadReportSection = ({
 }: DownloadReportSectionProps) => {
   const { t } = useTranslation(["page", "common"]);
   const featuredReport = useFeaturedReportContent(region);
-  const theme = useTheme();
-  const isDark = theme.palette.mode === "dark";
   const executiveSummaryUrl = APP_CONSTANTS.FEATURED_REPORT_PDF_URL;
   const hasPdf = Boolean(executiveSummaryUrl && executiveSummaryUrl.trim());
 
@@ -145,15 +143,12 @@ const DownloadReportSection = ({
       <Box
         id="ratings"
         component="section"
-        sx={{
+        sx={(theme) => ({
           position: "relative",
           overflow: "hidden",
           border: "1px solid",
-          borderColor: (theme) => alpha(theme.palette.primary.main, 0.35),
-          bgcolor: (theme) =>
-            isDark
-              ? alpha(theme.palette.primary.main, 0.04)
-              : alpha(theme.palette.primary.main, 0.02),
+          borderColor: alpha(theme.palette.primary.main, 0.35),
+          bgcolor: alpha(theme.palette.primary.main, 0.04),
           "&::before": {
             content: '""',
             position: "absolute",
@@ -163,7 +158,10 @@ const DownloadReportSection = ({
             height: 2,
             bgcolor: "primary.main",
           },
-        }}
+          ...theme.applyStyles("light", {
+            bgcolor: alpha(theme.palette.primary.main, 0.02),
+          }),
+        })}
       >
         <Box
           sx={{

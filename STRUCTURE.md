@@ -8,7 +8,6 @@
     │   │   ├── icons/
     │   │   ├── sitemaps/
     │   │   ├── app.webmanifest.json
-    │   │   ├── generate-nonce.js
     │   │   ├── index.html
     │   │   ├── robots.txt
     │   │   ├── serviceworker.js

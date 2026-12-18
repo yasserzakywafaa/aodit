@@ -140,7 +140,7 @@ const ApplicationBar = () => {
             boxShadow: 0,
             bgcolor: "background.default",
             backgroundImage: "none",
-            borderBottom: `1px solid ${theme.palette.divider}`,
+            borderBottom: `1px solid ${theme.vars.palette.divider}`,
             backdropFilter: "blur(12px)",
           })}
         >

@@ -17,6 +17,7 @@ import { useTranslation } from "react-i18next";
 import { usePaymentContext } from "src/components/shared/Payment/store/Provider";
 import { usePricing } from "src/components/shared/Pricing/usePricing";
 import { usePricingContext } from "./store/Provider";
+import { ErrorBoundary } from "src/components/shared/ErrorBoundary/ErrorBoundary";
 
 const PricingPage = () => {
   const { t } = useTranslation("page");
@@ -97,7 +98,9 @@ const PricingPage = () => {
           pb: 4,
         }}
       >
-        {isDesktop ? <PricingTable /> : <Pricing />}
+        <ErrorBoundary variant="section">
+          {isDesktop ? <PricingTable /> : <Pricing />}
+        </ErrorBoundary>
       </Container>
     </Page>
   );

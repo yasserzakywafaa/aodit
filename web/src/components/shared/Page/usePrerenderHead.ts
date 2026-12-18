@@ -6,7 +6,7 @@ import {
   headTag,
   removeHeadTag,
   useServerHead,
-} from "src/framework/react-router/serverHead";
+} from "@yasserzakywafaa/client-core/web/framework";
 
 import APP_CONSTANTS from "src/application/shared/app_constants";
 import type { PageProps } from "./Page";

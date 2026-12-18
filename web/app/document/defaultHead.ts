@@ -1,4 +1,4 @@
-import { headTag, type HeadTags } from "src/framework/react-router/serverHead";
+import { headTag, type HeadTags } from "@yasserzakywafaa/client-core/web/framework";
 
 const TITLE = "AI Customer Service Agent Testing & Risk Evaluation | aodit";
 const DESCRIPTION =

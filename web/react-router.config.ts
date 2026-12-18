@@ -2,22 +2,11 @@ import type { Config } from "@react-router/dev/config";
 import { loadEnv } from "vite";
 import { vercelPreset } from "@vercel/react-router/vite";
 
-import { blogPostPath, fetchBlogPosts } from "./src/framework/vite/blogPosts";
+import { blogPostPath, fetchBlogPosts } from "@yasserzakywafaa/client-core/web/framework";
+import { viteMode } from "@yasserzakywafaa/client-core/web/framework/vite";
 import { prerenderPaths } from "./src/application/routes";
 import { resolveBlogBuildApi } from "./src/application/shared/buildEnv";
 
-/**
- * The Vite mode of this run (`--mode`/`-m`, else Vite's default for the
- * command), so the prerender reads the same env as the app.
- */
-const viteMode = (argv = process.argv.slice(2)): string => {
-  const i = argv.findIndex((arg) => arg === "--mode" || arg === "-m");
-  const inline = argv.find((arg) => arg.startsWith("--mode="));
-  return (
-    (i >= 0 ? argv[i + 1] : inline?.slice("--mode=".length)) ??
-    (argv[0] === "dev" ? "development" : "production")
-  );
-};
 const env = loadEnv(viteMode(), process.cwd(), "REACT_APP_");
 
 /**

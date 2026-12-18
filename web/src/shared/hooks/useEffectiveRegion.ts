@@ -5,7 +5,7 @@ import {
   getRegionFromPathname,
   type Region,
 } from "src/application/shared/regionContent";
-import { useHydrated } from "src/framework/react-router/useHydrated";
+import { useHydrated } from "@yasserzakywafaa/client-core/web/framework";
 
 /**
  * getEffectiveRegion for the current location. The prerendered HTML only

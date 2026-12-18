@@ -6,7 +6,7 @@ import { routes } from "src/application/routes";
 import { useLocalizedPath } from "@yasserzakywafaa/client-core/web/i18n";
 import { setGa4Consent, type Ga4ConsentChoice } from "@yasserzakywafaa/client-core/web/analytics";
 import { Link as RouterLink } from "react-router-dom";
-import { useHydrated } from "src/framework/react-router/useHydrated";
+import { useHydrated } from "@yasserzakywafaa/client-core/web/framework";
 
 const CONSENT_KEY = APP_CONSTANTS.LOCAL_STORAGE.COOKIE_CONSENT;
 

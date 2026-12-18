@@ -1,5 +1,5 @@
 import { useDeviceSize as useLiveDeviceSize } from "@yasserzakywafaa/client-core/web";
-import { useHydrated } from "src/framework/react-router/useHydrated";
+import { useHydrated } from "@yasserzakywafaa/client-core/web/framework";
 
 /**
  * The screen size the pages are prerendered at (desktop, as the old

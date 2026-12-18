@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { headTag, useServerHead } from "src/framework/react-router/serverHead";
+import { headTag, useServerHead } from "@yasserzakywafaa/client-core/web/framework";
 
 /**
  * Hook to inject Schema.org JSON-LD structured data into the page

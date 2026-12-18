@@ -1,5 +1,5 @@
 import { useColorScheme } from "@mui/material/styles";
-import { useHydrated } from "src/framework/react-router/useHydrated";
+import { useHydrated } from "@yasserzakywafaa/client-core/web/framework";
 
 import { DEFAULT_THEME_PREFERENCE } from "../store/state";
 

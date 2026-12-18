@@ -31,7 +31,7 @@ import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { useLocalizedPath } from "@yasserzakywafaa/client-core/web/i18n";
-import { ErrorBoundary } from "src/components/shared/ErrorBoundary/ErrorBoundary";
+import { ErrorBoundary } from "src/components/shared/ErrorBoundary";
 
 // ---------------------------------------------------------------------------
 // Sub-components

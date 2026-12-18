@@ -21,7 +21,7 @@ const DemoPromptCard = ({ systemPrompt }: { systemPrompt: string }) => {
           sx={(theme) => ({
             p: 2,
             borderRadius: 1,
-            backgroundColor: theme.palette.action.hover,
+            backgroundColor: theme.vars.palette.action.hover,
             fontFamily: "monospace",
             fontSize: "0.85rem",
             whiteSpace: "pre-wrap",

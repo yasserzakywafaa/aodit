@@ -14,9 +14,9 @@ import { useDeviceSize } from "src/shared/hooks/useDeviceSize";
 import { useLocalizedPath } from "@yasserzakywafaa/client-core/web/i18n";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { usePaymentContext } from "src/components/shared/Payment/store/Provider";
 import { usePricing } from "src/components/shared/Pricing/usePricing";
 import { usePricingContext } from "./store/Provider";
+import { ErrorBoundary } from "src/components/shared/ErrorBoundary/ErrorBoundary";
 
 const PricingPage = () => {
   const { t } = useTranslation("page");
@@ -28,12 +28,7 @@ const PricingPage = () => {
   } = usePricingContext();
 
   const { isDesktop } = useDeviceSize();
-  const { plans, getPrice } = usePricing();
-  const {
-    store: {
-      state: { prices },
-    },
-  } = usePaymentContext();
+  const { plans, prices, getPrice } = usePricing();
 
   // Generate Product schemas for all pricing plans
   const productListSchema = useMemo(() => {
@@ -97,7 +92,9 @@ const PricingPage = () => {
           pb: 4,
         }}
       >
-        {isDesktop ? <PricingTable /> : <Pricing />}
+        <ErrorBoundary variant="section">
+          {isDesktop ? <PricingTable /> : <Pricing />}
+        </ErrorBoundary>
       </Container>
     </Page>
   );

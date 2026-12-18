@@ -47,3 +47,7 @@ yarn-error.log*
 
 # React Router typegen
 .react-router/
+
+# Build output (old SSR folder, Vercel preset result)
+**/server-dist/
+.vercel/

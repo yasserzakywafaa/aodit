@@ -48,7 +48,6 @@ import axios from "axios";
 import { routes } from "src/application/routes";
 import { trackEvent } from "src/shared/utils/ga4";
 import { useLocalizedPath } from "@yasserzakywafaa/client-core/web/i18n";
-import { useAppResolvedThemeMode } from "src/application/hooks/useAppResolvedThemeMode";
 import { useTranslation } from "react-i18next";
 
 interface TurnResult {
@@ -392,17 +391,17 @@ const DemoCompletionUpsell: React.FC = () => {
     <CardHeader
       avatar={
         <Box
-          sx={{
+          sx={(theme) => ({
             width: 40,
             height: 40,
             borderRadius: "50%",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            bgcolor: (theme) =>
-              alpha(primaryColor, theme.palette.mode === "dark" ? 0.2 : 0.12),
+            bgcolor: alpha(primaryColor, 0.2),
             color: primaryColor,
-          }}
+            ...theme.applyStyles("light", { bgcolor: alpha(primaryColor, 0.12) }),
+          })}
         >
           <AutoGraph sx={{ fontSize: 22 }} aria-hidden />
         </Box>
@@ -514,10 +513,6 @@ const AoditDemoPlayground: React.FC<AoditDemoPlaygroundProps> = ({
 
   const pollRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const hasHydratedRef = useRef(false);
-
-  const resolvedThemeMode = useAppResolvedThemeMode();
-
-  const isDark = resolvedThemeMode === "dark";
 
   useEffect(() => {
     hasHydratedRef.current = false;
@@ -723,27 +718,27 @@ const AoditDemoPlayground: React.FC<AoditDemoPlaygroundProps> = ({
     <Container maxWidth="md">
       {/* Panel */}
       <Box
-        sx={{
+        sx={(theme) => ({
           border: `1px solid ${alpha(primaryColor, 0.25)}`,
           borderRadius: "4px",
-          bgcolor: isDark ? alpha(secondaryColor, 0.12) : "#fff",
+          bgcolor: alpha(secondaryColor, 0.12),
           boxShadow: `0 0 0 1px ${alpha(primaryColor, 0.06)}, 0 8px 48px ${alpha(secondaryColor, 0.08)}`,
           overflow: "hidden",
-        }}
+          ...theme.applyStyles("light", { bgcolor: "#fff" }),
+        })}
       >
         {/* Panel header bar */}
         <Box
-          sx={{
+          sx={(theme) => ({
             px: 2.5,
             py: 1.25,
             borderBottom: `1px solid ${alpha(primaryColor, 0.15)}`,
-            bgcolor: isDark
-              ? alpha(secondaryColor, 0.25)
-              : primaryColorOpaqueEight,
+            bgcolor: alpha(secondaryColor, 0.25),
             display: "flex",
             alignItems: "center",
             gap: 1,
-          }}
+            ...theme.applyStyles("light", { bgcolor: primaryColorOpaqueEight }),
+          })}
         >
           {/* Traffic-light dots */}
           {["#ff5f57", "#febc2e", primaryColor].map((c, i) => (

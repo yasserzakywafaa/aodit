@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "A PWA, powered by AI",
   "private": true,
+  "type": "module",
   "author": "Yasser Zaky",
   "homepage": "/",
   "license": "MIT",
@@ -15,7 +16,7 @@
     "start:windows": "set VITE_APP_ENV=local&& react-router dev",
     "start:dev": "VITE_APP_ENV=development react-router dev",
     "start:prod": "node scripts/serve.mjs",
-    "prebuild": "node public/scripts/update-sw-version.js",
+    "prebuild": "node scripts/update-sw-version.mjs",
     "build": "rimraf build && react-router build",
     "preview": "node scripts/serve.mjs",
     "typecheck": "react-router typegen && tsc --noEmit"

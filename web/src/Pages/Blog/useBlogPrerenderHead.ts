@@ -2,7 +2,7 @@ import {
   createLocaleRouting,
   useLocaleContext,
 } from "@yasserzakywafaa/client-core/web/i18n";
-import { headTag, removeHeadTag } from "src/framework/react-router/serverHead";
+import { headTag, removeHeadTag } from "@yasserzakywafaa/client-core/web/framework";
 
 import type { BlogPost } from "@yasserzakywafaa/client-core/web/blog";
 import { createBreadcrumbSchema } from "@yasserzakywafaa/client-core/web";

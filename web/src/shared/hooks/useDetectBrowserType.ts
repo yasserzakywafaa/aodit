@@ -1,5 +1,5 @@
 import { useDetectBrowserType as detectBrowserType } from "@yasserzakywafaa/client-core/web";
-import { useHydrated } from "src/framework/react-router/useHydrated";
+import { useHydrated } from "@yasserzakywafaa/client-core/web/framework";
 
 type BrowserType = ReturnType<typeof detectBrowserType>;
 

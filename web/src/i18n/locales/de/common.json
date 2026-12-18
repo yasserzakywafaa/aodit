@@ -96,14 +96,5 @@
     "getDemo": "Demo anfordern",
     "contactUs": "Kontakt",
     "cancel": "Abbrechen"
-  },
-  "errorFallback": {
-    "kicker": "Seitenfehler",
-    "title": "Hoppla, da ist etwas schiefgelaufen",
-    "body": "Dieser Teil der Seite konnte nicht geladen werden. Laden Sie die Seite neu oder gehen Sie zur Startseite.",
-    "reload": "Neu laden",
-    "home": "Startseite",
-    "section": "Dieser Bereich konnte nicht geladen werden.",
-    "retry": "Erneut versuchen"
   }
 }

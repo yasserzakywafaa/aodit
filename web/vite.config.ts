@@ -1,7 +1,7 @@
 import { defineConfig, loadEnv } from "vite";
 
 import path from "node:path";
-import { prerenderGlobals } from "./src/framework/vite/prerenderGlobals";
+import { prerenderGlobals } from "@yasserzakywafaa/client-core/web/framework/vite";
 import { reactRouter } from "@react-router/dev/vite";
 
 export default defineConfig(({ mode }) => {

@@ -52,7 +52,7 @@ import {
 } from "src/application/shared/regionContent";
 import { useRegionHomeContent } from "src/i18n/useRegionHomeContent";
 import { useVisitorLanguageAfterHydration } from "src/i18n/prerenderLanguage";
-import { ErrorBoundary } from "src/components/shared/ErrorBoundary/ErrorBoundary";
+import { ErrorBoundary } from "@yasserzakywafaa/client-core/web/errors";
 
 interface FeaturesPageProps {
   /**

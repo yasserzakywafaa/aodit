@@ -1,5 +1,5 @@
 import { createGa4Tracker } from "@yasserzakywafaa/client-core/web";
-import { isPrerendering } from "src/framework/react-router/isPrerendering";
+import { isServerRendering } from "@yasserzakywafaa/client-core/web/framework";
 import { shouldLoadGa4, type LoadGa4Options } from "@yasserzakywafaa/client-core/web/analytics";
 import APP_CONSTANTS from "src/application/shared/app_constants";
 
@@ -29,7 +29,7 @@ export type AnalyticsEventParams = Record<
 export const isGa4Enabled = (): boolean =>
   APP_CONSTANTS.IS_PROD &&
   Boolean(APP_CONSTANTS.GOOGLE_ANALYTICS_ID) &&
-  !isPrerendering();
+  !isServerRendering();
 
 /** Read by <Analytics>: production host only, no bots, automated browsers or team browsers (?internal=1). */
 export const GA4_OPTIONS: LoadGa4Options = {

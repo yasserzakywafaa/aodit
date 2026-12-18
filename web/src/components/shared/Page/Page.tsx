@@ -20,7 +20,7 @@ import { trackEvent } from "src/shared/utils/ga4";
 import { useAppResolvedThemeMode } from "src/application/hooks/useAppResolvedThemeMode";
 import { useApplicationContext } from "src/application/store/Provider";
 import { MainLandmark } from "./MainLandmark";
-import { ErrorBoundary } from "../ErrorBoundary/ErrorBoundary";
+import { ErrorBoundary } from "@yasserzakywafaa/client-core/web/errors";
 import { usePrerenderHead } from "./usePrerenderHead";
 
 export interface HreflangAlternate {

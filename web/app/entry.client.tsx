@@ -8,7 +8,7 @@ import { HydratedRouter } from "react-router/dom";
 import createCache from "@emotion/cache";
 import { hydrateRoot } from "react-dom/client";
 import { isPrerenderedPath } from "src/application/routes";
-import { isPrerenderMismatch } from "src/framework/react-router/prerenderPath";
+import { isPrerenderMismatch } from "@yasserzakywafaa/client-core/web/framework";
 import { setLanguageOfPrerenderedPage } from "src/i18n/prerenderLanguage";
 
 // react-pdf expects Node's Buffer to exist in browser contexts.

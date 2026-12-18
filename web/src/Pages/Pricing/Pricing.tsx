@@ -16,7 +16,7 @@ import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { usePricing } from "src/components/shared/Pricing/usePricing";
 import { usePricingContext } from "./store/Provider";
-import { ErrorBoundary } from "src/components/shared/ErrorBoundary/ErrorBoundary";
+import { ErrorBoundary } from "@yasserzakywafaa/client-core/web/errors";
 
 const PricingPage = () => {
   const { t } = useTranslation("page");

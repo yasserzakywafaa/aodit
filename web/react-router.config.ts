@@ -2,7 +2,7 @@ import type { Config } from "@react-router/dev/config";
 import { loadEnv } from "vite";
 import { vercelPreset } from "@vercel/react-router/vite";
 
-import { blogPostPath, fetchBlogPosts } from "./src/framework/vite/blogPosts";
+import { blogPostPath, fetchBlogPosts } from "@yasserzakywafaa/client-core/web/framework";
 import { prerenderPaths } from "./src/application/routes";
 import { resolveBlogBuildApi } from "./src/application/shared/buildEnv";
 

@@ -9,7 +9,7 @@ import { isRealVisitor } from "src/shared/utils/ga4";
 // "/pure" defers injecting js.stripe.com until loadStripe() is first called
 // (checkout), instead of on import: every page used to download ~290 KB of Stripe.
 import { loadStripe } from "@stripe/stripe-js/pure";
-import { isPrerendering } from "src/framework/react-router/isPrerendering";
+import { isServerRendering } from "@yasserzakywafaa/client-core/web/framework";
 import { routes } from "src/application/routes";
 import { useApplicationContext } from "src/application/store/Provider";
 
@@ -36,7 +36,7 @@ export const usePaymentManager = (store: PaymentStore): PaymentManager => {
   } = useApplicationContext();
 
   const setUp = async () => {
-    if (isPrerendering()) return;
+    if (isServerRendering()) return;
 
     handleGetPublishableKey();
     handleGetPricesList();
@@ -116,7 +116,7 @@ export const usePaymentManager = (store: PaymentStore): PaymentManager => {
     options?: { mode?: "payment" | "subscription"; credits?: number },
   ): Promise<any> => {
     if (!user) return;
-    if (isPrerendering()) return;
+    if (isServerRendering()) return;
 
     try {
       // Create a Checkout Session on the server and get the sessionId

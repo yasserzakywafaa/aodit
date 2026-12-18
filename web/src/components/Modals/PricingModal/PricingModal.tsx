@@ -8,7 +8,7 @@ import { Pricing } from "src/components/shared/Pricing/Pricing";
 import { usePaymentContext } from "src/components/shared/Payment/store/Provider";
 import { usePricingModalContext } from "./store/Provider";
 import { useTranslation } from "react-i18next";
-import { ErrorBoundary } from "src/components/shared/ErrorBoundary/ErrorBoundary";
+import { ErrorBoundary } from "@yasserzakywafaa/client-core/web/errors";
 
 export const PricingModal = () => {
   const { t } = useTranslation("common");

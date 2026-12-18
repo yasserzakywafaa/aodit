@@ -1,5 +1,10 @@
-import { blogPostPath, fetchBlogPosts } from "src/framework/vite/blogPosts";
-import { buildSitemapXml, type SitemapEntry } from "src/framework/vite/sitemap";
+import {
+  SITEMAP_CACHE_CONTROL,
+  blogPostPath,
+  buildSitemapXml,
+  fetchBlogPosts,
+  type SitemapEntry,
+} from "@yasserzakywafaa/client-core/web/framework";
 import {
   resolveAppUrl,
   resolveBlogBuildApi,
@@ -41,9 +46,7 @@ export async function loader() {
   return new Response(buildSitemapXml(origin, entries), {
     headers: {
       "Content-Type": "application/xml; charset=utf-8",
-      "Cache-Control": ok
-        ? "public, max-age=0, s-maxage=1800, stale-while-revalidate=1800"
-        : "no-store",
+      "Cache-Control": ok ? SITEMAP_CACHE_CONTROL : "no-store",
     },
   });
 }

@@ -35,7 +35,7 @@ import {
   useAppDirection,
 } from "@yasserzakywafaa/client-core/web/i18n";
 import i18n from "src/i18n/init";
-import { ErrorBoundary } from "@yasserzakywafaa/client-core/web/errors";
+import { ErrorBoundary } from "src/components/shared/ErrorBoundary";
 
 const FeaturesPage = lazy(() => import("../Pages/Features/FeaturesPage"));
 const FeaturesHomeRoute = lazy(

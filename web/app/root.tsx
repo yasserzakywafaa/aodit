@@ -14,7 +14,7 @@ import InitColorSchemeScript from "@mui/material/InitColorSchemeScript";
 import { createAppTheme } from "src/application/shared/themes";
 import APP_CONSTANTS from "src/application/shared/app_constants";
 import { DEFAULT_THEME_PREFERENCE } from "src/application/store/state";
-import { ErrorFallback } from "@yasserzakywafaa/client-core/web/errors";
+import { ErrorFallback } from "src/components/shared/ErrorBoundary";
 
 /** Above-the-fold fonts, preloaded as index.html did. */
 export const links = () =>

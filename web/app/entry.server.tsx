@@ -102,13 +102,25 @@ export default async function handleRequest(
   );
 
   responseHeaders.set("Content-Type", "text/html; charset=utf-8");
-  // Without the API the page has no posts: don't let the CDN keep it.
+  // A post that doesn't exist (yet) is a 404; neither it nor a page rendered
+  // without the API is kept by the CDN, so they show up once published.
+  const [, postLanguage, slug] =
+    /^\/([a-z]{2})\/blog\/([a-z0-9-]+)$/.exec(pathname) ?? [];
+  const missing =
+    ok &&
+    !!slug &&
+    !posts.some(
+      (post) => post.language === postLanguage && post.slug === slug,
+    );
   if (isBlog) {
-    responseHeaders.set("Cache-Control", ok ? BLOG_CACHE_CONTROL : "no-store");
+    responseHeaders.set(
+      "Cache-Control",
+      ok && !missing ? BLOG_CACHE_CONTROL : "no-store",
+    );
   }
   return new Response(document, {
     headers: responseHeaders,
-    status: responseStatusCode,
+    status: missing ? 404 : responseStatusCode,
   });
 }
 

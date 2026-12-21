@@ -117,6 +117,9 @@ const CONFIG = {
   TURNSTILE_SECRET_KEY: process.env.TURNSTILE_SECRET_KEY ?? "",
   CONTACT_RATE_LIMIT_MAX: Number(process.env.CONTACT_RATE_LIMIT_MAX) || 5,
   CONTACT_RATE_LIMIT_WINDOW_MS: Number(process.env.CONTACT_RATE_LIMIT_WINDOW_MS) || 10 * 60_000,
+  // Public lead-magnet subscription anti-spam limits (3/hour, 12/day by default).
+  LEAD_MAGNET_RATE_LIMIT_MAX: Number(process.env.LEAD_MAGNET_RATE_LIMIT_MAX) || 3,
+  LEAD_MAGNET_RATE_LIMIT_WINDOW_MS: Number(process.env.LEAD_MAGNET_RATE_LIMIT_WINDOW_MS) || 60 * 60_000,
   EMAIL_PASSWORD: process.env.EMAIL_PASSWORD,
   // Gmail OAuth2 for Google
   GMAIL_SENDER: process.env.GMAIL_SENDER,

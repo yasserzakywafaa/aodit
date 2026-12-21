@@ -1,4 +1,9 @@
 import {
+  Honeypot,
+  Turnstile,
+  useFormStartedAt,
+} from "@yasserzakywafaa/client-core/web/security";
+import {
   Notify,
   ToastTypes,
 } from "src/components/shared/Notification/Notification";
@@ -13,14 +18,22 @@ import Typography from "@mui/material/Typography";
 import { alpha } from "@mui/material/styles";
 import axios from "axios";
 import { trackEvent } from "src/shared/utils/ga4";
-import { useState } from "react";
+import { useAppResolvedThemeMode } from "src/application/hooks/useAppResolvedThemeMode";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const TURNSTILE_SITE_KEY: string = import.meta.env.REACT_APP_TURNSTILE_SITE_KEY ?? "";
 
 interface SubscribeSectionProps {
   variant?: "default" | "compact";
   id?: string;
+}
+
+interface SubscribeSecurityState {
+  turnstileToken: string;
+  website: string;
+  startedAt: number;
 }
 
 const SubscribeSection = ({
@@ -30,6 +43,44 @@ const SubscribeSection = ({
   const { t } = useTranslation("page");
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
+  const [turnstileKey, setTurnstileKey] = useState(0);
+  const [security, setSecurity] = useState<SubscribeSecurityState>({
+    turnstileToken: "",
+    website: "",
+    startedAt: 0,
+  });
+  const { startedAt } = useFormStartedAt();
+  const mode = useAppResolvedThemeMode();
+
+  useEffect(() => {
+    if (startedAt) setSecurity((current) => ({ ...current, startedAt }));
+  }, [startedAt]);
+
+  const updateSecurity = (patch: Partial<SubscribeSecurityState>) =>
+    setSecurity((current) => ({ ...current, ...patch }));
+
+  const renderSecurity = () => (
+    <>
+      <Honeypot
+        value={security.website}
+        onChange={(website) => updateSecurity({ website })}
+      />
+      {TURNSTILE_SITE_KEY && (
+        <Box sx={{ minHeight: 65, display: "flex", justifyContent: "center", mt: 1 }}>
+          <Turnstile
+            key={turnstileKey}
+            siteKey={TURNSTILE_SITE_KEY}
+            action="lead-magnet"
+            theme={mode}
+            size="flexible"
+            onToken={(turnstileToken) => updateSecurity({ turnstileToken })}
+            onExpire={() => updateSecurity({ turnstileToken: "" })}
+            onError={() => updateSecurity({ turnstileToken: "" })}
+          />
+        </Box>
+      )}
+    </>
+  );
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -48,11 +99,18 @@ const SubscribeSection = ({
       });
       return;
     }
+    if (TURNSTILE_SITE_KEY && !security.turnstileToken) {
+      Notify({
+        content: t("subscribe.errors.generic"),
+        type: ToastTypes.Error,
+      });
+      return;
+    }
     setLoading(true);
     try {
       const response = await axios.post(
         END_POINTS.LEAD_MAGNET.SUBSCRIBE,
-        { email: trimmed },
+        { email: trimmed, ...security },
         { headers: { "Content-Type": "application/json" } },
       );
       const message =
@@ -63,11 +121,12 @@ const SubscribeSection = ({
       });
       setEmail("");
     } catch (error) {
-      if (axios.isAxiosError(error) && error.response?.data?.message) {
-        Notify({
-          content: error.response.data.message,
-          type: ToastTypes.Error,
-        });
+      if (axios.isAxiosError(error) && error.response) {
+        const message =
+          error.response.data?.message ||
+          error.response.data?.error ||
+          t("subscribe.errors.generic");
+        Notify({ content: message, type: ToastTypes.Error });
       } else {
         Notify({
           content: t("subscribe.errors.generic"),
@@ -76,6 +135,8 @@ const SubscribeSection = ({
       }
     } finally {
       setLoading(false);
+      updateSecurity({ turnstileToken: "", website: "", startedAt: Date.now() });
+      setTurnstileKey((key) => key + 1);
     }
   };
 
@@ -167,6 +228,7 @@ const SubscribeSection = ({
             {loading ? t("subscribe.requesting") : t("subscribe.subscribe")}
           </Button>
         </Box>
+        {renderSecurity()}
       </Box>
     </Box>
   );
@@ -272,6 +334,7 @@ const SubscribeSection = ({
             {loading ? t("subscribe.requesting") : t("subscribe.subscribe")}
           </Button>
         </Box>
+        {renderSecurity()}
 
         <Typography sx={{ mt: 3, color: "text.secondary" }}>
           {t("subscribe.institutional")}

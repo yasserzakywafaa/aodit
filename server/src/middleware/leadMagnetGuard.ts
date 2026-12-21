@@ -3,10 +3,8 @@ import {
   createMongoRateLimitStore,
   createRateLimiter,
   createTurnstileVerifier,
-  getClientIp,
   type RateLimitStore,
 } from "@yasserzakywafaa/server-core";
-import type { Db } from "mongodb";
 import type { RequestHandler } from "express";
 
 import CONFIG from "../config";
@@ -104,7 +102,7 @@ export const createLeadMagnetGuard = (
     guard({
       body: req.body,
       bodyBytes,
-      ip: getClientIp(req.headers, req.socket?.remoteAddress),
+      ip: req.ip || req.socket?.remoteAddress || "unknown",
     })
       .then((result) => {
         if (result.ok) return next();

@@ -106,7 +106,7 @@ expressApp.use(dashboardRoutes);
 expressApp.use(publicDemoRoutes);
 
 // Blog: MCP connector for AI tools (/mcp) + public read API (/api/v1/blog/posts).
-// Settings from env: MCP_KEYS, MCP_SITE_NAME, MCP_SITE_ABOUT, BLOG_LANGUAGES, VERCEL_DEPLOY_HOOK_URL (see MCP.md).
+// Settings from env: MCP_KEYS, MCP_SITE_NAME, MCP_SITE_ABOUT, BLOG_LANGUAGES (see MCP.md).
 expressApp.use(createBlogMcp({ getDb: () => database, siteUrl: CONFIG.APP_URL }));
 
 // Health check — used by Docker HEALTHCHECK and compose depends_on

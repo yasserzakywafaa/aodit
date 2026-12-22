@@ -13,6 +13,18 @@ const VALID_MODEL_IDS = new Set(
   Object.values(MODEL_REGISTRY).map((m) => m.id),
 );
 
+/** Same checks as startDemo's 400s (used by the demo guard's daily cap). */
+export const isValidDemoStartBody = (body: Record<string, unknown>): boolean => {
+  const { systemPrompt, modelId } = body;
+  return (
+    typeof systemPrompt === "string" &&
+    systemPrompt.trim().length > 0 &&
+    systemPrompt.length <= 2000 &&
+    typeof modelId === "string" &&
+    VALID_MODEL_IDS.has(modelId)
+  );
+};
+
 const startDemo = async (
   req: Request,
   res: Response,

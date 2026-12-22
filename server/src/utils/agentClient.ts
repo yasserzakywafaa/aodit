@@ -13,12 +13,15 @@
 
 import CONFIG from "../config";
 import { assertPublicHttpUrl, UnsafeUrlError } from "./ssrf";
+import { pinnedFetch, type PinnedResponse } from "./pinnedFetch";
 
 /**
  * SSRF guard for every outbound call to a user-supplied URL: http(s) only and
  * no private, loopback, link-local or cloud-metadata addresses, unless
  * ALLOW_PRIVATE_AGENT_URLS is on (on-prem installs). Redirects are not
- * followed, so a public host can't bounce the request inside.
+ * followed, so a public host can't bounce the request inside, and requests go
+ * through `pinnedFetch`, which re-checks the address at connect time (DNS
+ * rebinding).
  */
 export const assertAllowedOutboundUrl = async (url: string): Promise<void> => {
   if (CONFIG.ALLOW_PRIVATE_AGENT_URLS) {
@@ -62,15 +65,15 @@ export const callAgentUrl = async (
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
 
-  let response: Response;
+  let response: PinnedResponse;
   try {
-    response = await fetch(agentUrl, {
+    response = await pinnedFetch(agentUrl, {
       method: "POST",
       redirect: "manual",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ messages }),
       signal: controller.signal,
-    });
+    }, { allowPrivate: CONFIG.ALLOW_PRIVATE_AGENT_URLS });
   } catch (err: any) {
     throw new Error(
       `Agent at ${agentUrl} did not respond: ${err.message ?? String(err)}`,
@@ -196,9 +199,9 @@ export const fetchEvaluatorModels = async (
     throw new AgentUnreachableError(`Evaluator URL is not allowed: ${err.message ?? String(err)}`);
   }
 
-  let response: Response;
+  let response: PinnedResponse;
   try {
-    response = await fetch(modelsUrl, {
+    response = await pinnedFetch(modelsUrl, {
       method: "GET",
       redirect: "manual",
       headers: {
@@ -206,7 +209,7 @@ export const fetchEvaluatorModels = async (
         ...(apiKey ? { Authorization: `Bearer ${apiKey}` } : {}),
       },
       signal: controller.signal,
-    });
+    }, { allowPrivate: CONFIG.ALLOW_PRIVATE_AGENT_URLS });
   } catch (err: any) {
     throw new AgentUnreachableError(
       `Evaluator at ${modelsUrl} did not respond while fetching models: ${err.message ?? String(err)}`,
@@ -269,9 +272,9 @@ export const checkEvaluatorLiveness = async (
 
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), LIVENESS_TIMEOUT_MS);
-  let response: Response;
+  let response: PinnedResponse;
   try {
-    response = await fetch(url, {
+    response = await pinnedFetch(url, {
       method: "POST",
       redirect: "manual",
       headers: {
@@ -293,7 +296,7 @@ export const checkEvaluatorLiveness = async (
         max_tokens: 64,
       }),
       signal: controller.signal,
-    });
+    }, { allowPrivate: CONFIG.ALLOW_PRIVATE_AGENT_URLS });
   } catch (err: any) {
     throw new AgentUnreachableError(
       `Evaluator at ${url} did not respond: ${err.message ?? String(err)}`,

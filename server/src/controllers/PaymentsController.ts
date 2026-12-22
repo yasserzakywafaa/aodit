@@ -589,12 +589,17 @@ export const getCheckoutSessionData = async (
   }
 };
 
-/** The subscription is the signed-in user's (metadata set at checkout, or the id on their profile). */
+/**
+ * The subscription is the signed-in user's. Stripe metadata (set by the
+ * server at checkout) decides when present; the id on the profile is only a
+ * fallback for subscriptions without metadata (users can't edit it).
+ */
 const ownsSubscription = (request: Request, subscription: Stripe.Subscription): boolean => {
   const user = authedUser(request);
   const userId = authedUserId(request);
   if (!user || !userId) return false;
-  return subscription.metadata?.userId === userId || user.subscription?.id === subscription.id;
+  if (subscription.metadata?.userId) return subscription.metadata.userId === userId;
+  return !!user.subscription?.id && user.subscription.id === subscription.id;
 };
 
 export const getSubscriptionDetails = async (

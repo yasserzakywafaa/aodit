@@ -12,7 +12,7 @@
  */
 
 import CONFIG from "../config";
-import { assertPublicHttpUrl, UnsafeUrlError } from "./ssrf";
+import { assertPublicHttpUrl, UnsafeUrlError } from "@yasserzakywafaa/server-core";
 import { pinnedFetch, type PinnedResponse } from "./pinnedFetch";
 
 /**

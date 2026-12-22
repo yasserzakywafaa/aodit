@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { assertPublicHttpUrl, isPrivateIp, UnsafeUrlError } from "../../utils/ssrf";
+import { assertPublicHttpUrl, isPrivateIp, UnsafeUrlError } from "@yasserzakywafaa/server-core";
 
 describe("SSRF guard", () => {
   it.each(["127.0.0.1", "10.0.0.1", "172.16.5.4", "192.168.0.1", "169.254.169.254", "100.64.1.1", "0.0.0.0", "::1", "fe80::1", "fd00::1", "::ffff:10.0.0.1"])(

@@ -11,7 +11,7 @@
 import { lookup as dnsLookup, type LookupAddress, type LookupOptions } from "node:dns";
 import { Agent, fetch as undiciFetch } from "undici";
 
-import { isPrivateIp, UnsafeUrlError } from "./ssrf";
+import { isPrivateIp, UnsafeUrlError } from "@yasserzakywafaa/server-core";
 
 type LookupCallback = (error: NodeJS.ErrnoException | null, address: string | LookupAddress[], family?: number) => void;
 

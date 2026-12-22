@@ -6,7 +6,7 @@
 import END_POINTS from "../models/endpoints";
 import { UserRole } from "../models/types";
 import { authMiddleware } from "./authMiddleware";
-import { createPrefixGuard, requireRole } from "./routeGuards";
+import { createPrefixGuard, requireRole } from "@yasserzakywafaa/server-core";
 
 const PUBLIC_PAYMENT_READS = new Set([
   END_POINTS.PAYMENTS.CONFIG,

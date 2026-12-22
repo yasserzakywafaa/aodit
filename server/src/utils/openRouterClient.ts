@@ -7,6 +7,8 @@ import {
 import { ChatCompletionMessageParam } from "openai/resources/chat/completions";
 import { getEvaluatorOverride } from "./evaluatorContext";
 import OpenAI from "openai";
+import { assertAllowedOutboundUrl } from "./agentClient";
+import { pinnedFetch } from "./pinnedFetch";
 
 const openRouter = createCoreOpenRouterClient({
   apiKey: CONFIG.OPENROUTER_API_KEY,
@@ -46,9 +48,16 @@ export const handleOpenRouterAIRequest = async (
   }
 
   if (override) {
+    // Same outbound rules as the evaluator probes: public addresses only
+    // (unless ALLOW_PRIVATE_AGENT_URLS), checked again at connect time, no redirects.
+    await assertAllowedOutboundUrl(override.baseURL);
     const client = new OpenAI({
       apiKey: override.apiKey || "no-key",
       baseURL: override.baseURL,
+      fetch: ((url: string | URL, init?: unknown) =>
+        pinnedFetch(String(url), init as never, {
+          allowPrivate: CONFIG.ALLOW_PRIVATE_AGENT_URLS,
+        })) as never,
     });
     // Local/on-prem servers often can't honor json_object response_format.
     const response_format =

@@ -6,6 +6,7 @@ import {
   bindBodyUserId,
   requireOwnedDocument,
   requireSelfOrAdmin,
+  reportAgentOwned,
 } from "../middleware/ownershipMiddleware";
 
 const dashboardRoutes = Router();
@@ -192,6 +193,7 @@ dashboardRoutes.delete(
 dashboardRoutes.post(
   END_POINTS.DASHBOARD.REPORTS.LAUNCH_REPORT(":reportId"),
   ownsReport("params"),
+  reportAgentOwned(),
   DashboardController.launchReport,
 );
 
@@ -199,6 +201,7 @@ dashboardRoutes.post(
   END_POINTS.DASHBOARD.REPORTS.TEST_AGENT_CONNECTION(":reportId"),
   ownsReport("params"),
   ownsAgent("body", "agentId", true),
+  reportAgentOwned({ bodyAgentOverrides: true }),
   DashboardController.testReportAgentConnection,
 );
 

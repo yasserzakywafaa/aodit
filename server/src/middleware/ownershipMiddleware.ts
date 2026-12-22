@@ -16,7 +16,8 @@ const getUser = (request: Request): AuthedUser | undefined =>
 export const isAdminUser = (user: AuthedUser | undefined): boolean =>
   user?.role === UserRole.admin || user?.role === UserRole.super_admin;
 
-export const userIdOf = (request: Request): string => String(getUser(request)?._id ?? "");
+export const userIdOf = (request: Request): string =>
+  String(getUser(request)?._id ?? "");
 
 type Source = "params" | "query" | "body";
 
@@ -69,7 +70,12 @@ export const bindBodyUserId: RequestHandler = (request, response, next) => {
  * admin. 400 for a malformed id, 404 when missing or not owned (no existence leak).
  */
 export const requireOwnedDocument =
-  (collection: DBCollectionsEnum, source: Source, key: string, { optional = false } = {}): RequestHandler =>
+  (
+    collection: DBCollectionsEnum,
+    source: Source,
+    key: string,
+    { optional = false } = {},
+  ): RequestHandler =>
   async (request: Request, response: Response, next: NextFunction) => {
     const user = getUser(request);
     if (!user) {
@@ -88,8 +94,59 @@ export const requireOwnedDocument =
     }
     if (isAdminUser(user)) return next();
     try {
-      const doc = (await readDocument(new ObjectId(id), collection)) as { userId?: unknown } | null;
+      const doc = (await readDocument(new ObjectId(id), collection)) as {
+        userId?: unknown;
+      } | null;
       if (!doc || String(doc.userId ?? "") !== userIdOf(request)) {
+        response.status(404).json({ message: "Not found" });
+        return;
+      }
+      next();
+    } catch (error) {
+      next(error);
+    }
+  };
+
+/**
+ * The agent stored on report `params.reportId` (used when the request names
+ * no agent) must belong to the user unless admin. Pair after `ownsReport`.
+ * 404 when it doesn't, so a report can't be used to reach someone else's agent.
+ */
+export const reportAgentOwned =
+  ({
+    bodyAgentOverrides = false,
+  }: { bodyAgentOverrides?: boolean } = {}): RequestHandler =>
+  async (request, response, next) => {
+    const user = getUser(request);
+    if (!user) {
+      response.status(401).json({ message: "Unauthorized" });
+      return;
+    }
+    if (isAdminUser(user)) return next();
+    // Only where the handler uses `body.agentId` instead of the stored agent
+    // (that one is checked by ownsAgent); elsewhere the body is ignored.
+    if (bodyAgentOverrides && request.body?.agentId) return next();
+    const reportId = request.params.reportId;
+    if (!reportId || !ObjectId.isValid(reportId)) {
+      response.status(400).json({ message: "Invalid 'reportId'" });
+      return;
+    }
+    try {
+      const report = (await readDocument(
+        new ObjectId(reportId),
+        DBCollectionsEnum.reports,
+      )) as {
+        agentId?: unknown;
+      } | null;
+      const agentId = report?.agentId ? String(report.agentId) : "";
+      if (!agentId) return next();
+      const agent = ObjectId.isValid(agentId)
+        ? ((await readDocument(
+            new ObjectId(agentId),
+            DBCollectionsEnum.agents,
+          )) as { userId?: unknown } | null)
+        : null;
+      if (!agent || String(agent.userId ?? "") !== userIdOf(request)) {
         response.status(404).json({ message: "Not found" });
         return;
       }

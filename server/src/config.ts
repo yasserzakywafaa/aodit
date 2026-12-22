@@ -154,6 +154,12 @@ const CONFIG = {
   JWT_SECRET: process.env.JWT_SECRET,
   // ON_PREM: hides Google/LinkedIn/Phone auth in the UI; email+password only
   ON_PREM: process.env.ON_PREM === "true",
+  // Agent / evaluator URLs may point at private networks (localhost, 10.x, ...).
+  // Off in the cloud (SSRF protection); defaults to on for on-prem installs.
+  ALLOW_PRIVATE_AGENT_URLS:
+    process.env.ALLOW_PRIVATE_AGENT_URLS !== undefined
+      ? process.env.ALLOW_PRIVATE_AGENT_URLS === "true"
+      : process.env.ON_PREM === "true",
   TWILIO_ACCOUNT_SID: process.env.TWILIO_ACCOUNT_SID,
   TWILIO_AUTH_TOKEN: process.env.TWILIO_AUTH_TOKEN,
   TWILIO_VERIFY_SERVICE_SID: process.env.TWILIO_VERIFY_SERVICE_SID,

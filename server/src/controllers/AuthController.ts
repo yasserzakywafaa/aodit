@@ -2,6 +2,7 @@ import { AuthProviderEnum, User, UserRole, getInitialUserData } from "../models/
 import bcrypt from "bcryptjs";
 import { NextFunction, Request, Response } from "express";
 import { AuthenticatedRequest } from "../middleware/authMiddleware";
+import { pickProfileUpdate } from "@yasserzakywafaa/server-core";
 import { deleteUserAccount } from "../services/userDeletionService";
 import { DELETE_ACCOUNT_CONFIRMATION_PHRASE } from "../constants/deleteAccount";
 import {
@@ -852,17 +853,23 @@ const updateUserInfo = async (
   response: Response,
   next: NextFunction,
 ) => {
-  const { userId, userInfoToUpdate } = request.body;
-
+  // Always the signed-in user (never a userId from the body), and only the
+  // profile fields a user may edit: role, subscription, status etc. are
+  // server-owned. Admins edit other users through the admin routes.
+  const userId = (request as AuthenticatedRequest).user?._id?.toString();
   if (!userId) {
-    response.status(400).json({ message: "❌ 'userId' is required!" });
+    response.status(401).json({ message: "Unauthorized" });
+    return;
+  }
+
+  const updates = pickProfileUpdate(request.body?.userInfoToUpdate);
+  if (!updates) {
+    response.status(400).json({ message: "❌ Nothing to update" });
     return;
   }
 
   try {
-    const userDocument = (await updateUserInDb(userId, {
-      ...userInfoToUpdate,
-    })) as User;
+    const userDocument = (await updateUserInDb(userId, updates)) as User;
 
     response.status(200).json(userDocument);
   } catch (error) {

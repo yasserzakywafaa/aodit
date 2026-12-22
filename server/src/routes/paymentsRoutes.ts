@@ -1,4 +1,4 @@
-import express, { Router } from "express";
+import { Router } from "express";
 
 import END_POINTS from "../models/endpoints";
 import PaymentsController from "../controllers/PaymentsController";
@@ -23,11 +23,7 @@ paymentsRouter.post(
   PaymentsController.createCheckoutSession
 );
 
-paymentsRouter.post(
-  END_POINTS.PAYMENTS.WEBHOOK,
-  express.raw({ type: "application/json" }),
-  PaymentsController.webhook
-);
+// The Stripe webhook lives in paymentsWebhooksRoutes.ts (mounted before the JSON parser).
 
 paymentsRouter.get(
   END_POINTS.PAYMENTS.GET_CHECKOUT_SESSION_DATA,
@@ -41,7 +37,6 @@ paymentsRouter.get(
 
 paymentsRouter.post(
   END_POINTS.PAYMENTS.CANCEL_SUBSCRIPTION,
-  express.raw({ type: "application/json" }),
   PaymentsController.cancelSubscription
 );
 

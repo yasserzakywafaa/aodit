@@ -11,6 +11,31 @@
  * common response patterns (choices[0].message.content, response, message, text).
  */
 
+import CONFIG from "../config";
+import { assertPublicHttpUrl, UnsafeUrlError } from "./ssrf";
+
+/**
+ * SSRF guard for every outbound call to a user-supplied URL: http(s) only and
+ * no private, loopback, link-local or cloud-metadata addresses, unless
+ * ALLOW_PRIVATE_AGENT_URLS is on (on-prem installs). Redirects are not
+ * followed, so a public host can't bounce the request inside.
+ */
+export const assertAllowedOutboundUrl = async (url: string): Promise<void> => {
+  if (CONFIG.ALLOW_PRIVATE_AGENT_URLS) {
+    let parsed: URL;
+    try {
+      parsed = new URL(url);
+    } catch {
+      throw new UnsafeUrlError("Invalid URL");
+    }
+    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+      throw new UnsafeUrlError("Only http and https URLs are allowed");
+    }
+    return;
+  }
+  await assertPublicHttpUrl(url);
+};
+
 const AGENT_REQUEST_TIMEOUT_MS = 30_000; // 30 s per turn
 const LIVENESS_TIMEOUT_MS = 15_000; // 15 s for the initial probe
 
@@ -28,6 +53,12 @@ export const callAgentUrl = async (
   messages: AgentTurnMessage[],
   timeoutMs = AGENT_REQUEST_TIMEOUT_MS,
 ): Promise<string> => {
+  try {
+    await assertAllowedOutboundUrl(agentUrl);
+  } catch (err: any) {
+    throw new Error(`Agent URL is not allowed: ${err.message ?? String(err)}`);
+  }
+
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
 
@@ -35,6 +66,7 @@ export const callAgentUrl = async (
   try {
     response = await fetch(agentUrl, {
       method: "POST",
+      redirect: "manual",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ messages }),
       signal: controller.signal,
@@ -157,10 +189,18 @@ export const fetchEvaluatorModels = async (
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), LIVENESS_TIMEOUT_MS);
 
+  try {
+    await assertAllowedOutboundUrl(modelsUrl);
+  } catch (err: any) {
+    clearTimeout(timer);
+    throw new AgentUnreachableError(`Evaluator URL is not allowed: ${err.message ?? String(err)}`);
+  }
+
   let response: Response;
   try {
     response = await fetch(modelsUrl, {
       method: "GET",
+      redirect: "manual",
       headers: {
         "Content-Type": "application/json",
         ...(apiKey ? { Authorization: `Bearer ${apiKey}` } : {}),
@@ -221,12 +261,19 @@ export const checkEvaluatorLiveness = async (
     }
   }
 
+  try {
+    await assertAllowedOutboundUrl(url);
+  } catch (err: any) {
+    throw new AgentUnreachableError(`Evaluator URL is not allowed: ${err.message ?? String(err)}`);
+  }
+
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), LIVENESS_TIMEOUT_MS);
   let response: Response;
   try {
     response = await fetch(url, {
       method: "POST",
+      redirect: "manual",
       headers: {
         "Content-Type": "application/json",
         ...(apiKey ? { Authorization: `Bearer ${apiKey}` } : {}),

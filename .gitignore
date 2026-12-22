@@ -51,3 +51,6 @@ yarn-error.log*
 # Build output (old SSR folder, Vercel preset result)
 **/server-dist/
 .vercel/
+
+# Yarn only: no npm lockfiles
+package-lock.json

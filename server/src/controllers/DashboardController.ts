@@ -442,7 +442,12 @@ const getScenarioResults = async (
     const { reportId } = request.params;
     const { runId } = request.query as { runId?: string };
 
-    const query = runId ? { reportRunId: runId } : { reportId };
+    // Always scoped to the report the caller owns (checked by ownsReport):
+    // a runId only narrows it, so another report's run can't be read.
+    const query =
+      typeof runId === "string" && runId
+        ? { reportId, reportRunId: runId }
+        : { reportId };
 
     const results = await getDocumentsByQueryFromDb<ScenarioResult>(
       query as any,

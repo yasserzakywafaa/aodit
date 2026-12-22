@@ -1,5 +1,6 @@
 import { Router } from "express";
 import PublicDemoController from "../controllers/PublicDemoController";
+import { publicDemoGuard } from "../middleware/publicDemoGuard";
 import rateLimit from "express-rate-limit";
 
 const router = Router();
@@ -21,6 +22,7 @@ const demoStatusLimiter = rateLimit({
 router.post(
   "/api/v1/public/demo/start",
   demoStartLimiter,
+  publicDemoGuard,
   PublicDemoController.startDemo,
 );
 

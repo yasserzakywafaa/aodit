@@ -3,6 +3,7 @@ import express, { NextFunction, Request, Response } from "express";
 
 import CONFIG from "./config";
 import { agendaInit } from "./services/agenda/agendaService";
+import { apiGuard } from "./middleware/apiGuards";
 import authRoutes from "./routes/authRoutes";
 import compression from "compression";
 import { createBlogMcp } from "@yasserzakywafaa/server-core";
@@ -89,6 +90,9 @@ expressApp.use(limiter);
 
 // Initialize Passport
 initializePassport();
+
+// Auth/role guards for protected prefixes, before any router (see middleware/apiGuards.ts)
+expressApp.use(apiGuard);
 
 // Mount API routes
 expressApp.use(testRoutes);

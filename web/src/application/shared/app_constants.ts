@@ -17,6 +17,9 @@ const APP_CONSTANTS = {
   // Tracking
   GOOGLE_ANALYTICS_ID: import.meta.env.REACT_APP_GOOGLE_ANALYTICS_ID,
 
+  // Public contact address (same as the SwissLII website).
+  CONTACT_EMAIL: "info@swisslii.com",
+
   // Others
   LOCAL_STORAGE: {
     SW_RELOAD_ONCE: "SW_RELOAD_ONCE",

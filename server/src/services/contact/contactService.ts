@@ -5,7 +5,7 @@ import {
 } from "../email/utils/plainTextGenerator";
 
 import CONFIG from "../../config";
-import { createOAuth2Transporter } from "../email/utils/sendEmail";
+import { createSmtpTransporter, emailFrom } from "../email/utils/sendEmail";
 import { renderEmailTemplate } from "../email/emailTemplateService";
 
 export interface ContactFormState {
@@ -19,8 +19,6 @@ type ContactSupportParams = ContactFormState;
 
 export const handleContactSupport = async (props: ContactSupportParams) => {
   const { name, company, email, message } = props;
-
-  const transporter = await createOAuth2Transporter();
 
   // Prepare admin email data
   const adminEmailData: ContactAdminEmailData = {
@@ -38,20 +36,15 @@ export const handleContactSupport = async (props: ContactSupportParams) => {
     appUrl: CONFIG.APP_URL,
   };
 
-  // Check admin recipient is configured
-  const adminEmail =
-    CONFIG.GMAIL_FORWARD_TO ?? CONFIG.GMAIL_SENDER ?? CONFIG.EMAIL;
+  // Where the message goes; no fallback to the sender or any other address.
+  const adminEmail = CONFIG.CONTACT_FORWARD_TO;
   if (!adminEmail) {
-    console.error("GMAIL_FORWARD_TO (or GMAIL_SENDER/EMAIL) is not set");
+    console.error("CONTACT_FORWARD_TO is not set");
     throw new Error(
-      "Email configuration error: GMAIL_FORWARD_TO is not configured",
+      "Email configuration error: CONTACT_FORWARD_TO is not configured",
     );
   }
-  const sender = CONFIG.GMAIL_SENDER ?? CONFIG.EMAIL;
-  if (!sender) {
-    console.error("GMAIL_SENDER (or EMAIL) is not set");
-    throw new Error("Email configuration error: sender is not configured");
-  }
+  const transporter = createSmtpTransporter();
 
   // Generate HTML content using Handlebars templates
   const adminHtmlContent = renderEmailTemplate(
@@ -68,7 +61,7 @@ export const handleContactSupport = async (props: ContactSupportParams) => {
   const userTextContent = generateContactUserPlainText(userEmailData);
 
   const mailOptionsAdmin = {
-    from: `Yasser from "aodit.ai" <${sender}>`,
+    from: emailFrom(),
     to: adminEmail,
     subject: `Contact request`,
     text: adminTextContent,
@@ -77,22 +70,20 @@ export const handleContactSupport = async (props: ContactSupportParams) => {
   };
 
   const mailOptionsUser = {
-    from: `Yasser from "aodit.ai" <${sender}>`,
+    from: emailFrom(),
     to: email,
     subject: "Thank you for contacting us!",
     text: userTextContent,
     html: userHtmlContent,
   };
 
+  // The message to us must arrive, or the request fails.
+  await transporter.sendMail(mailOptionsAdmin);
+
+  // The visitor's confirmation is best effort (as on the SwissLII website).
   try {
-    // Send two emails in parallel
-    await Promise.all([
-      // Email 1: Notification to admin
-      transporter.sendMail(mailOptionsAdmin),
-      // Email 2: Confirmation to user
-      transporter.sendMail(mailOptionsUser),
-    ]);
-  } catch (error: any) {
-    throw error;
+    await transporter.sendMail(mailOptionsUser);
+  } catch (error) {
+    console.error("Contact confirmation email failed:", error);
   }
 };

@@ -10,6 +10,7 @@ import {
 } from "@mui/material";
 import { createWebPageSchema, useSchemaOrg } from "src/shared/utils/schemaOrg";
 
+import APP_CONSTANTS from "src/application/shared/app_constants";
 import Page from "src/components/shared/Page/Page";
 import { primaryColor } from "src/application/shared/themes";
 import { routes } from "src/application/routes";
@@ -150,7 +151,7 @@ const PrivacyPolicyPage = () => {
           </Typography>
           <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
             For data protection inquiries, including data subject requests:{" "}
-            <Link href="mailto:info@aodit.ai">info@aodit.ai</Link>
+            <Link href={`mailto:${APP_CONSTANTS.CONTACT_EMAIL}`}>{APP_CONSTANTS.CONTACT_EMAIL}</Link>
           </Typography>
 
           {/* 2. Scope of this Policy */}
@@ -663,7 +664,7 @@ const PrivacyPolicyPage = () => {
               Switzerland
             </Typography>
             <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
-              Email: <Link href="mailto:info@aodit.ai">info@aodit.ai</Link>
+              Email: <Link href={`mailto:${APP_CONSTANTS.CONTACT_EMAIL}`}>{APP_CONSTANTS.CONTACT_EMAIL}</Link>
             </Typography>
           </Box>
         </Container>

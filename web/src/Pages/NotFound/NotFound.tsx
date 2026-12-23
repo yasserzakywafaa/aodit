@@ -1,65 +1,35 @@
-import "./NotFound.scss";
-
-import { Box, Button, Typography } from "@mui/material";
-
-import { EarbudsOutlined } from "@mui/icons-material";
-import Page from "src/components/shared/Page/Page";
-import { routes } from "src/application/routes";
+import { NotFound } from "@yasserzakywafaa/client-core/web/errors";
 import { useLocalizedPath } from "@yasserzakywafaa/client-core/web/i18n";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 
+import { routes } from "src/application/routes";
+import Page from "src/components/shared/Page/Page";
+
+/** client-core's 404 page: serif title beside the picture, with the theme's own button. */
 const NotFoundPage = () => {
   const { t } = useTranslation("page");
-  const navigate = useNavigate();
   const localizedPath = useLocalizedPath();
-  const handleOnClick = () => navigate(localizedPath(routes.features));
 
   return (
-    <Box component="div" className="not-found-page">
-      <Page title={t("notFound.pageTitle")}>
-        <Box
-          component="div"
-          className="not-found-card-wrapper "
-          sx={{
-            display: "flex",
-            alignItems: "center",
-            flexDirection: "column",
-            justifyContent: "center",
-            p: 3
-          }}>
-          <Box component="div">
-            <img src={""} width="100%" alt="" />
-          </Box>
-
-          <Box
-            component="div"
-            className="unauthorized-card-wrapper"
-            sx={{
-              marginY: 4,
-              display: "flex",
-              alignItems: "center",
-              flexDirection: "column",
-              justifyContent: "center"
-            }}>
-            <Typography variant="h5" sx={{ textAlign: "center" }}>
-              {t("notFound.title")}
-            </Typography>
-
-            <Button
-              sx={{ marginY: "2rem" }}
-              size="large"
-              type="button"
-              variant="contained"
-              endIcon={<EarbudsOutlined />}
-              onClick={handleOnClick}
-            >
-              {t("notFound.goToMain")}
-            </Button>
-          </Box>
-        </Box>
-      </Page>
-    </Box>
+    <Page title={t("notFound.pageTitle")} noIndex>
+      <NotFound
+        text={{
+          title: t("notFound.title"),
+          body: t("notFound.body"),
+          home: t("notFound.goToMain"),
+        }}
+        layout="split"
+        buttonLook="theme"
+        slotProps={{
+          homeButton: {
+            component: Link,
+            to: localizedPath(routes.features),
+            size: "large",
+          },
+        }}
+      />
+    </Page>
   );
 };
 

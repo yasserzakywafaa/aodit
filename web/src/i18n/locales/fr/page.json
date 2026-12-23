@@ -515,6 +515,7 @@
   "notFound": {
     "pageTitle": "Introuvable | aodit",
     "title": "Page introuvable",
+    "body": "Cette page n’existe pas ou a été déplacée. Vérifiez l’adresse, ou revenez à l’accueil.",
     "goToMain": "Aller à la page principale"
   },
   "legal": {

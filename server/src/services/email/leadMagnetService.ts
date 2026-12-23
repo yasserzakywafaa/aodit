@@ -13,7 +13,7 @@ import {
 
 import CONFIG from "../../config";
 import { DBCollectionsEnum } from "../../models/mongoDb";
-import { createOAuth2Transporter } from "./utils/sendEmail";
+import { createSmtpTransporter, emailFrom, isEmailConfigured } from "./utils/sendEmail";
 import { renderEmailTemplate } from "./emailTemplateService";
 
 export interface LeadMagnetSubscribeResponse {
@@ -55,21 +55,19 @@ export async function handleLeadMagnetSubscribe(
       return { success: true, alreadySubscribed: true };
     }
 
-    // Check admin recipient is configured
-    const adminEmail =
-      CONFIG.GMAIL_FORWARD_TO ?? CONFIG.GMAIL_SENDER ?? CONFIG.EMAIL;
+    // Where signups are announced; no fallback to the sender or any other address.
+    const adminEmail = CONFIG.CONTACT_FORWARD_TO;
     if (!adminEmail) {
-      console.error("GMAIL_FORWARD_TO (or GMAIL_SENDER/EMAIL) is not set");
+      console.error("CONTACT_FORWARD_TO is not set");
       return {
         success: false,
         message:
-          "Email configuration error: GMAIL_FORWARD_TO is not configured",
+          "Email configuration error: CONTACT_FORWARD_TO is not configured",
       };
     }
 
-    const sender = CONFIG.GMAIL_SENDER ?? CONFIG.EMAIL;
-    if (!sender) {
-      console.error("GMAIL_SENDER (or EMAIL) is not set");
+    if (!isEmailConfigured()) {
+      console.error("SMTP_USER / SMTP_PASS are not set");
       return {
         success: false,
         message: "Email configuration error: sender is not configured",
@@ -82,7 +80,7 @@ export async function handleLeadMagnetSubscribe(
     };
     await createDocument(subscriber, DBCollectionsEnum.lead_subscribers);
 
-    const transporter = await createOAuth2Transporter();
+    const transporter = createSmtpTransporter();
 
     const subscriberEmailData: LeadMagnetSubscriberEmailData = {
       email: subscriber.email,
@@ -111,7 +109,7 @@ export async function handleLeadMagnetSubscribe(
     });
 
     const mailOptionsUser = {
-      from: `Yasser from "aodit.ai" <${sender}>`,
+      from: emailFrom(),
       to: subscriber.email,
       subject: "You're on the list",
       text: subscriberText,
@@ -119,7 +117,7 @@ export async function handleLeadMagnetSubscribe(
     };
 
     const mailOptionsAdmin = {
-      from: `Yasser from "aodit.ai" <${sender}>`,
+      from: emailFrom(),
       to: adminEmail,
       subject: "New lead-magnet signup",
       text: adminText,

@@ -23,6 +23,10 @@ const resolveEvaluatorJsonResponseFormat = (): "json_object" | "text" => {
     : "text";
 };
 
+/** Pre-rename email variables, read only on on-prem installs (ON_PREM=true). */
+const onPremLegacy = (name: "SMTP" | "EMAIL" | "EMAIL_PASSWORD"): string | undefined =>
+  process.env.ON_PREM === "true" ? process.env[name] : undefined;
+
 const CONFIG = {
   DEV_PORT: process.env.DEV_PORT,
   PROD_PORT: process.env.PROD_PORT,
@@ -109,9 +113,15 @@ const CONFIG = {
   // Hosting
 
   // --- Email Service ---
-  SMTP: process.env.SMTP,
-  SMTP_PORT: process.env.SMTP_PORT,
-  EMAIL: process.env.EMAIL,
+  // Plain SMTP with a Google app password for info@swisslii.com (same as the SwissLII website).
+  // On-prem installs may still use the old SMTP / EMAIL / EMAIL_PASSWORD names; hosted never does.
+  SMTP_HOST: process.env.SMTP_HOST || onPremLegacy("SMTP") || "smtp.gmail.com",
+  // 465 for Google SMTP; on-prem relays kept their old 587 default.
+  SMTP_PORT: Number(process.env.SMTP_PORT || (process.env.ON_PREM === "true" ? 587 : 465)),
+  SMTP_USER: process.env.SMTP_USER || onPremLegacy("EMAIL") || "",
+  SMTP_PASS: process.env.SMTP_PASS || onPremLegacy("EMAIL_PASSWORD") || "",
+  /** Where contact form and lead-magnet notifications go (info@swisslii.com). */
+  CONTACT_FORWARD_TO: process.env.CONTACT_FORWARD_TO ?? "",
 
   // Contact form anti-spam (Cloudflare Turnstile secret; the site key is REACT_APP_TURNSTILE_SITE_KEY on the web app)
   TURNSTILE_SECRET_KEY: process.env.TURNSTILE_SECRET_KEY ?? "",
@@ -120,13 +130,6 @@ const CONFIG = {
   // Public lead-magnet subscription anti-spam limits (3/hour, 12/day by default).
   LEAD_MAGNET_RATE_LIMIT_MAX: Number(process.env.LEAD_MAGNET_RATE_LIMIT_MAX) || 3,
   LEAD_MAGNET_RATE_LIMIT_WINDOW_MS: Number(process.env.LEAD_MAGNET_RATE_LIMIT_WINDOW_MS) || 60 * 60_000,
-  EMAIL_PASSWORD: process.env.EMAIL_PASSWORD,
-  // Gmail OAuth2 for Google
-  GMAIL_SENDER: process.env.GMAIL_SENDER,
-  GMAIL_FORWARD_TO: process.env.GMAIL_FORWARD_TO,
-  GMAIL_CLIENT_ID: process.env.GMAIL_CLIENT_ID,
-  GMAIL_CLIENT_SECRET: process.env.GMAIL_CLIENT_SECRET,
-  GMAIL_REFRESH_TOKEN: process.env.GMAIL_REFRESH_TOKEN,
 
   // Analytics
   GOOGLE_ANALYTICS_MEASUREMENT_ID: process.env.GOOGLE_ANALYTICS_MEASUREMENT_ID,

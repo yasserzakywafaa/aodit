@@ -1,49 +1,29 @@
 import CONFIG from "../../../config";
 import type SMTPTransport from "nodemailer/lib/smtp-transport";
 import type { Transporter } from "nodemailer";
-import { google } from "googleapis";
 import nodeMailer from "nodemailer";
 
+/** Display name on every outbound email. */
+export const EMAIL_SENDER_NAME = "aodit.ai";
+
+export const isEmailConfigured = (): boolean =>
+  Boolean(CONFIG.SMTP_USER && CONFIG.SMTP_PASS);
+
+/** `"aodit.ai" <info@swisslii.com>`: the sender is always the SMTP account. */
+export const emailFrom = (): string => `"${EMAIL_SENDER_NAME}" <${CONFIG.SMTP_USER}>`;
+
+/**
+ * Google SMTP with an app password (Google account → Security → App passwords),
+ * as in the SwissLII website.
+ */
 export function createSmtpTransporter(): Transporter<SMTPTransport.SentMessageInfo> {
-  const port = parseInt(CONFIG.SMTP_PORT ?? "587", 10);
-  return nodeMailer.createTransport({
-    host: CONFIG.SMTP,
-    port,
-    secure: port === 465,
-    auth: {
-      user: CONFIG.EMAIL,
-      pass: CONFIG.EMAIL_PASSWORD,
-    },
-  });
-}
-
-export async function createOAuth2Transporter(): Promise<
-  Transporter<SMTPTransport.SentMessageInfo>
-> {
-  const oAuth2Client = new google.auth.OAuth2(
-    CONFIG.GMAIL_CLIENT_ID,
-    CONFIG.GMAIL_CLIENT_SECRET,
-  );
-
-  oAuth2Client.setCredentials({
-    refresh_token: CONFIG.GMAIL_REFRESH_TOKEN,
-  });
-
-  const { token: accessToken } = await oAuth2Client.getAccessToken();
-  if (!accessToken) {
-    throw new Error("Failed to get Gmail OAuth2 access token");
+  if (!isEmailConfigured()) {
+    throw new Error("SMTP is not configured (SMTP_USER, SMTP_PASS)");
   }
-
   return nodeMailer.createTransport({
-    service: "gmail",
-    auth: {
-      type: "OAuth2",
-      user: CONFIG.GMAIL_SENDER,
-      clientId: CONFIG.GMAIL_CLIENT_ID,
-      clientSecret: CONFIG.GMAIL_CLIENT_SECRET,
-      refreshToken: CONFIG.GMAIL_REFRESH_TOKEN,
-      accessToken,
-    },
-    debug: process.env.NODE_ENV === "development",
-  } as SMTPTransport.Options);
+    host: CONFIG.SMTP_HOST,
+    port: CONFIG.SMTP_PORT,
+    secure: CONFIG.SMTP_PORT === 465,
+    auth: { user: CONFIG.SMTP_USER, pass: CONFIG.SMTP_PASS },
+  });
 }

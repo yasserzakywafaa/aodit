@@ -370,7 +370,7 @@ const DashboardReportRun = () => {
                     {dim.toUpperCase()}
                   </Typography>
                   <Typography variant="caption" color="primary">
-                    <AnimatedNumber value={dDone} />/{dTotal}
+                    <AnimatedNumber value={dDone} format={(done) => `${done}/${dTotal}`} />
                   </Typography>
                 </Box>
                 <Box

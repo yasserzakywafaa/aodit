@@ -7,7 +7,7 @@ import nodeMailer from "nodemailer";
 export const EMAIL_SENDER_NAME = "aodit.ai";
 
 export const isEmailConfigured = (): boolean =>
-  Boolean(CONFIG.SMTP_USER && CONFIG.SMTP_PASS);
+  Boolean(CONFIG.SMTP_HOST && CONFIG.SMTP_USER && CONFIG.SMTP_PASS);
 
 /** `"aodit.ai" <info@swisslii.com>`: the sender is always the SMTP account. */
 export const emailFrom = (): string => `"${EMAIL_SENDER_NAME}" <${CONFIG.SMTP_USER}>`;
@@ -18,7 +18,7 @@ export const emailFrom = (): string => `"${EMAIL_SENDER_NAME}" <${CONFIG.SMTP_US
  */
 export function createSmtpTransporter(): Transporter<SMTPTransport.SentMessageInfo> {
   if (!isEmailConfigured()) {
-    throw new Error("SMTP is not configured (SMTP_USER, SMTP_PASS)");
+    throw new Error("SMTP is not configured (SMTP_HOST, SMTP_USER, SMTP_PASS)");
   }
   return nodeMailer.createTransport({
     host: CONFIG.SMTP_HOST,

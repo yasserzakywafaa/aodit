@@ -115,7 +115,11 @@ const CONFIG = {
   // --- Email Service ---
   // Plain SMTP with a Google app password for info@swisslii.com (same as the SwissLII website).
   // On-prem installs may still use the old SMTP / EMAIL / EMAIL_PASSWORD names; hosted never does.
-  SMTP_HOST: process.env.SMTP_HOST || onPremLegacy("SMTP") || "smtp.gmail.com",
+  // Google SMTP is the hosted default only; on-prem must name its own relay.
+  SMTP_HOST:
+    process.env.SMTP_HOST ||
+    onPremLegacy("SMTP") ||
+    (process.env.ON_PREM === "true" ? "" : "smtp.gmail.com"),
   // 465 for Google SMTP; on-prem relays kept their old 587 default.
   SMTP_PORT: Number(process.env.SMTP_PORT || (process.env.ON_PREM === "true" ? 587 : 465)),
   SMTP_USER: process.env.SMTP_USER || onPremLegacy("EMAIL") || "",

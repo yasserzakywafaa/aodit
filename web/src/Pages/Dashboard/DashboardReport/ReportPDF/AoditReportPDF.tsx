@@ -31,6 +31,7 @@ import type { Report } from "src/shared/types/report";
 import type { ReportRun } from "src/shared/types/reportRun";
 import type { ScenarioResult } from "src/shared/types/scenarioResult";
 // PNG required: react-pdf/PDFKit does not render WebP (logo would be missing in PDF).
+import APP_CONSTANTS from "src/application/shared/app_constants";
 import aoditLogo from "src/assets/images/aodit_logo.png";
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -955,7 +956,7 @@ const CoverPage = ({
               Murbacherstrasse 19, 6003 Luzern
             </Text>
             {"\n"}
-            Email: <Text style={{ fontWeight: "bold" }}>info@aodit.ai</Text>
+            Email: <Text style={{ fontWeight: "bold" }}>{APP_CONSTANTS.CONTACT_EMAIL}</Text>
           </Text>
         </View>
       </View>

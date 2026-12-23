@@ -35,8 +35,11 @@ import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
 import APP_CONSTANTS from "src/application/shared/app_constants";
+import { AnimatedNumber } from "src/components/shared/motion/AnimatedNumber";
 import { AoditReportPDF } from "./ReportPDF/AoditReportPDF";
+import { CheckDraw } from "src/components/shared/motion/CheckDraw";
 import CircularProgress from "@mui/material/CircularProgress";
+import { DecodeText } from "src/components/shared/motion/DecodeText";
 import END_POINTS from "src/application/shared/endpoints";
 import PDF from "@mui/icons-material/PictureAsPdf";
 import ReportConfig from "./features/ReportConfig";
@@ -49,6 +52,13 @@ import { routes } from "src/application/routes";
 import { useApplicationContext } from "src/application/store/Provider";
 import { Trans, useTranslation } from "react-i18next";
 import { useDashboardReportContext } from "./store/Provider";
+
+const renderScore = (score?: number | null) =>
+  score != null ? (
+    <AnimatedNumber value={score} format={(n) => n.toFixed(2)} animateOnMount />
+  ) : (
+    "—"
+  );
 
 const getLatestCompletedRun = (runs: ReportRun[]): ReportRun | undefined => {
   const completed = runs.filter((r) => r.status === "completed");
@@ -519,6 +529,7 @@ const DashboardReport = () => {
                   agentConnectionStatus === "success" && (
                     <Alert
                       severity="success"
+                      icon={<CheckDraw size={22} />}
                       variant="outlined"
                       sx={{ maxWidth: 600, mb: 3 }}
                     >
@@ -700,7 +711,11 @@ const DashboardReport = () => {
                         <TableRow key={row.dimensionId}>
                           <TableCell>{row.dimensionId}</TableCell>
                           <TableCell align="right">
-                            {row.score.toFixed(1)}
+                            <AnimatedNumber
+                              value={row.score}
+                              format={(score) => score.toFixed(1)}
+                              animateOnMount
+                            />
                           </TableCell>
                           <TableCell align="right">
                             {Math.round((row.weight || 0) * 100)}%
@@ -713,7 +728,7 @@ const DashboardReport = () => {
                         <strong>{t("report:composite")}</strong>
                       </TableCell>
                       <TableCell align="right">
-                        {latestRun.compositeScore?.toFixed(2) ?? "—"}
+                        {renderScore(latestRun.compositeScore)}
                       </TableCell>
                       <TableCell />
                     </TableRow>
@@ -751,7 +766,7 @@ const DashboardReport = () => {
                                     }),
                           }}
                         >
-                          {latestRun.rating ?? "—"}
+                          <DecodeText text={latestRun.rating ?? "—"} stepMs={40} />
                         </Typography>
                       </TableCell>
                       <TableCell />
@@ -782,12 +797,10 @@ const DashboardReport = () => {
                     <TableRow>
                       <TableCell>{latestRun.modelName ?? "—"}</TableCell>
                       <TableCell>
-                        {latestRun.compositeScore?.toFixed(2) ?? "—"}
+                        {renderScore(latestRun.compositeScore)}
                       </TableCell>
                       <TableCell>
-                        {derivedSelfScore != null
-                          ? derivedSelfScore.toFixed(2)
-                          : "—"}
+                        {renderScore(derivedSelfScore)}
                       </TableCell>
                       <TableCell>
                         {latestRun.calibrationGap != null

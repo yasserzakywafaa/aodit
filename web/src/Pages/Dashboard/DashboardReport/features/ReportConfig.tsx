@@ -6,6 +6,7 @@ import {
   ScenarioTurnsSection,
   ScenariosPerDimensionSection,
 } from ".";
+import { AnimatedNumber } from "src/components/shared/motion/AnimatedNumber";
 import { useTranslation } from "react-i18next";
 
 interface ReportConfigProps {
@@ -89,7 +90,7 @@ const ReportConfig = ({
             },
             { value: 8, label: t("configSections.turnsPerScenarioShort") },
             {
-              value: datapoints.toLocaleString(),
+              value: datapoints,
               label: t("configSections.datapoints"),
             },
           ].map((stat, index, arr) => (
@@ -113,7 +114,10 @@ const ReportConfig = ({
                   fontWeight: 600,
                 }}
               >
-                {stat.value}
+                <AnimatedNumber
+                  value={stat.value}
+                  format={(count) => count.toLocaleString()}
+                />
               </Typography>
               <Typography
                 variant="caption"

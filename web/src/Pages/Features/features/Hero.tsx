@@ -14,6 +14,7 @@ import {
 } from "@mui/material";
 import { fontFamilyInter, primaryColor } from "src/application/shared/themes";
 
+import { DecodeText } from "src/components/shared/motion/DecodeText";
 import { routes } from "src/application/routes";
 import { trackEvent } from "src/shared/utils/ga4";
 import { useTranslation } from "react-i18next";
@@ -96,7 +97,7 @@ const Hero = ({ content }: HeroProps) => {
               fontFamily: "inherit",
               color: "primary.main"
             }}>
-            {resolved.titleHighlight}
+            <DecodeText text={resolved.titleHighlight} />
           </Typography>
         </Typography>
 

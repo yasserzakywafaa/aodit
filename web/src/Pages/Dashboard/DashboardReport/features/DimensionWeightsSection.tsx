@@ -1,6 +1,7 @@
 import { Box, Slider, Typography } from "@mui/material";
 
 import { AODIT_DIMENSIONS } from "src/shared/constants/aoditFramework";
+import { AnimatedNumber } from "src/components/shared/motion/AnimatedNumber";
 import type { AoditDimensionId } from "src/shared/constants/aoditFramework";
 import { useDashboardReportContext } from "../store/Provider";
 import { weightSum } from "./weightSum";
@@ -84,7 +85,10 @@ const DimensionWeightsSection = () => {
                 padding: 1,
               }}
             >
-              {Math.round((report?.dimensionWeights?.[dim] ?? 0.2) * 100)}%
+              <AnimatedNumber
+                value={Math.round((report?.dimensionWeights?.[dim] ?? 0.2) * 100)}
+                format={(percent) => `${percent}%`}
+              />
             </Typography>
           </Box>
         ))}

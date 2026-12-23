@@ -42,6 +42,8 @@ import {
 import END_POINTS from "../../application/shared/endpoints";
 import { LoaderSizeEnum } from "src/shared/types/types";
 import LoaderSpinner from "./Loader/LoaderSpinner";
+import { AnimatedNumber } from "./motion/AnimatedNumber";
+import { REDUCED_MOTION } from "./motion/tokens";
 import ReactMarkdown from "react-markdown";
 import { Link as RouterLink } from "react-router-dom";
 import axios from "axios";
@@ -903,6 +905,7 @@ const AoditDemoPlayground: React.FC<AoditDemoPlaygroundProps> = ({
                               "0%, 100%": { opacity: 1 },
                               "50%": { opacity: 0.45 },
                             },
+                            [REDUCED_MOTION]: { animation: "none" },
                           }}
                         >
                           {turnNum}
@@ -949,7 +952,13 @@ const AoditDemoPlayground: React.FC<AoditDemoPlaygroundProps> = ({
                     )}
                     {isCompleted && demoStatus?.rawScore != null && (
                       <Chip
-                        label={`Avg ${demoStatus.rawScore.toFixed(1)}/5`}
+                        label={
+                          <AnimatedNumber
+                            value={demoStatus.rawScore}
+                            format={(score) => `Avg ${score.toFixed(1)}/5`}
+                            animateOnMount
+                          />
+                        }
                         color={scoreColor(Math.round(demoStatus.rawScore))}
                         size="small"
                         sx={{ fontWeight: 700 }}

@@ -14,6 +14,7 @@ import {
   ExpandMore as ExpandMoreIcon,
 } from "@mui/icons-material";
 
+import { AnimatedNumber } from "src/components/shared/motion/AnimatedNumber";
 import { hasAdminRights } from "src/shared/utils/getUserRoles";
 import { routes } from "src/application/routes";
 import { useApplicationContext } from "src/application/store/Provider";
@@ -91,7 +92,7 @@ const DashboardOverview = () => {
           variant="h4"
           color={isAdminCard ? "warning.main" : "primary"}
         >
-          {value !== null ? value : "--"}
+          {value !== null ? <AnimatedNumber value={value} animateOnMount /> : "--"}
         </Typography>
         <Typography
           variant="body2"

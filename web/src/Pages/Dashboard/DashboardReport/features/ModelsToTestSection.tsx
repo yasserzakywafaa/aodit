@@ -1,5 +1,6 @@
-import { Box, Button, Typography } from "@mui/material";
+import { Avatar, Box, Button, Tooltip, Typography } from "@mui/material";
 
+import { AvatarStack } from "src/components/shared/motion/AvatarStack";
 import { MODELS_TO_TEST_OPTIONS } from "src/shared/constants/aoditFramework";
 import { useDashboardReportContext } from "../store/Provider";
 import { Trans, useTranslation } from "react-i18next";
@@ -25,15 +26,43 @@ const ModelsToTestSection = () => {
 
   return (
     <>
-      <Typography
-        variant="h6"
-        color="primary"
+      <Box
         sx={{
+          display: "flex",
+          alignItems: "center",
+          gap: 2,
+          minHeight: 32,
           mb: 1.5,
         }}
       >
-        {t("configSections.modelsToTest")}
-      </Typography>
+        <Typography variant="h6" color="primary">
+          {t("configSections.modelsToTest")}
+        </Typography>
+        {/* The selection at a glance; hover fans it out. */}
+        {modelsToTest.length > 0 && (
+          <AvatarStack label={t("configSections.modelsToTest")} size={28}>
+            {modelsToTest.map((model) => (
+              <Tooltip key={model} title={model}>
+                <Avatar
+                  variant="square"
+                  role="img"
+                  aria-label={model}
+                  sx={{
+                    width: 28,
+                    height: 28,
+                    fontSize: 11,
+                    fontWeight: 600,
+                    bgcolor: "primary.main",
+                    color: "background.default",
+                  }}
+                >
+                  {model.slice(0, 2)}
+                </Avatar>
+              </Tooltip>
+            ))}
+          </AvatarStack>
+        )}
+      </Box>
       <Typography
         variant="body2"
         sx={{

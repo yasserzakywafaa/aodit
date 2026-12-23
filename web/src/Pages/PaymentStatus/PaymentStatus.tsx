@@ -11,6 +11,7 @@ import {
 import { Trans, useTranslation } from "react-i18next";
 import { useNavigate, useParams } from "react-router-dom";
 
+import { CheckDraw } from "src/components/shared/motion/CheckDraw";
 import Confetti from "src/assets/images/confetti.gif";
 import Page from "src/components/shared/Page/Page";
 import { getCurrencySymbol } from "@yasserzakywafaa/client-core";
@@ -142,8 +143,10 @@ const PaymentStatusPage = () => {
                   display: "flex",
                   justifyContent: "center",
                   alignItems: "center",
+                  gap: 1.5,
                   marginY: 1
                 }}>
+                <CheckDraw size={36} />
                 <Typography variant="h4" component="h2" sx={{ color: "#2e7d32" }}>
                   {t("paymentStatus.successTitle")}
                 </Typography>

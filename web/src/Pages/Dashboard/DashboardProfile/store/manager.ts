@@ -116,7 +116,7 @@ export const useDashboardProfileManager = (
 
       Notify({
         type: "success",
-        content: "Subscription is canceled &#128148;",
+        content: "Subscription is canceled 💔",
       });
 
       handleIsFetching(false);

@@ -102,8 +102,6 @@ const CONFIG = {
   OPENROUTER_WEB_BROWSE_MODEL:
     process.env.OPENROUTER_WEB_BROWSE_MODEL || "openai/gpt-5-mini:online",
 
-  // Legacy OpenAI API key (kept for backward compatibility with externalOpenAiApiKey)
-  OPENAI_API_KEY: process.env.OPENAI_API_KEY,
 
   // Database
   MONGODB_URI: process.env.MONGODB_URI,

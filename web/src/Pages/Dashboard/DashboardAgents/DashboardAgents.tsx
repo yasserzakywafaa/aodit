@@ -1,7 +1,7 @@
 import { Box, Button, Stack, Typography } from "@mui/material";
 import { DataGrid, GridPaginationModel } from "@mui/x-data-grid";
 
-import { createMorphRow } from "src/components/shared/morphGrid";
+import { createMorphRow } from "@yasserzakywafaa/client-core/web/motion/grid";
 import { dataGridStyle } from "src/application/shared/themes";
 import { getDashboardAgentsDataGridConfig } from "./features/dataGridConfig";
 import { routes } from "src/application/routes";

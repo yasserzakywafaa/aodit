@@ -329,7 +329,7 @@ const DashboardProfilePage = () => {
                     >
                       {t("dashboard:profile.appearance")}
                     </Typography>
-                    <ThemeSwitcher
+                    <ThemeSwitcher wipe
                       showLabel={false}
                       t={tCommon}
                       value={themePreference}

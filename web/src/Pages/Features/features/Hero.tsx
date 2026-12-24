@@ -1,3 +1,4 @@
+import { DecodeText } from "@yasserzakywafaa/client-core/web/motion";
 import {
   ArrowForward,
   CloudOffOutlined,
@@ -96,7 +97,7 @@ const Hero = ({ content }: HeroProps) => {
               fontFamily: "inherit",
               color: "primary.main"
             }}>
-            {resolved.titleHighlight}
+            <DecodeText text={resolved.titleHighlight} />
           </Typography>
         </Typography>
 

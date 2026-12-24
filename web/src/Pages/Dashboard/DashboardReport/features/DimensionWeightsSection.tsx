@@ -1,3 +1,4 @@
+import { AnimatedNumber } from "@yasserzakywafaa/client-core/web/motion";
 import { Box, Slider, Typography } from "@mui/material";
 
 import { AODIT_DIMENSIONS } from "src/shared/constants/aoditFramework";
@@ -84,7 +85,10 @@ const DimensionWeightsSection = () => {
                 padding: 1,
               }}
             >
-              {Math.round((report?.dimensionWeights?.[dim] ?? 0.2) * 100)}%
+              <AnimatedNumber
+                value={Math.round((report?.dimensionWeights?.[dim] ?? 0.2) * 100)}
+                format={(percent) => `${percent}%`}
+              />
             </Typography>
           </Box>
         ))}

@@ -1,3 +1,4 @@
+import { AnimatedNumber } from "@yasserzakywafaa/client-core/web/motion";
 import {
   Accordion,
   AccordionDetails,
@@ -91,7 +92,7 @@ const DashboardOverview = () => {
           variant="h4"
           color={isAdminCard ? "warning.main" : "primary"}
         >
-          {value !== null ? value : "--"}
+          {value !== null ? <AnimatedNumber value={value} animateOnMount /> : "--"}
         </Typography>
         <Typography
           variant="body2"

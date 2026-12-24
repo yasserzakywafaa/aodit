@@ -3,6 +3,7 @@ import {
   ToastTypes,
 } from "src/components/shared/Notification/Notification";
 import axios, { AxiosResponse } from "axios";
+import { collapseGridRow } from "@yasserzakywafaa/client-core/web/motion";
 
 import { Agent } from "src/shared/types/agent";
 import { ApiResponseWithPaging } from "src/shared/types/types";
@@ -83,7 +84,7 @@ export const useDashboardAgentsManager = (
         type: ToastTypes.Success,
       });
 
-      await handleGetAgentsByPage();
+      await collapseGridRow(agentId, () => handleGetAgentsByPage());
     } catch (error) {
       console.error("❌ Failed to delete agent:", error);
       if (axios.isAxiosError(error) && error.response) {

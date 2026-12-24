@@ -3,6 +3,7 @@ import {
   ToastTypes,
 } from "src/components/shared/Notification/Notification";
 import axios, { AxiosResponse } from "axios";
+import { collapseGridRow } from "@yasserzakywafaa/client-core/web/motion";
 
 import { ApiResponseWithPaging } from "src/shared/types/types";
 import { DashboardUsersStore } from "./store";
@@ -122,7 +123,7 @@ export const useDashboardUsersManager = (
       });
 
       // Refresh the users list
-      await handleGetUsersByPage();
+      await collapseGridRow(userId, () => handleGetUsersByPage());
     } catch (error) {
       console.error("❌ Failed to delete user:", error);
       if (axios.isAxiosError(error) && error.response) {

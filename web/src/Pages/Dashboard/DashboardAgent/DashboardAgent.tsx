@@ -26,7 +26,7 @@ import { ActionButton, useMorph } from "@yasserzakywafaa/client-core/web/motion"
 import APP_CONSTANTS from "src/application/shared/app_constants";
 import { LoaderSizeEnum } from "src/shared/types/types";
 import LoaderSpinner from "src/components/shared/Loader/LoaderSpinner";
-import type { MorphLinkState } from "src/components/shared/morphGrid";
+import type { MorphLinkState } from "@yasserzakywafaa/client-core/web/motion/grid";
 import { ReportStatus } from "src/shared/types/report";
 import { routes } from "src/application/routes";
 import { useDashboardAgentContext } from "./store/Provider";

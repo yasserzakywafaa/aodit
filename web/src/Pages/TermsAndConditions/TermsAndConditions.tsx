@@ -140,7 +140,7 @@ const TermsAndConditions = () => {
         <Container maxWidth="md">
           {/* 1. Scope */}
           <SectionHeading number="1" title={t("legal.termsHeadings.1")} />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             These Terms &amp; Conditions (&ldquo;Terms&rdquo;) govern the
             provision of services by Swiss Lab of Intelligence (&ldquo;SwissLI
             AG&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) in connection with
@@ -155,7 +155,7 @@ const TermsAndConditions = () => {
             </Typography>{" "}
             platform, related software components, reports, and services.
           </Typography>
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             By engaging SwissLI AG through an order form, master service
             agreement, statement of work, written confirmation, or by accessing
             services made available by SwissLI AG, the client
@@ -164,7 +164,7 @@ const TermsAndConditions = () => {
 
           {/* 2. Services */}
           <SectionHeading number="2" title="Services" />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             SwissLI AG provides services that may include:
           </Typography>
           <BulletList
@@ -176,14 +176,14 @@ const TermsAndConditions = () => {
               "Support and advisory services as agreed",
             ]}
           />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             The exact scope of services is defined in the applicable agreement,
             order form, or statement of work.
           </Typography>
 
           {/* 3. Nature of Services */}
           <SectionHeading number="3" title="Nature of Services" />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             All services provided by SwissLI AG are advisory in nature.{" "}
             <Typography
               component="span"
@@ -204,7 +204,7 @@ const TermsAndConditions = () => {
               "Does not guarantee compliance with any law, regulation, or supervisory requirement",
             ]}
           />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75, mt: 2 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75, mt: 2 }}>
             The Client remains solely responsible for:
           </Typography>
           <BulletList
@@ -215,14 +215,14 @@ const TermsAndConditions = () => {
               "Decisions taken based on aodit outputs",
             ]}
           />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             The Client acknowledges that AI systems are inherently probabilistic
             and that no evaluation can guarantee the absence of failure or risk.
           </Typography>
 
           {/* 4. Regulatory Positioning */}
           <SectionHeading number="4" title="Regulatory Positioning" />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             SwissLI AG may refer to frameworks such as:
           </Typography>
           <BulletList
@@ -233,7 +233,7 @@ const TermsAndConditions = () => {
               "ISO standards",
             ]}
           />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             Such references indicate alignment and support, not certification or
             endorsement. SwissLI AG is not affiliated with, approved by, or
             acting on behalf of any regulatory authority.
@@ -241,7 +241,7 @@ const TermsAndConditions = () => {
 
           {/* 5. Use of Services and Reports */}
           <SectionHeading number="5" title="Use of Services and Reports" />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             The Client may use aodit outputs solely for:
           </Typography>
           <BulletList
@@ -251,7 +251,7 @@ const TermsAndConditions = () => {
               "Internal audit and model review processes",
             ]}
           />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75, mt: 2 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75, mt: 2 }}>
             The Client shall not:
           </Typography>
           <BulletList
@@ -261,14 +261,14 @@ const TermsAndConditions = () => {
               "Reverse-engineer or replicate SwissLI AG methodologies",
             ]}
           />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             SwissLI AG may provide executive summaries or limited extracts for
             external use, subject to approval.
           </Typography>
 
           {/* 6. Intellectual Property */}
           <SectionHeading number="6" title="Intellectual Property" />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             SwissLI AG retains all rights, title, and interest in:
           </Typography>
           <BulletList
@@ -283,7 +283,7 @@ const TermsAndConditions = () => {
               "All related know-how",
             ]}
           />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75, mt: 2 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75, mt: 2 }}>
             The Client retains all rights to its systems, its data, and its
             internal outputs. No ownership of SwissLI AG intellectual property
             is transferred to the Client.
@@ -294,7 +294,7 @@ const TermsAndConditions = () => {
             number="6A"
             title="Proprietary Methods and Trade Secrets"
           />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             <Typography
               component="span"
               sx={{
@@ -307,7 +307,7 @@ const TermsAndConditions = () => {
             logic, and report generation systems are proprietary to SwissLI AG
             and constitute confidential trade secrets.
           </Typography>
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             The Client shall not, and shall not permit any third party to:
           </Typography>
           <BulletList
@@ -318,14 +318,14 @@ const TermsAndConditions = () => {
               "Disclose full technical reports, transcripts, or methodology details",
             ]}
           />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             SwissLI AG intentionally limits disclosure of methodology to protect
             its proprietary framework.
           </Typography>
 
           {/* 7. Confidentiality */}
           <SectionHeading number="7" title="Confidentiality" />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             Both parties agree to treat all non-public information as
             confidential. This includes:
           </Typography>
@@ -337,14 +337,14 @@ const TermsAndConditions = () => {
               "Proprietary methodologies",
             ]}
           />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             Confidential information may only be disclosed on a need-to-know
             basis to employees or advisors bound by confidentiality obligations.
           </Typography>
 
           {/* 8. Data and Deployment Model */}
           <SectionHeading number="8" title="Data and Deployment Model" />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             <Typography
               component="span"
               sx={{
@@ -363,13 +363,13 @@ const TermsAndConditions = () => {
               "SwissLI AG does not store or replicate client AI data",
             ]}
           />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             Client AI inputs, outputs, and logs remain within the client
             environment. Clients may optionally provide data for analysis. Such
             data is used only for the agreed purpose and remains under client
             control.
           </Typography>
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             SwissLI AG may use tools such as Google Workspace for business
             communication and handling documents voluntarily shared by the
             Client.
@@ -377,7 +377,7 @@ const TermsAndConditions = () => {
 
           {/* 9. Security and Documentation */}
           <SectionHeading number="9" title="Security and Documentation" />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             SwissLI AG maintains documentation appropriate to its operating
             model, including:
           </Typography>
@@ -390,14 +390,14 @@ const TermsAndConditions = () => {
               "Business Continuity Plan",
             ]}
           />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             The Client acknowledges that SwissLI AG&apos;s security model is
             aligned with its architecture and level of system access.
           </Typography>
 
           {/* 10. Client Responsibilities */}
           <SectionHeading number="10" title="Client Responsibilities" />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             The Client is responsible for:
           </Typography>
           <BulletList
@@ -411,7 +411,7 @@ const TermsAndConditions = () => {
 
           {/* 11. Fees and Payment */}
           <SectionHeading number="11" title="Fees and Payment" />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             Fees are defined in the applicable agreement, order form, or
             proposal. Unless otherwise agreed:
           </Typography>
@@ -421,7 +421,7 @@ const TermsAndConditions = () => {
               "Invoices are payable within 30 days",
             ]}
           />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             Alternative payment terms (e.g. net 60 or net 90) may be agreed in
             writing. SwissLI AG may suspend services for materially overdue
             payments following reasonable notice, except where amounts are
@@ -430,7 +430,7 @@ const TermsAndConditions = () => {
 
           {/* 12. No Warranty */}
           <SectionHeading number="12" title="No Warranty" />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             Services are provided &ldquo;as is&rdquo;. SwissLI AG does not
             warrant that:
           </Typography>
@@ -444,12 +444,12 @@ const TermsAndConditions = () => {
 
           {/* 13. Limitation of Liability */}
           <SectionHeading number="13" title="Limitation of Liability" />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             To the maximum extent permitted by law, SwissLI AG&apos;s total
             liability shall not exceed the fees paid by the Client under the
             applicable engagement in the 12 months preceding the claim.
           </Typography>
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             SwissLI AG is not liable for:
           </Typography>
           <BulletList
@@ -461,14 +461,14 @@ const TermsAndConditions = () => {
               "Third-party systems or infrastructure",
             ]}
           />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             Nothing in these Terms excludes liability where such exclusion is
             not permitted under applicable law.
           </Typography>
 
           {/* 14. Term and Termination */}
           <SectionHeading number="14" title="Term and Termination" />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             Either party may terminate an engagement:
           </Typography>
           <BulletList
@@ -477,30 +477,30 @@ const TermsAndConditions = () => {
               "For material breach not remedied within a reasonable period",
             ]}
           />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             Termination does not affect accrued rights, payment obligations, or
             confidentiality provisions.
           </Typography>
 
           {/* 15. Publicity */}
           <SectionHeading number="15" title="Publicity" />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             The Client&apos;s name, logo, or relationship with SwissLI AG may
             not be used publicly without prior written consent.
           </Typography>
 
           {/* 16. Governing Law and Jurisdiction */}
           <SectionHeading number="16" title="Governing Law and Jurisdiction" />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             These Terms are governed by Swiss law.
           </Typography>
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             Exclusive jurisdiction: Courts of Lucerne, Switzerland.
           </Typography>
 
           {/* 17. General */}
           <SectionHeading number="17" title="General" />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             These Terms, together with applicable agreements, constitute the
             entire agreement. If any provision is invalid, the remainder remains
             in effect.
@@ -508,7 +508,7 @@ const TermsAndConditions = () => {
 
           {/* 18. Force Majeure */}
           <SectionHeading number="18" title="Force Majeure" />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             SwissLI AG shall not be liable for failure or delay in performance
             caused by events beyond its reasonable control, including:
           </Typography>
@@ -521,20 +521,20 @@ const TermsAndConditions = () => {
               "Governmental actions",
             ]}
           />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             Performance shall be suspended for the duration of such events.
           </Typography>
 
           {/* 19. Independent Parties */}
           <SectionHeading number="19" title="Independent Parties" />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             Nothing in these Terms creates a partnership, joint venture, or
             agency relationship between the parties.
           </Typography>
 
           {/* 20. Assignment */}
           <SectionHeading number="20" title="Assignment" />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             The Client may not assign these Terms without prior written consent
             of SwissLI AG. SwissLI AG may assign these Terms in connection with
             a corporate restructuring, merger, or sale of business.
@@ -542,13 +542,13 @@ const TermsAndConditions = () => {
 
           {/* 21. Amendments */}
           <SectionHeading number="21" title="Amendments" />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             Any amendments to these Terms must be made in writing.
           </Typography>
 
           {/* 22. Client Due Diligence */}
           <SectionHeading number="22" title="Client Due Diligence" />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             SwissLI AG may respond to reasonable vendor due diligence requests
             and provide documentation describing its security, operational, and
             governance practices, in line with its operating model.
@@ -572,7 +572,7 @@ const TermsAndConditions = () => {
             >
               Contact
             </Typography>
-            <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+            <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
               If you have any questions about these Terms, you can contact us by
               visiting our{" "}
               <Link

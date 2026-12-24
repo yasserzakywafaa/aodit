@@ -1,21 +1,22 @@
+import {
+  Notify,
+  ToastTypes,
+} from "src/components/shared/Notification/Notification";
 import { Price, Product } from "@yasserzakywafaa/client-core";
 import { SubscriptionPlanEnum, User } from "src/shared/types/user";
 import axios, { AxiosResponse } from "axios";
 
 import END_POINTS from "src/application/shared/endpoints";
 import { PaymentStore } from "./store";
+import i18n from "src/i18n/init";
 import { getAxiosError } from "src/shared/utils/getAxiosError";
 import { isRealVisitor } from "src/shared/utils/ga4";
-// "/pure" defers injecting js.stripe.com until loadStripe() is first called
-// (checkout), instead of on import: every page used to download ~290 KB of Stripe.
-import { loadStripe } from "@stripe/stripe-js/pure";
 import { isServerRendering } from "@yasserzakywafaa/client-core/web/framework";
 import { routes } from "src/application/routes";
 import { useApplicationContext } from "src/application/store/Provider";
 
 export interface PaymentManager {
   setUp: () => void;
-  handleGetPublishableKey: () => void;
   handleGetPricesList: () => void;
   handleGetProductsListWithPrices: () => void;
   handleCreateCheckoutSession: (
@@ -38,30 +39,8 @@ export const usePaymentManager = (store: PaymentStore): PaymentManager => {
   const setUp = async () => {
     if (isServerRendering()) return;
 
-    handleGetPublishableKey();
     handleGetPricesList();
     handleGetProductsListWithPrices();
-  };
-
-  const handleGetPublishableKey = async (): Promise<any> => {
-    try {
-      const response: AxiosResponse<
-        { publishableKey: string },
-        { publishableKey: string }
-      > = await axios.get(END_POINTS.PAYMENTS.CONFIG, {
-        headers: {
-          "Content-Type": "application/json",
-          "X-Custom-Header": new Date().toISOString(),
-        },
-      });
-
-      store.setPublishableKey(response.data.publishableKey);
-
-      return response.data;
-    } catch (error) {
-      getAxiosError(error);
-      throw new Error(`❌  Failed to get Stripe Publishable Key!  ${error}`);
-    }
   };
 
   const handleGetPricesList = async (): Promise<any> => {
@@ -119,8 +98,8 @@ export const usePaymentManager = (store: PaymentStore): PaymentManager => {
     if (isServerRendering()) return;
 
     try {
-      // Create a Checkout Session on the server and get the sessionId
-      const response: AxiosResponse<{ sessionId: string }> = await axios.post(
+      // The server creates the Checkout Session; its page is hosted by Stripe
+      const response: AxiosResponse<{ url: string | null }> = await axios.post(
         END_POINTS.PAYMENTS.CREATE_CHECKOUT_SESSION,
         {
           metadata: {
@@ -145,24 +124,16 @@ export const usePaymentManager = (store: PaymentStore): PaymentManager => {
           },
         },
       );
-      const { sessionId } = response.data;
+      const { url } = response.data;
+      if (!url) throw new Error("No checkout URL in the response");
 
-      // Load Stripe only when the user actually starts checkout
-      const publishableKey = store.state.publishableKey;
-      if (!publishableKey) return;
-
-      const stripe = await loadStripe(publishableKey);
-      if (!stripe) return;
-
-      const { error } = await stripe.redirectToCheckout({ sessionId });
-
-      handleIsFetching(false);
-
-      if (error) {
-        console.error("Error redirecting to Stripe:", error);
-      }
+      window.location.assign(url);
     } catch (error) {
       console.error("Error:", error);
+      Notify({
+        content: i18n.t("page:pricing.checkoutError"),
+        type: ToastTypes.Error,
+      });
     } finally {
       handleIsFetching(false);
     }
@@ -170,7 +141,6 @@ export const usePaymentManager = (store: PaymentStore): PaymentManager => {
 
   return {
     setUp,
-    handleGetPublishableKey,
     handleGetPricesList,
     handleGetProductsListWithPrices,
     handleCreateCheckoutSession,

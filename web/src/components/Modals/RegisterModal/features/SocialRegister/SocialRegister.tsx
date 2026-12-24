@@ -7,7 +7,7 @@ interface SocialRegisterProps {
   authType?: AuthType;
 }
 
-const SocialRegister = (props: SocialRegisterProps): JSX.Element => {
+const SocialRegister = (props: SocialRegisterProps) => {
   return (
     <Box
       sx={{

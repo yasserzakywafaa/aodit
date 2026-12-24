@@ -67,7 +67,6 @@ const END_POINTS = {
     DELETE_ACCOUNT: `${publicApiUrl}/api/v1/auth/delete-account`,
   },
   PAYMENTS: {
-    CONFIG: `${publicApiUrl}/api/v1/payments/config`,
     WEBHOOK: `${publicApiUrl}/api/v1/payments/webhook`,
     GET_PRICES_LIST: `${publicApiUrl}/api/v1/payments/prices-list`,
     GET_PRODUCTS_LIST_WITH_PRICES: `${publicApiUrl}/api/v1/payments/products-list-with-prices`,

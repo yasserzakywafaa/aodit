@@ -301,6 +301,7 @@
     "verificationFailed": "We couldn't verify you're human. Please try again."
   },
   "pricing": {
+    "checkoutError": "Could not open the checkout. Please try again.",
     "pageTitle": "Pricing | aodit",
     "title": "Pricing",
     "subtitle": "Plans for teams running independent AI agent evaluations",

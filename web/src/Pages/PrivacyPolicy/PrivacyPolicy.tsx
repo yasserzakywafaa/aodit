@@ -143,20 +143,20 @@ const PrivacyPolicyPage = () => {
         <Container maxWidth="md">
           {/* 1. Controller */}
           <SectionHeading number="1" title={t("legal.privacyHeadings.1")} />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             Swiss Lab of Intelligence (&ldquo;SwissLI AG&rdquo;,
             &ldquo;we&rdquo;, &ldquo;us&rdquo;) is the controller of personal
             data processed in connection with its website and business
             activities.
           </Typography>
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             For data protection inquiries, including data subject requests:{" "}
             <Link href={`mailto:${APP_CONSTANTS.CONTACT_EMAIL}`}>{APP_CONSTANTS.CONTACT_EMAIL}</Link>
           </Typography>
 
           {/* 2. Scope of this Policy */}
           <SectionHeading number="2" title={t("legal.privacyHeadings.2")} />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             This Privacy Policy describes how SwissLI AG processes personal data
             in relation to:
           </Typography>
@@ -168,8 +168,7 @@ const PrivacyPolicyPage = () => {
             ]}
           />
           <Typography
-            paragraph
-            sx={{ fontSize: 15, lineHeight: 1.75, fontWeight: 600 }}
+            sx={{ mb: 2, fontSize: 15, lineHeight: 1.75, fontWeight: 600 }}
           >
             The{" "}
             <Typography
@@ -207,14 +206,14 @@ const PrivacyPolicyPage = () => {
               "No client AI data is transferred to SwissLI AG systems unless explicitly provided by the Client",
             ]}
           />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             SwissLI AG acts as an independent evaluation provider, not as a
             processor of client AI workloads.
           </Typography>
 
           {/* 3A. No Data Processor Role */}
           <SectionHeading number="3A" title={t("legal.privacyHeadings.3A")} />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             SwissLI AG does not act as a data processor for client AI system
             data in the ordinary course of its services. Unless explicitly
             agreed:
@@ -226,14 +225,14 @@ const PrivacyPolicyPage = () => {
               "SwissLI AG does not access production environments",
             ]}
           />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             Where limited processing may occur (e.g. optional analysis), this is
             governed by a separate agreement (e.g. Data Processing Agreement).
           </Typography>
 
           {/* 4. Access to Client Data */}
           <SectionHeading number="4" title={t("legal.privacyHeadings.4")} />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             <Typography
               component="span"
               sx={{
@@ -252,7 +251,7 @@ const PrivacyPolicyPage = () => {
               "Does not use client data for training or development",
             ]}
           />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             If access is required:
           </Typography>
           <BulletList
@@ -269,7 +268,7 @@ const PrivacyPolicyPage = () => {
             number="5"
             title="Development vs Client Environments"
           />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             SwissLI AG develops evaluation methodologies using controlled
             environments, which may include cloud-based language models.
             However:
@@ -336,7 +335,7 @@ const PrivacyPolicyPage = () => {
           >
             6.3 Documents Provided by Clients (Optional)
           </Typography>
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             Clients may voluntarily provide documents (e.g. reports or outputs)
             for analysis. Such documents:
           </Typography>
@@ -347,14 +346,14 @@ const PrivacyPolicyPage = () => {
               "Remain under client control",
             ]}
           />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             SwissLI AG does not process end-user data generated within client AI
             systems.
           </Typography>
 
           {/* 7. Legal Basis for Processing */}
           <SectionHeading number="7" title="Legal Basis for Processing" />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             SwissLI AG processes personal data based on:
           </Typography>
           <BulletList
@@ -365,7 +364,7 @@ const PrivacyPolicyPage = () => {
               "Legal obligations",
             ]}
           />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             In accordance with:
           </Typography>
           <BulletList
@@ -374,14 +373,14 @@ const PrivacyPolicyPage = () => {
               "EU General Data Protection Regulation (GDPR), where applicable",
             ]}
           />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             SwissLI AG applies principles of data minimisation and processes
             only personal data necessary for the stated purposes.
           </Typography>
 
           {/* 8. Use of Google Workspace */}
           <SectionHeading number="8" title="Use of Google Workspace" />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             SwissLI AG uses Google Workspace (including Gmail, Google Drive, and
             Google Sheets) for business communication and document management.
             This includes:
@@ -393,7 +392,7 @@ const PrivacyPolicyPage = () => {
               "Analysis of documents voluntarily shared by clients",
             ]}
           />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             Data processed within Google Workspace is subject to Google&apos;s
             security and data protection measures. SwissLI AG does not transfer
             client AI system data to Google systems.
@@ -404,7 +403,7 @@ const PrivacyPolicyPage = () => {
             number="8A"
             title="No Use for Training or Cross-Client Reuse"
           />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             SwissLI AG does not use client-provided data for:
           </Typography>
           <BulletList
@@ -415,7 +414,7 @@ const PrivacyPolicyPage = () => {
               "Benchmarking one client against another using identifiable client data",
             ]}
           />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             SwissLI AG may use generalized, anonymized, and
             non-client-identifiable learnings to refine its methodologies,
             taxonomies, and scenario design, provided that no client
@@ -425,7 +424,7 @@ const PrivacyPolicyPage = () => {
 
           {/* 9. Data Sharing */}
           <SectionHeading number="9" title="Data Sharing" />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             SwissLI AG does not sell personal data. Limited sharing may occur
             with:
           </Typography>
@@ -436,7 +435,7 @@ const PrivacyPolicyPage = () => {
               "Regulatory authorities where required by law",
             ]}
           />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             SwissLI AG maintains a limited set of infrastructure providers
             necessary for business operations. A list of key subprocessors may
             be provided upon request. Client AI system data is not shared
@@ -445,7 +444,7 @@ const PrivacyPolicyPage = () => {
 
           {/* 10. International Data Transfers */}
           <SectionHeading number="10" title="International Data Transfers" />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             SwissLI AG operates primarily in Switzerland. Where third-party
             providers are used, data may be processed outside Switzerland. Such
             transfers are safeguarded through:
@@ -453,14 +452,14 @@ const PrivacyPolicyPage = () => {
           <BulletList
             items={["Adequacy decisions", "Standard contractual clauses"]}
           />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             Client AI system data remains within client-controlled
             infrastructure.
           </Typography>
 
           {/* 11. Cookies and Analytics */}
           <SectionHeading number="11" title="Cookies and Analytics" />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             The website uses cookies to ensure functionality and improve user
             experience.
           </Typography>
@@ -476,7 +475,7 @@ const PrivacyPolicyPage = () => {
           >
             11.1 Essential Cookies
           </Typography>
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             Used for:
           </Typography>
           <BulletList items={["Website operation", "Security"]} />
@@ -492,7 +491,7 @@ const PrivacyPolicyPage = () => {
           >
             11.2 Analytics Cookies (Google Analytics)
           </Typography>
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             SwissLI AG uses Google Analytics to understand website usage. Google
             Analytics may collect:
           </Typography>
@@ -503,7 +502,7 @@ const PrivacyPolicyPage = () => {
               "Pages visited and interaction data",
             ]}
           />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             This data does not directly identify individuals.
           </Typography>
 
@@ -518,7 +517,7 @@ const PrivacyPolicyPage = () => {
           >
             11.3 Cookie Consent
           </Typography>
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             Analytics cookies are activated only after user consent via a cookie
             banner. Users can:
           </Typography>
@@ -537,7 +536,7 @@ const PrivacyPolicyPage = () => {
           >
             11.4 Additional Information
           </Typography>
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             Further information on Google&apos;s data processing:{" "}
             <Link
               href="https://policies.google.com/privacy"
@@ -550,7 +549,7 @@ const PrivacyPolicyPage = () => {
 
           {/* 12. Data Retention */}
           <SectionHeading number="12" title="Data Retention" />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             SwissLI AG retains personal data as follows:
           </Typography>
           <BulletList
@@ -560,13 +559,13 @@ const PrivacyPolicyPage = () => {
               "Website analytics data: up to 12 months",
             ]}
           />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             SwissLI AG does not retain AI system data.
           </Typography>
 
           {/* 13. Security Measures */}
           <SectionHeading number="13" title="Security Measures" />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             SwissLI AG implements appropriate technical and organisational
             measures, including:
           </Typography>
@@ -580,7 +579,7 @@ const PrivacyPolicyPage = () => {
               "Logging of administrative access where applicable",
             ]}
           />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             SwissLI AG maintains internal documentation covering its security,
             development, and operational practices. Such documentation may be
             made available to clients upon reasonable request as part of vendor
@@ -589,7 +588,7 @@ const PrivacyPolicyPage = () => {
 
           {/* 13A. Incident Handling */}
           <SectionHeading number="13A" title="Incident Handling" />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             SwissLI AG maintains procedures for handling security incidents
             affecting systems or data under its control. Where legally required,
             SwissLI AG will notify affected parties or authorities of relevant
@@ -598,7 +597,7 @@ const PrivacyPolicyPage = () => {
 
           {/* 14. Your Rights */}
           <SectionHeading number="14" title="Your Rights" />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             Under applicable law, you have the right to:
           </Typography>
           <BulletList
@@ -609,7 +608,7 @@ const PrivacyPolicyPage = () => {
               "Withdraw consent",
             ]}
           />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             You may lodge a complaint with:
             <br />
             Swiss Federal Data Protection and Information Commissioner (FDPIC)
@@ -625,7 +624,7 @@ const PrivacyPolicyPage = () => {
 
           {/* 15. Changes to this Policy */}
           <SectionHeading number="15" title="Changes to this Policy" />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             This Privacy Policy may be updated from time to time. The latest
             version is available at:{" "}
             <Link
@@ -654,7 +653,7 @@ const PrivacyPolicyPage = () => {
             >
               Contact
             </Typography>
-            <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+            <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
               Swiss Lab of Intelligence
               <br />
               Murbacherstrasse 19
@@ -663,7 +662,7 @@ const PrivacyPolicyPage = () => {
               <br />
               Switzerland
             </Typography>
-            <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+            <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
               Email: <Link href={`mailto:${APP_CONSTANTS.CONTACT_EMAIL}`}>{APP_CONSTANTS.CONTACT_EMAIL}</Link>
             </Typography>
           </Box>

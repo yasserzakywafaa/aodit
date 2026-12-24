@@ -20,11 +20,13 @@ import {
 } from "@mui/material";
 import { ExpandMore, Save } from "@mui/icons-material";
 import { useEffect, useMemo, useRef } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
+import { ActionButton, useMorph } from "@yasserzakywafaa/client-core/web/motion";
 
 import APP_CONSTANTS from "src/application/shared/app_constants";
 import { LoaderSizeEnum } from "src/shared/types/types";
 import LoaderSpinner from "src/components/shared/Loader/LoaderSpinner";
+import type { MorphLinkState } from "src/components/shared/morphGrid";
 import { ReportStatus } from "src/shared/types/report";
 import { routes } from "src/application/routes";
 import { useDashboardAgentContext } from "./store/Provider";
@@ -34,6 +36,8 @@ const DashboardAgent = () => {
   const { t } = useTranslation("agent");
   const { agentId } = useParams<{ agentId: string }>();
   const navigate = useNavigate();
+  const morph = useMorph(routes.dashboard.agents.agentById(agentId ?? ""));
+  const linkState = useLocation().state as MorphLinkState | null;
   const {
     store: {
       state: {
@@ -144,9 +148,9 @@ const DashboardAgent = () => {
 
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!agentId || !agent) return;
-    if (isOnPremEvaluatorMissing) return;
-    handleUpdateAgent(agentId, {
+    if (!agentId || !agent) return false;
+    if (isOnPremEvaluatorMissing) return false;
+    return handleUpdateAgent(agentId, {
       name: agent.name,
       description: agent.description,
       intent: agent.intent,
@@ -160,7 +164,7 @@ const DashboardAgent = () => {
   };
 
   return (
-    <Container maxWidth="lg">
+    <Container maxWidth="lg" style={morph("card")}>
       <Box
         sx={{
           display: "flex",
@@ -172,8 +176,16 @@ const DashboardAgent = () => {
         }}
       >
         <Box>
-          <Typography variant="h4" component="h1" color="primary" gutterBottom>
-{agent?.name || t("fallbackTitle")}
+          <Typography
+            variant="h4"
+            component="h1"
+            color="primary"
+            gutterBottom
+            sx={{ width: "fit-content" }}
+            style={morph("title")}
+          >
+            {/* Until the agent is loaded: the name the list passed along. */}
+            {(agent?._id === agentId && agent?.name) || linkState?.name || t("fallbackTitle")}
           </Typography>
           <Typography variant="body2" sx={{
             color: "text.secondary"
@@ -182,15 +194,15 @@ const DashboardAgent = () => {
           </Typography>
         </Box>
         {agentId && (
-          <Button
+          <ActionButton
             variant="outlined"
             color="primary"
             startIcon={<Save />}
             onClick={handleSave}
             disabled={!agentId || !agent || isOnPremEvaluatorMissing}
           >
-{t("save")}
-          </Button>
+            {t("save")}
+          </ActionButton>
         )}
       </Box>
       {/* Agent details — auto-expand on-prem when evaluator fields are missing. */}

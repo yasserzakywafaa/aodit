@@ -1,3 +1,4 @@
+import { DecodeText } from "@yasserzakywafaa/client-core/web/motion";
 import {
   ArrowForward,
   CloudOffOutlined,
@@ -14,7 +15,6 @@ import {
 } from "@mui/material";
 import { fontFamilyInter, primaryColor } from "src/application/shared/themes";
 
-import { DecodeText } from "src/components/shared/motion/DecodeText";
 import { routes } from "src/application/routes";
 import { trackEvent } from "src/shared/utils/ga4";
 import { useTranslation } from "react-i18next";

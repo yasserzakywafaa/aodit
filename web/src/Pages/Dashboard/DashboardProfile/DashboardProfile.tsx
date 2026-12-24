@@ -27,7 +27,7 @@ import DeleteAccountDialog from "./features/DeleteAccountDialog";
 import SubscriptionSection from "./features/Subscription";
 import { routes } from "src/application/routes";
 import { useApplicationContext } from "src/application/store/Provider";
-import ThemeSwitcher from "src/components/shared/ThemeSwitcher";
+import { ThemeSwitcher } from "@yasserzakywafaa/client-core/web";
 import { useLocalizedPath } from "@yasserzakywafaa/client-core/web/i18n";
 import { useDashboardProfileContext } from "./store/Provider";
 import { hasAdminRights } from "src/shared/utils/getUserRoles";
@@ -329,7 +329,7 @@ const DashboardProfilePage = () => {
                     >
                       {t("dashboard:profile.appearance")}
                     </Typography>
-                    <ThemeSwitcher
+                    <ThemeSwitcher wipe
                       showLabel={false}
                       t={tCommon}
                       value={themePreference}

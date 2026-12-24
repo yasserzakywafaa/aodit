@@ -12,7 +12,8 @@ import END_POINTS from "src/application/shared/endpoints";
 export interface DashboardAgentManager {
   setUp: (agentId: string) => Promise<void>;
   handleGetAgentById: (agentId: string) => Promise<void>;
-  handleUpdateAgent: (agentId: string, data: Partial<Agent>) => Promise<void>;
+  /** Resolves with false when it failed (the toast says why). */
+  handleUpdateAgent: (agentId: string, data: Partial<Agent>) => Promise<boolean>;
   handleGetAgentReports: (agentId: string) => Promise<void>;
   handleTestEvaluatorConnection: (agentId: string) => Promise<void>;
   handleFetchEvaluatorModels: (agentId: string) => Promise<void>;
@@ -61,7 +62,7 @@ export const useDashboardAgentManager = (
   const handleUpdateAgent = async (
     agentId: string,
     data: Partial<Agent>,
-  ): Promise<void> => {
+  ): Promise<boolean> => {
     try {
       store.setIsFetching(true);
       const response = await axios.put<Agent>(
@@ -85,6 +86,7 @@ export const useDashboardAgentManager = (
         content: "Agent updated.",
         type: ToastTypes.Success,
       });
+      return true;
     } catch (error) {
       console.error("❌ Failed to update agent:", error);
       if (axios.isAxiosError(error) && error.response) {
@@ -94,6 +96,7 @@ export const useDashboardAgentManager = (
           type: ToastTypes.Error,
         });
       }
+      return false;
     } finally {
       store.setIsFetching(false);
     }

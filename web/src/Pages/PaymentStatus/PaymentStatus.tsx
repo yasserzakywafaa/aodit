@@ -1,3 +1,4 @@
+import { CheckDraw } from "@yasserzakywafaa/client-core/web/motion";
 import "./PaymentStatus.scss";
 
 import { AutoFixHighOutlined, PersonOutlined } from "@mui/icons-material";
@@ -13,7 +14,6 @@ import { useNavigate, useParams } from "react-router-dom";
 import { usePageSeo } from "@yasserzakywafaa/client-core/web/seo";
 
 import APP_CONSTANTS from "src/application/shared/app_constants";
-import { CheckDraw } from "src/components/shared/motion/CheckDraw";
 import Confetti from "src/assets/images/confetti.gif";
 import LoaderSpinner from "src/components/shared/Loader/LoaderSpinner";
 import { getCurrencySymbol } from "@yasserzakywafaa/client-core";

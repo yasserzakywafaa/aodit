@@ -1,3 +1,4 @@
+import { AnimatedNumber, REDUCED_MOTION } from "@yasserzakywafaa/client-core/web/motion";
 import {
   AutoGraph,
   Bolt,
@@ -42,8 +43,6 @@ import {
 import END_POINTS from "../../application/shared/endpoints";
 import { LoaderSizeEnum } from "src/shared/types/types";
 import LoaderSpinner from "./Loader/LoaderSpinner";
-import { AnimatedNumber } from "./motion/AnimatedNumber";
-import { REDUCED_MOTION } from "./motion/tokens";
 import ReactMarkdown from "react-markdown";
 import { Link as RouterLink } from "react-router-dom";
 import axios from "axios";

@@ -1,6 +1,7 @@
 import { Box, Button, Stack, Typography } from "@mui/material";
 import { DataGrid, GridPaginationModel } from "@mui/x-data-grid";
 
+import { createMorphRow } from "src/components/shared/morphGrid";
 import { dataGridStyle } from "src/application/shared/themes";
 import { getDashboardAgentsDataGridConfig } from "./features/dataGridConfig";
 import { routes } from "src/application/routes";
@@ -8,6 +9,8 @@ import { useDashboardAgentsContext } from "./store/Provider";
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+
+const MorphRow = createMorphRow(routes.dashboard.agents.agentById);
 
 const DashboardAgents = () => {
   const { t } = useTranslation("dashboard");
@@ -84,6 +87,7 @@ const DashboardAgents = () => {
           disableAutosize
           disableColumnResize
           loading={isFetching}
+          slots={{ row: MorphRow }}
           sx={(theme) => dataGridStyle(theme)}
         />
       </Box>

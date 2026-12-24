@@ -1,3 +1,4 @@
+import { AnimatedNumber } from "@yasserzakywafaa/client-core/web/motion";
 import { Box, Divider, Paper, Typography } from "@mui/material";
 import {
   DimensionWeightsSection,
@@ -6,7 +7,6 @@ import {
   ScenarioTurnsSection,
   ScenariosPerDimensionSection,
 } from ".";
-import { AnimatedNumber } from "src/components/shared/motion/AnimatedNumber";
 import { useTranslation } from "react-i18next";
 
 interface ReportConfigProps {

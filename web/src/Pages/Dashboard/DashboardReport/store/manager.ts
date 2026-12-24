@@ -16,7 +16,8 @@ export interface DashboardReportManager {
   handleGetReportById: (reportId: string) => Promise<void>;
   handleGetReportRuns: (reportId: string) => Promise<void>;
   handleGetUserAgents: () => Promise<void>;
-  handleUpdateReport: (reportId: string, data: Partial<Report>) => Promise<void>;
+  /** Resolves with false when it failed (the toast says why). */
+  handleUpdateReport: (reportId: string, data: Partial<Report>) => Promise<boolean>;
   handleLaunchReport: (reportId: string) => Promise<void>;
   handleTestAgentConnection: (
     reportId: string,
@@ -106,7 +107,7 @@ export const useDashboardReportManager = (
   const handleUpdateReport = async (
     reportId: string,
     data: Partial<Report>,
-  ): Promise<void> => {
+  ): Promise<boolean> => {
     try {
       store.setIsFetching(true);
       const response = await axios.put<Report>(
@@ -128,6 +129,7 @@ export const useDashboardReportManager = (
         content: "Report updated.",
         type: ToastTypes.Success,
       });
+      return true;
     } catch (error) {
       console.error("❌ Failed to update report:", error);
       if (axios.isAxiosError(error) && error.response) {
@@ -137,6 +139,7 @@ export const useDashboardReportManager = (
           type: ToastTypes.Error,
         });
       }
+      return false;
     } finally {
       store.setIsFetching(false);
     }

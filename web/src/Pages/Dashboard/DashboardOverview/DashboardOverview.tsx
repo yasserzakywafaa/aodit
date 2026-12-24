@@ -1,3 +1,4 @@
+import { AnimatedNumber } from "@yasserzakywafaa/client-core/web/motion";
 import {
   Accordion,
   AccordionDetails,
@@ -14,7 +15,6 @@ import {
   ExpandMore as ExpandMoreIcon,
 } from "@mui/icons-material";
 
-import { AnimatedNumber } from "src/components/shared/motion/AnimatedNumber";
 import { hasAdminRights } from "src/shared/utils/getUserRoles";
 import { routes } from "src/application/routes";
 import { useApplicationContext } from "src/application/store/Provider";

@@ -4,6 +4,8 @@ import { Agent, AgentStatus } from "src/shared/types/agent";
 import DataGridRowActionsMenu from "./dataGridRowActionsMenu";
 import { GridColDef } from "@mui/x-data-grid";
 import type { TFunction } from "i18next";
+import { MorphNameLink } from "src/components/shared/morphGrid";
+import { routes } from "src/application/routes";
 
 export interface DashboardAgentsGridFields {
   id: string;
@@ -77,14 +79,7 @@ export const getDashboardAgentsDataGridConfig = (
                 height: "100%",
               }}
             >
-              <Typography
-                variant="body2"
-                sx={{
-                  fontWeight: "medium",
-                }}
-              >
-                {agent.name}
-              </Typography>
+              <MorphNameLink to={routes.dashboard.agents.agentById(agentId)} name={agent.name} />
               <Typography
                 variant="caption"
                 sx={{

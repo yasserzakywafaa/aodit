@@ -1,9 +1,8 @@
 import { isValidElement, type ReactNode } from "react";
-import { toast } from "sonner";
+import { Toaster, toast } from "@yasserzakywafaa/client-core/web/toast";
 import { useAppDirection } from "@yasserzakywafaa/client-core/web/i18n";
 
 import { useAppResolvedThemeMode } from "src/application/hooks/useAppResolvedThemeMode";
-import { Toaster } from "../toast/Toaster";
 
 interface NotificationToast {
   content: ReactNode;

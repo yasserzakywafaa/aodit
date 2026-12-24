@@ -1,6 +1,6 @@
+import { AvatarStack } from "@yasserzakywafaa/client-core/web/motion";
 import { Avatar, Box, Button, Tooltip, Typography } from "@mui/material";
 
-import { AvatarStack } from "src/components/shared/motion/AvatarStack";
 import { MODELS_TO_TEST_OPTIONS } from "src/shared/constants/aoditFramework";
 import { useDashboardReportContext } from "../store/Provider";
 import { Trans, useTranslation } from "react-i18next";

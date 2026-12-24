@@ -1,7 +1,7 @@
+import { AnimatedNumber } from "@yasserzakywafaa/client-core/web/motion";
 import { Box, Slider, Typography } from "@mui/material";
 
 import { AODIT_DIMENSIONS } from "src/shared/constants/aoditFramework";
-import { AnimatedNumber } from "src/components/shared/motion/AnimatedNumber";
 import type { AoditDimensionId } from "src/shared/constants/aoditFramework";
 import { useDashboardReportContext } from "../store/Provider";
 import { weightSum } from "./weightSum";

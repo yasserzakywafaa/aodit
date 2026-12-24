@@ -5,7 +5,7 @@ import { InstallMobileOutlined, RefreshOutlined, Settings } from "@mui/icons-mat
 import { LanguageSwitcher } from "@yasserzakywafaa/client-core/web/i18n";
 import { SettingsPanel, SettingsPanelRow } from "@yasserzakywafaa/client-core/web";
 import { SupportedLang } from "@yasserzakywafaa/client-core";
-import ThemeSwitcher from "./ThemeSwitcher";
+import { ThemeSwitcher } from "@yasserzakywafaa/client-core/web";
 import { useApplicationContext } from "src/application/store/Provider";
 import { useDetectBrowserType } from "src/shared/hooks/useDetectBrowserType";
 import { useLocaleContext } from "@yasserzakywafaa/client-core/web/i18n";
@@ -53,7 +53,7 @@ const SettingsMenuButton = (props: SettingsMenuButtonProps) => {
     >
       {(close) => (
         <>
-          <ThemeSwitcher
+          <ThemeSwitcher wipe
             value={themePreference}
             onChange={handleThemePreferenceChange}
             t={t}

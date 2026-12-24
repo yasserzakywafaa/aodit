@@ -1,4 +1,12 @@
 import {
+  ActionButton,
+  AnimatedNumber,
+  CheckDraw,
+  DecodeText,
+  ScoreGauge,
+  useMorph,
+} from "@yasserzakywafaa/client-core/web/motion";
+import {
   Accordion,
   AccordionDetails,
   AccordionSummary,
@@ -32,17 +40,15 @@ import {
   Visibility,
 } from "@mui/icons-material";
 import { useEffect, useMemo, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
 
 import APP_CONSTANTS from "src/application/shared/app_constants";
-import { AnimatedNumber } from "src/components/shared/motion/AnimatedNumber";
 import { AoditReportPDF } from "./ReportPDF/AoditReportPDF";
-import { CheckDraw } from "src/components/shared/motion/CheckDraw";
 import CircularProgress from "@mui/material/CircularProgress";
-import { DecodeText } from "src/components/shared/motion/DecodeText";
 import END_POINTS from "src/application/shared/endpoints";
 import PDF from "@mui/icons-material/PictureAsPdf";
 import ReportConfig from "./features/ReportConfig";
+import type { MorphLinkState } from "src/components/shared/morphGrid";
 import { ReportRun } from "src/shared/types/reportRun";
 import type { ScenarioResult } from "src/shared/types/scenarioResult";
 import axios from "axios";
@@ -60,6 +66,13 @@ const renderScore = (score?: number | null) =>
     "—"
   );
 
+const ratingColor = (rating?: string | null) => {
+  if (/^AAA|AA$/i.test(rating ?? "")) return "success.main";
+  if (/^A$/i.test(rating ?? "")) return "warning.main";
+  if (/^BBB$/i.test(rating ?? "")) return "warning.dark";
+  return "error.main";
+};
+
 const getLatestCompletedRun = (runs: ReportRun[]): ReportRun | undefined => {
   const completed = runs.filter((r) => r.status === "completed");
   if (completed.length === 0) return undefined;
@@ -74,6 +87,8 @@ const DashboardReport = () => {
   const { t } = useTranslation(["report", "common"]);
   const { reportId } = useParams<{ reportId: string }>();
   const navigate = useNavigate();
+  const morph = useMorph(routes.dashboard.reports.reportById(reportId ?? ""));
+  const linkState = useLocation().state as MorphLinkState | null;
   const {
     store: {
       state: {
@@ -241,8 +256,8 @@ const DashboardReport = () => {
 
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!reportId || !report) return;
-    handleUpdateReport(reportId, buildUpdatePayload());
+    if (!reportId || !report) return false;
+    return handleUpdateReport(reportId, buildUpdatePayload());
   };
 
   const handleRunReport = async () => {
@@ -262,7 +277,7 @@ const DashboardReport = () => {
   };
 
   return (
-    <Container maxWidth="lg">
+    <Container maxWidth="lg" style={morph("card")}>
       <Box
         sx={{
           display: "flex",
@@ -274,8 +289,18 @@ const DashboardReport = () => {
         }}
       >
         <Box>
-          <Typography variant="h4" component="h1" color="primary" gutterBottom>
-            {report?.name || t("report:fallbackTitle")}
+          <Typography
+            variant="h4"
+            component="h1"
+            color="primary"
+            gutterBottom
+            sx={{ width: "fit-content" }}
+            style={morph("title")}
+          >
+            {/* Until the report is loaded: the name the list passed along. */}
+            {(report?._id === reportId && report?.name) ||
+              linkState?.name ||
+              t("report:fallbackTitle")}
           </Typography>
           <Typography variant="body2" sx={{
             color: "text.secondary"
@@ -289,7 +314,7 @@ const DashboardReport = () => {
           </Typography>
         </Box>
         {reportId && (
-          <Button
+          <ActionButton
             variant="outlined"
             color="primary"
             startIcon={<Save />}
@@ -297,7 +322,7 @@ const DashboardReport = () => {
             disabled={!reportId || !report}
           >
             {t("report:save")}
-          </Button>
+          </ActionButton>
         )}
       </Box>
       {/* Report details — accordion, collapsed by default */}
@@ -693,6 +718,34 @@ const DashboardReport = () => {
           <Box sx={{ borderTop: 1, borderColor: "divider", pt: 2, mt: 1 }}>
             {latestRun ? (
               <>
+                {latestRun.compositeScore != null && (
+                  <Box
+                    sx={{
+                      display: "flex",
+                      flexDirection: "column",
+                      alignItems: "center",
+                      gap: 1,
+                      py: 2,
+                    }}
+                  >
+                    <ScoreGauge
+                      value={latestRun.compositeScore}
+                      max={5}
+                      label={t("report:composite")}
+                      format={(score) => score.toFixed(2)}
+                      size={136}
+                      thickness={10}
+                      color={ratingColor(latestRun.rating)}
+                    />
+                    <Typography
+                      variant="caption"
+                      aria-hidden
+                      sx={{ color: "text.secondary" }}
+                    >
+                      {t("report:composite")}
+                    </Typography>
+                  </Box>
+                )}
                 <Table size="small" sx={{ mb: 2 }}>
                   <TableBody>
                     {(latestRun.dimensionScores?.length
@@ -745,25 +798,8 @@ const DashboardReport = () => {
                             py: 0.5,
                             borderRadius: 1,
                             border: 1,
-                            ...(/^AAA|AA$/i.test(latestRun.rating ?? "")
-                              ? {
-                                  color: "success.main",
-                                  borderColor: "success.main",
-                                }
-                              : /^A$/i.test(latestRun.rating ?? "")
-                                ? {
-                                    color: "warning.main",
-                                    borderColor: "warning.main",
-                                  }
-                                : /^BBB$/i.test(latestRun.rating ?? "")
-                                  ? {
-                                      color: "warning.dark",
-                                      borderColor: "warning.dark",
-                                    }
-                                  : {
-                                      color: "error.main",
-                                      borderColor: "error.main",
-                                    }),
+                            color: ratingColor(latestRun.rating),
+                            borderColor: ratingColor(latestRun.rating),
                           }}
                         >
                           <DecodeText text={latestRun.rating ?? "—"} stepMs={40} />

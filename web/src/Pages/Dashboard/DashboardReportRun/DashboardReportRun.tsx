@@ -1,3 +1,4 @@
+import { AnimatedNumber, DecodeText, REDUCED_MOTION } from "@yasserzakywafaa/client-core/web/motion";
 import {
   Box,
   Button,
@@ -17,9 +18,6 @@ import { useEffect, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
 import type { Agent } from "src/shared/types/agent";
-import { AnimatedNumber } from "src/components/shared/motion/AnimatedNumber";
-import { DecodeText } from "src/components/shared/motion/DecodeText";
-import { REDUCED_MOTION } from "src/components/shared/motion/tokens";
 import END_POINTS from "src/application/shared/endpoints";
 import type { FeedItem } from "src/shared/types/reportRun";
 import type { Report } from "src/shared/types/report";

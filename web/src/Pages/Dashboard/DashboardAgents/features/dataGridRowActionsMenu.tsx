@@ -11,15 +11,15 @@ import { Delete, Edit, MoreVert } from "@mui/icons-material";
 import { DashboardAgentsGridFields } from "./dataGridConfig";
 import DeleteAgentDialog from "./deleteAgentDialog";
 import { GridRenderCellParams } from "@mui/x-data-grid";
+import { useMorphNavigate } from "src/components/shared/morphGrid";
 import { routes } from "src/application/routes";
 import { useDashboardAgentsContext } from "../store/Provider";
-import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 const DataGridRowActionsMenu = (params: GridRenderCellParams) => {
   const { t } = useTranslation(["dashboard", "common"]);
-  const navigate = useNavigate();
+  const navigate = useMorphNavigate();
   const {
     manager: { handleDeleteAgent },
   } = useDashboardAgentsContext();
@@ -41,7 +41,9 @@ const DataGridRowActionsMenu = (params: GridRenderCellParams) => {
 
   const handleOnClickViewEdit =
     (params: GridRenderCellParams<DashboardAgentsGridFields>) => () => {
-      navigate(routes.dashboard.agents.agentById(params.row.id));
+      navigate(routes.dashboard.agents.agentById(params.row.id), {
+        name: params.row.name,
+      });
       handleMenuClose();
     };
 

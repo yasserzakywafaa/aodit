@@ -43,7 +43,7 @@ const ComplianceEuAiActPage = () => {
           {t("euAiAct.subtitle")}
         </Typography>
 
-        <Typography paragraph>{t("euAiAct.intro")}</Typography>
+        <Typography sx={{ mb: 2 }}>{t("euAiAct.intro")}</Typography>
 
         <Box sx={{ my: 2 }}>
           <Typography variant="h6" color="primary" gutterBottom>

@@ -7,7 +7,7 @@ interface SocialLoginProps {
   authType?: AuthType;
 }
 
-const SocialLogin = (props: SocialLoginProps): JSX.Element => {
+const SocialLogin = (props: SocialLoginProps) => {
   return (
     <Box
       sx={{

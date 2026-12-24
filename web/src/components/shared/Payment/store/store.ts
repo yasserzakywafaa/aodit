@@ -6,7 +6,6 @@ import { useState } from "react";
 export interface PaymentStore {
   state: PaymentInitialState;
   setClientSecret: (clientSecret: string) => void;
-  setPublishableKey: (publishableKey: string) => void;
   setProducts: (products: Product[]) => void;
   setPrices: (prices: Price[]) => void;
 }
@@ -14,13 +13,6 @@ export interface PaymentStore {
 const usePaymentStore = (): PaymentStore => {
   const initialState = getPaymentInitialState();
   const [state, setState] = useState<PaymentInitialState>(initialState);
-
-  const setPublishableKey = (publishableKey: string) => {
-    setState((prev) => ({
-      ...prev,
-      publishableKey,
-    }));
-  };
 
   const setClientSecret = (clientSecret: string) => {
     setState((prev) => ({
@@ -46,7 +38,6 @@ const usePaymentStore = (): PaymentStore => {
   return {
     state,
     setClientSecret,
-    setPublishableKey,
     setProducts,
     setPrices,
   };

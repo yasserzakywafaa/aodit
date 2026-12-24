@@ -57,7 +57,7 @@ const PhoneOtpAuthForm = ({
   authType,
   onAuthSuccess,
   onWaitingForOtp,
-}: PhoneOtpAuthFormProps): JSX.Element => {
+}: PhoneOtpAuthFormProps) => {
   const { t } = useTranslation("auth");
   const isRegister = authType === "register";
   const navigate = useNavigate();

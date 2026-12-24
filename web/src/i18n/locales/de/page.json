@@ -301,6 +301,7 @@
     "verificationFailed": "Wir konnten nicht bestätigen, dass Sie ein Mensch sind. Bitte versuchen Sie es erneut."
   },
   "pricing": {
+    "checkoutError": "Die Kasse konnte nicht geöffnet werden. Bitte versuchen Sie es erneut.",
     "pageTitle": "Preise | aodit",
     "title": "Preise",
     "subtitle": "Pläne für Teams mit unabhängigen KI-Agenten-Bewertungen",

@@ -231,7 +231,7 @@ const DownloadReportSection = ({
         onClose={closeLeadDialog}
         maxWidth="sm"
         fullWidth
-        PaperProps={{ sx: { borderRadius: 0 } }}
+        slotProps={{ paper: { sx: { borderRadius: 0 } } }}
       >
         <form onSubmit={handleLeadSubmit}>
           <DialogTitle sx={{ fontFamily: fontFamilyInter, fontWeight: 600 }}>

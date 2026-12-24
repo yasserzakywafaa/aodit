@@ -38,7 +38,7 @@
     "@types/react-router-dom": "5.3.3",
     "@vercel/functions": "^3.0.0",
     "@vercel/react-router": "^1.3.10",
-    "@yasserzakywafaa/client-core": "1.5.0",
+    "@yasserzakywafaa/client-core": "1.6.0",
     "axios": "1.23.0",
     "buffer": "^6.0.3",
     "classnames": "2.5.1",

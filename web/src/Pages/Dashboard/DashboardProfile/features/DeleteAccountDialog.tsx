@@ -61,7 +61,6 @@ const DeleteAccountDialog = ({
       }}
       maxWidth="sm"
       fullWidth
-      disableEscapeKeyDown={isDeleting}
     >
       <DialogTitle>
         <Box

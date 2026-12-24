@@ -140,15 +140,14 @@ const DataProcessingAgreementPage = () => {
         <Container maxWidth="md">
           {/* 1. Purpose and Applicability */}
           <SectionHeading number="1" title={t("legal.dpaHeadings.1")} />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             This Data Processing Agreement (&ldquo;DPA&rdquo;) governs the
             processing of personal data by Swiss Lab of Intelligence
             (&ldquo;SwissLI AG&rdquo;, &ldquo;Processor&rdquo;) on behalf of the
             Client (&ldquo;Controller&rdquo;).
           </Typography>
           <Typography
-            paragraph
-            sx={{ fontSize: 15, lineHeight: 1.75, fontWeight: 600 }}
+            sx={{ mb: 2, fontSize: 15, lineHeight: 1.75, fontWeight: 600 }}
           >
             <Typography
               component="span"
@@ -160,7 +159,7 @@ const DataProcessingAgreementPage = () => {
             </Typography>{" "}
             is designed to operate without processing personal data.
           </Typography>
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             Accordingly:
           </Typography>
           <BulletList
@@ -194,7 +193,7 @@ const DataProcessingAgreementPage = () => {
 
           {/* 3. Nature of Processing */}
           <SectionHeading number="3" title="Nature of Processing" />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             SwissLI AG&apos;s services are based on:
           </Typography>
           <BulletList
@@ -204,7 +203,7 @@ const DataProcessingAgreementPage = () => {
               "Generation of reports based on controlled inputs",
             ]}
           />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             Accordingly:
           </Typography>
           <BulletList
@@ -213,7 +212,7 @@ const DataProcessingAgreementPage = () => {
               "Evaluation outputs (e.g. transcripts) are generated using synthetic, non-personal data",
             ]}
           />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             Only in exceptional cases, the Client may request analysis of
             materials. Such processing occurs only upon explicit written
             instruction from the Client.
@@ -253,11 +252,11 @@ const DataProcessingAgreementPage = () => {
           >
             4.2 Exceptional Cases (If Applicable)
           </Typography>
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             If the Client voluntarily provides materials containing personal
             data:
           </Typography>
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             Categories of Data may include:
           </Typography>
           <BulletList
@@ -266,18 +265,18 @@ const DataProcessingAgreementPage = () => {
               "Documents or outputs provided by the Client",
             ]}
           />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             Data Subjects may include:
           </Typography>
           <BulletList items={["Client employees or representatives"]} />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             SwissLI AG does not intentionally process special categories of
             personal data.
           </Typography>
 
           {/* 5. Processing Instructions */}
           <SectionHeading number="5" title="Processing Instructions" />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             Where this DPA applies, SwissLI AG shall:
           </Typography>
           <BulletList
@@ -290,7 +289,7 @@ const DataProcessingAgreementPage = () => {
 
           {/* 6. Confidentiality */}
           <SectionHeading number="6" title="Confidentiality" />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             SwissLI AG ensures that:
           </Typography>
           <BulletList
@@ -302,7 +301,7 @@ const DataProcessingAgreementPage = () => {
 
           {/* 7. Security Measures */}
           <SectionHeading number="7" title="Security Measures" />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             SwissLI AG implements appropriate technical and organisational
             measures proportionate to its processing model. Given the
             architecture:
@@ -313,7 +312,7 @@ const DataProcessingAgreementPage = () => {
               "Personal data exposure is limited to business communication and, where applicable, explicitly shared materials",
             ]}
           />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             Security measures include:
           </Typography>
           <BulletList
@@ -324,21 +323,21 @@ const DataProcessingAgreementPage = () => {
               "Encryption in transit (TLS)",
             ]}
           />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             Further details are defined in the Security Policy and Technical
             &amp; Organisational Measures (TOM).
           </Typography>
 
           {/* 8. Sub-Processors */}
           <SectionHeading number="8" title="Sub-Processors" />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             SwissLI AG uses limited third-party providers for business
             operations, including:
           </Typography>
           <BulletList
             items={["Google Workspace (email and document handling)"]}
           />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             SwissLI AG does not use sub-processors to process client AI system
             data. Where the Client explicitly requests external analysis,
             specific tools or providers may be used only with prior written
@@ -347,12 +346,12 @@ const DataProcessingAgreementPage = () => {
 
           {/* 9. International Data Transfers */}
           <SectionHeading number="9" title="International Data Transfers" />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             SwissLI AG operates primarily in Switzerland. As a principle, no
             client AI system data is transferred outside client-controlled
             infrastructure.
           </Typography>
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             In exceptional cases where the Client provides materials for
             analysis:
           </Typography>
@@ -366,7 +365,7 @@ const DataProcessingAgreementPage = () => {
 
           {/* 10. Assistance to the Controller */}
           <SectionHeading number="10" title="Assistance to the Controller" />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             Where applicable, SwissLI AG shall reasonably assist the Client
             with:
           </Typography>
@@ -377,14 +376,14 @@ const DataProcessingAgreementPage = () => {
               "Security-related matters",
             ]}
           />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             Such assistance is limited to the scope of actual processing
             performed.
           </Typography>
 
           {/* 11. Data Breach Notification */}
           <SectionHeading number="11" title="Data Breach Notification" />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             SwissLI AG shall notify the Client without undue delay, and in any
             event within 48 hours after becoming aware of a personal data breach
             affecting data processed under this DPA.
@@ -392,7 +391,7 @@ const DataProcessingAgreementPage = () => {
 
           {/* 12. Data Retention and Deletion */}
           <SectionHeading number="12" title="Data Retention and Deletion" />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             SwissLI AG does not retain client AI system data as part of standard{" "}
             <Typography
               component="span"
@@ -410,7 +409,7 @@ const DataProcessingAgreementPage = () => {
               "And is deleted or returned upon completion of the engagement, unless otherwise agreed",
             ]}
           />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             Outputs generated by{" "}
             <Typography
               component="span"
@@ -432,7 +431,7 @@ const DataProcessingAgreementPage = () => {
 
           {/* 13. Audit and Verification */}
           <SectionHeading number="13" title="Audit and Verification" />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             The Client may request reasonable information to verify compliance
             with this DPA. Any audit:
           </Typography>
@@ -445,7 +444,7 @@ const DataProcessingAgreementPage = () => {
 
           {/* 14. Liability */}
           <SectionHeading number="14" title="Liability" />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             Liability is governed by the applicable agreement (e.g.{" "}
             <Link
               href={localizedPath(routes.termsAndConditions)}
@@ -458,10 +457,10 @@ const DataProcessingAgreementPage = () => {
 
           {/* 15. Governing Law */}
           <SectionHeading number="15" title="Governing Law" />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             This DPA is governed by Swiss law.
           </Typography>
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             Jurisdiction: Courts of Lucerne, Switzerland.
           </Typography>
 
@@ -470,7 +469,7 @@ const DataProcessingAgreementPage = () => {
             number="16"
             title="Relationship with Other Agreements"
           />
-          <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+          <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
             This DPA forms part of the contractual relationship between the
             parties. In case of conflict, this DPA prevails for data protection
             matters.
@@ -494,7 +493,7 @@ const DataProcessingAgreementPage = () => {
             >
               Contact
             </Typography>
-            <Typography paragraph sx={{ fontSize: 15, lineHeight: 1.75 }}>
+            <Typography sx={{ mb: 2, fontSize: 15, lineHeight: 1.75 }}>
               If you have any questions about this Data Processing Agreement,
               you can contact us by visiting our{" "}
               <Link

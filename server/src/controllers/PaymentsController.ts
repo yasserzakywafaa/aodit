@@ -222,7 +222,7 @@ export const createCheckoutSession = async (
 
     console.log("ℹ️  createCheckoutSession:>>>", { user, session });
 
-    response.json({ sessionId: session.id });
+    response.json({ sessionId: session.id, url: session.url });
   } catch (error) {
     console.error(`❌  Failed to Create Checkout Session!`, { error });
     const errorAny = error as any;

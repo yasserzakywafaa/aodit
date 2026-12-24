@@ -122,21 +122,23 @@ const CreateUserDialog: React.FC<CreateUserDialogProps> = ({
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             autoComplete="new-password"
-            slotProps={{ htmlInput: { minLength: 8 } }}
             size="small"
-            InputProps={{
-              endAdornment: (
-                <InputAdornment position="end">
-                  <IconButton
-                    aria-label={t("dashboard:admin.users.togglePasswordVisibility")}
-                    onClick={() => setShowPassword((prev) => !prev)}
-                    edge="end"
-                    size="small"
-                  >
-                    {showPassword ? <VisibilityOff /> : <Visibility />}
-                  </IconButton>
-                </InputAdornment>
-              ),
+            slotProps={{
+              htmlInput: { minLength: 8 },
+              input: {
+                endAdornment: (
+                  <InputAdornment position="end">
+                    <IconButton
+                      aria-label={t("dashboard:admin.users.togglePasswordVisibility")}
+                      onClick={() => setShowPassword((prev) => !prev)}
+                      edge="end"
+                      size="small"
+                    >
+                      {showPassword ? <VisibilityOff /> : <Visibility />}
+                    </IconButton>
+                  </InputAdornment>
+                ),
+              },
             }}
           />
           <FormControl fullWidth size="small">

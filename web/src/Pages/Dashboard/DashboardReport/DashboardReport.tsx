@@ -48,7 +48,7 @@ import CircularProgress from "@mui/material/CircularProgress";
 import END_POINTS from "src/application/shared/endpoints";
 import PDF from "@mui/icons-material/PictureAsPdf";
 import ReportConfig from "./features/ReportConfig";
-import type { MorphLinkState } from "src/components/shared/morphGrid";
+import type { MorphLinkState } from "@yasserzakywafaa/client-core/web/motion/grid";
 import { ReportRun } from "src/shared/types/reportRun";
 import type { ScenarioResult } from "src/shared/types/scenarioResult";
 import axios from "axios";

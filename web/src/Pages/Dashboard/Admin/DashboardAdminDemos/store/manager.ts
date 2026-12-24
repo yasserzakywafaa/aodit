@@ -3,6 +3,7 @@ import {
   ToastTypes,
 } from "src/components/shared/Notification/Notification";
 import axios, { AxiosResponse } from "axios";
+import { collapseGridRow } from "@yasserzakywafaa/client-core/web/motion";
 
 import { ApiResponseWithPaging } from "src/shared/types/types";
 import { DashboardDemosStore } from "./store";
@@ -75,7 +76,7 @@ export const useDashboardDemosManager = (
         type: ToastTypes.Success,
       });
 
-      await handleGetDemosByPage();
+      await collapseGridRow(demoId, () => handleGetDemosByPage());
     } catch (error) {
       console.error("❌ Failed to delete demo:", error);
       if (axios.isAxiosError(error) && error.response) {

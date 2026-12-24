@@ -11,7 +11,7 @@ import { Delete, Edit, MoreVert } from "@mui/icons-material";
 import { DashboardReportsGridFields } from "./dataGridConfig";
 import DeleteReportDialog from "./deleteReportDialog";
 import { GridRenderCellParams } from "@mui/x-data-grid";
-import { useMorphNavigate } from "src/components/shared/morphGrid";
+import { useMorphNavigate } from "@yasserzakywafaa/client-core/web/motion/grid";
 import { routes } from "src/application/routes";
 import { useDashboardReportsContext } from "../store/Provider";
 import { useState } from "react";

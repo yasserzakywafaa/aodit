@@ -3,6 +3,7 @@ import {
   ToastTypes,
 } from "src/components/shared/Notification/Notification";
 import axios, { AxiosResponse } from "axios";
+import { collapseGridRow } from "@yasserzakywafaa/client-core/web/motion";
 
 import { ApiResponseWithPaging } from "src/shared/types/types";
 import { DashboardAdminReportsStore } from "./store";
@@ -75,7 +76,7 @@ export const useDashboardAdminReportsManager = (
         type: ToastTypes.Success,
       });
 
-      await handleGetReportsByPage();
+      await collapseGridRow(reportId, () => handleGetReportsByPage());
     } catch (error) {
       console.error("Failed to delete report:", error);
       if (axios.isAxiosError(error) && error.response) {

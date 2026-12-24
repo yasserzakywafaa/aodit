@@ -4,7 +4,7 @@ import { Report, ReportStatus } from "src/shared/types/report";
 import DataGridRowActionsMenu from "./dataGridRowActionsMenu";
 import { GridColDef } from "@mui/x-data-grid";
 import type { TFunction } from "i18next";
-import { MorphNameLink } from "src/components/shared/morphGrid";
+import { MorphNameLink } from "@yasserzakywafaa/client-core/web/motion/grid";
 import { routes } from "src/application/routes";
 
 export interface DashboardReportsGridFields {

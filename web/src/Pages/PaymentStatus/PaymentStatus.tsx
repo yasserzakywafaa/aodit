@@ -1,3 +1,4 @@
+import { CheckDraw } from "@yasserzakywafaa/client-core/web/motion";
 import "./PaymentStatus.scss";
 
 import { AutoFixHighOutlined, PersonOutlined } from "@mui/icons-material";
@@ -10,14 +11,19 @@ import {
 } from "@mui/material";
 import { Trans, useTranslation } from "react-i18next";
 import { useNavigate, useParams } from "react-router-dom";
+import { usePageSeo } from "@yasserzakywafaa/client-core/web/seo";
 
+import APP_CONSTANTS from "src/application/shared/app_constants";
 import Confetti from "src/assets/images/confetti.gif";
-import Page from "src/components/shared/Page/Page";
+import LoaderSpinner from "src/components/shared/Loader/LoaderSpinner";
 import { getCurrencySymbol } from "@yasserzakywafaa/client-core";
 import { routes } from "src/application/routes";
 import { useApplicationContext } from "src/application/store/Provider";
 import { useEffect } from "react";
 import { usePaymentStatusContext } from "./store/Provider";
+
+/** Stable reference: usePageSeo lists it as an effect dependency. */
+const getAppUrl = () => APP_CONSTANTS.APP_URL;
 
 const PaymentStatusPage = () => {
   const { t } = useTranslation("page");
@@ -34,6 +40,8 @@ const PaymentStatusPage = () => {
     },
     manager: { handleGetPaymentStatusData },
   } = usePaymentStatusContext();
+
+  usePageSeo({ title: t("paymentStatus.pageTitle"), noIndex: true, getAppUrl });
 
   if (!sessionId || !auth.user) {
     console.log("❌ PaymentStatusPage:>>> 'sessionId' or 'User' is required!", {
@@ -87,13 +95,14 @@ const PaymentStatusPage = () => {
     sessionData?.invoice.subscription_details.metadata.subscriptionPlan ?? "";
 
   return (
-    <Page
-      title={t("paymentStatus.pageTitle")}
+    // DashboardLayout already gives the navigation, so this is not a <Page>.
+    <Box
       className={`payment-status-page ${
         showPaymentSuccess ? "payment-success" : ""
       }`}
-      isLoading={isFetching}
     >
+      {isFetching && <LoaderSpinner position="fixed" />}
+
       {!showPaymentSuccess ? (
         <Container className="payment-status-container" sx={{ paddingY: 4 }}>
           <Box
@@ -142,9 +151,11 @@ const PaymentStatusPage = () => {
                   display: "flex",
                   justifyContent: "center",
                   alignItems: "center",
+                  gap: 1.5,
                   marginY: 1
                 }}>
-                <Typography variant="h4" component="h2" sx={{ color: "#2e7d32" }}>
+                <CheckDraw size={36} />
+                <Typography variant="h4" component="h1" sx={{ color: "success.main" }}>
                   {t("paymentStatus.successTitle")}
                 </Typography>
               </Box>
@@ -215,7 +226,7 @@ const PaymentStatusPage = () => {
           </Container>
         </>
       )}
-    </Page>
+    </Box>
   );
 };
 

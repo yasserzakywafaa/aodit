@@ -10,13 +10,15 @@ import END_POINTS from "src/application/shared/endpoints";
 import { Report } from "src/shared/types/report";
 import { ReportRun } from "src/shared/types/reportRun";
 import { useApplicationContext } from "src/application/store/Provider";
+import { useRef } from "react";
 
 export interface DashboardReportManager {
   setUp: (reportId: string) => Promise<void>;
   handleGetReportById: (reportId: string) => Promise<void>;
   handleGetReportRuns: (reportId: string) => Promise<void>;
   handleGetUserAgents: () => Promise<void>;
-  handleUpdateReport: (reportId: string, data: Partial<Report>) => Promise<void>;
+  /** Resolves with false when it failed (the toast says why). */
+  handleUpdateReport: (reportId: string, data: Partial<Report>) => Promise<boolean>;
   handleLaunchReport: (reportId: string) => Promise<void>;
   handleTestAgentConnection: (
     reportId: string,
@@ -33,7 +35,15 @@ export const useDashboardReportManager = (
     },
   } = useApplicationContext();
 
+  /** The report on screen. The store outlives the page, so answers for another report are dropped. */
+  const currentId = useRef("");
+
   const setUp = async (reportId: string): Promise<void> => {
+    currentId.current = reportId;
+    if (store.state.report?._id !== reportId) {
+      store.setReport(undefined);
+      store.setRuns([]);
+    }
     store.setIsFetching(false);
 
     try {
@@ -56,6 +66,7 @@ export const useDashboardReportManager = (
         { params: { reportId } },
       );
 
+      if (currentId.current !== reportId) return;
       store.setReport(response.data);
     } catch (error) {
       console.error("❌ Failed to get report by id:", error);
@@ -65,7 +76,7 @@ export const useDashboardReportManager = (
           type: ToastTypes.Error,
         });
       }
-      store.setReport(undefined);
+      if (currentId.current === reportId) store.setReport(undefined);
     } finally {
       store.setIsFetching(false);
     }
@@ -76,10 +87,10 @@ export const useDashboardReportManager = (
       const response: AxiosResponse<ReportRun[]> = await axios.get(
         END_POINTS.DASHBOARD.REPORTS.GET_REPORT_RUNS(reportId),
       );
-      store.setRuns(Array.isArray(response.data) ? response.data : []);
+      if (currentId.current === reportId) store.setRuns(Array.isArray(response.data) ? response.data : []);
     } catch (error) {
       console.error("❌ Failed to get report runs:", error);
-      store.setRuns([]);
+      if (currentId.current === reportId) store.setRuns([]);
     }
   };
 
@@ -106,7 +117,7 @@ export const useDashboardReportManager = (
   const handleUpdateReport = async (
     reportId: string,
     data: Partial<Report>,
-  ): Promise<void> => {
+  ): Promise<boolean> => {
     try {
       store.setIsFetching(true);
       const response = await axios.put<Report>(
@@ -123,11 +134,12 @@ export const useDashboardReportManager = (
           evaluationMode: data.evaluationMode,
         },
       );
-      store.setReport(response.data);
+      if (currentId.current === reportId) store.setReport(response.data);
       Notify({
         content: "Report updated.",
         type: ToastTypes.Success,
       });
+      return true;
     } catch (error) {
       console.error("❌ Failed to update report:", error);
       if (axios.isAxiosError(error) && error.response) {
@@ -137,6 +149,7 @@ export const useDashboardReportManager = (
           type: ToastTypes.Error,
         });
       }
+      return false;
     } finally {
       store.setIsFetching(false);
     }

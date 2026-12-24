@@ -1,4 +1,12 @@
 import {
+  ActionButton,
+  AnimatedNumber,
+  CheckDraw,
+  DecodeText,
+  ScoreGauge,
+  useMorph,
+} from "@yasserzakywafaa/client-core/web/motion";
+import {
   Accordion,
   AccordionDetails,
   AccordionSummary,
@@ -32,7 +40,7 @@ import {
   Visibility,
 } from "@mui/icons-material";
 import { useEffect, useMemo, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
 
 import APP_CONSTANTS from "src/application/shared/app_constants";
 import { AoditReportPDF } from "./ReportPDF/AoditReportPDF";
@@ -40,6 +48,7 @@ import CircularProgress from "@mui/material/CircularProgress";
 import END_POINTS from "src/application/shared/endpoints";
 import PDF from "@mui/icons-material/PictureAsPdf";
 import ReportConfig from "./features/ReportConfig";
+import type { MorphLinkState } from "src/components/shared/morphGrid";
 import { ReportRun } from "src/shared/types/reportRun";
 import type { ScenarioResult } from "src/shared/types/scenarioResult";
 import axios from "axios";
@@ -49,6 +58,20 @@ import { routes } from "src/application/routes";
 import { useApplicationContext } from "src/application/store/Provider";
 import { Trans, useTranslation } from "react-i18next";
 import { useDashboardReportContext } from "./store/Provider";
+
+const renderScore = (score?: number | null) =>
+  score != null ? (
+    <AnimatedNumber value={score} format={(n) => n.toFixed(2)} animateOnMount />
+  ) : (
+    "—"
+  );
+
+const ratingColor = (rating?: string | null) => {
+  if (/^AAA|AA$/i.test(rating ?? "")) return "success.main";
+  if (/^A$/i.test(rating ?? "")) return "warning.main";
+  if (/^BBB$/i.test(rating ?? "")) return "warning.dark";
+  return "error.main";
+};
 
 const getLatestCompletedRun = (runs: ReportRun[]): ReportRun | undefined => {
   const completed = runs.filter((r) => r.status === "completed");
@@ -64,6 +87,8 @@ const DashboardReport = () => {
   const { t } = useTranslation(["report", "common"]);
   const { reportId } = useParams<{ reportId: string }>();
   const navigate = useNavigate();
+  const morph = useMorph(routes.dashboard.reports.reportById(reportId ?? ""));
+  const linkState = useLocation().state as MorphLinkState | null;
   const {
     store: {
       state: {
@@ -231,8 +256,8 @@ const DashboardReport = () => {
 
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!reportId || !report) return;
-    handleUpdateReport(reportId, buildUpdatePayload());
+    if (!reportId || !report) return false;
+    return handleUpdateReport(reportId, buildUpdatePayload());
   };
 
   const handleRunReport = async () => {
@@ -252,7 +277,7 @@ const DashboardReport = () => {
   };
 
   return (
-    <Container maxWidth="lg">
+    <Container maxWidth="lg" style={morph("card")}>
       <Box
         sx={{
           display: "flex",
@@ -264,8 +289,18 @@ const DashboardReport = () => {
         }}
       >
         <Box>
-          <Typography variant="h4" component="h1" color="primary" gutterBottom>
-            {report?.name || t("report:fallbackTitle")}
+          <Typography
+            variant="h4"
+            component="h1"
+            color="primary"
+            gutterBottom
+            sx={{ width: "fit-content" }}
+            style={morph("title")}
+          >
+            {/* Until the report is loaded: the name the list passed along. */}
+            {(report?._id === reportId && report?.name) ||
+              linkState?.name ||
+              t("report:fallbackTitle")}
           </Typography>
           <Typography variant="body2" sx={{
             color: "text.secondary"
@@ -279,7 +314,7 @@ const DashboardReport = () => {
           </Typography>
         </Box>
         {reportId && (
-          <Button
+          <ActionButton
             variant="outlined"
             color="primary"
             startIcon={<Save />}
@@ -287,7 +322,7 @@ const DashboardReport = () => {
             disabled={!reportId || !report}
           >
             {t("report:save")}
-          </Button>
+          </ActionButton>
         )}
       </Box>
       {/* Report details — accordion, collapsed by default */}
@@ -519,6 +554,7 @@ const DashboardReport = () => {
                   agentConnectionStatus === "success" && (
                     <Alert
                       severity="success"
+                      icon={<CheckDraw size={22} />}
                       variant="outlined"
                       sx={{ maxWidth: 600, mb: 3 }}
                     >
@@ -682,6 +718,34 @@ const DashboardReport = () => {
           <Box sx={{ borderTop: 1, borderColor: "divider", pt: 2, mt: 1 }}>
             {latestRun ? (
               <>
+                {latestRun.compositeScore != null && (
+                  <Box
+                    sx={{
+                      display: "flex",
+                      flexDirection: "column",
+                      alignItems: "center",
+                      gap: 1,
+                      py: 2,
+                    }}
+                  >
+                    <ScoreGauge
+                      value={latestRun.compositeScore}
+                      max={5}
+                      label={t("report:composite")}
+                      format={(score) => score.toFixed(2)}
+                      size={136}
+                      thickness={10}
+                      color={ratingColor(latestRun.rating)}
+                    />
+                    <Typography
+                      variant="caption"
+                      aria-hidden
+                      sx={{ color: "text.secondary" }}
+                    >
+                      {t("report:composite")}
+                    </Typography>
+                  </Box>
+                )}
                 <Table size="small" sx={{ mb: 2 }}>
                   <TableBody>
                     {(latestRun.dimensionScores?.length
@@ -700,7 +764,11 @@ const DashboardReport = () => {
                         <TableRow key={row.dimensionId}>
                           <TableCell>{row.dimensionId}</TableCell>
                           <TableCell align="right">
-                            {row.score.toFixed(1)}
+                            <AnimatedNumber
+                              value={row.score}
+                              format={(score) => score.toFixed(1)}
+                              animateOnMount
+                            />
                           </TableCell>
                           <TableCell align="right">
                             {Math.round((row.weight || 0) * 100)}%
@@ -713,7 +781,7 @@ const DashboardReport = () => {
                         <strong>{t("report:composite")}</strong>
                       </TableCell>
                       <TableCell align="right">
-                        {latestRun.compositeScore?.toFixed(2) ?? "—"}
+                        {renderScore(latestRun.compositeScore)}
                       </TableCell>
                       <TableCell />
                     </TableRow>
@@ -730,28 +798,11 @@ const DashboardReport = () => {
                             py: 0.5,
                             borderRadius: 1,
                             border: 1,
-                            ...(/^AAA|AA$/i.test(latestRun.rating ?? "")
-                              ? {
-                                  color: "success.main",
-                                  borderColor: "success.main",
-                                }
-                              : /^A$/i.test(latestRun.rating ?? "")
-                                ? {
-                                    color: "warning.main",
-                                    borderColor: "warning.main",
-                                  }
-                                : /^BBB$/i.test(latestRun.rating ?? "")
-                                  ? {
-                                      color: "warning.dark",
-                                      borderColor: "warning.dark",
-                                    }
-                                  : {
-                                      color: "error.main",
-                                      borderColor: "error.main",
-                                    }),
+                            color: ratingColor(latestRun.rating),
+                            borderColor: ratingColor(latestRun.rating),
                           }}
                         >
-                          {latestRun.rating ?? "—"}
+                          <DecodeText text={latestRun.rating ?? "—"} stepMs={40} />
                         </Typography>
                       </TableCell>
                       <TableCell />
@@ -782,12 +833,10 @@ const DashboardReport = () => {
                     <TableRow>
                       <TableCell>{latestRun.modelName ?? "—"}</TableCell>
                       <TableCell>
-                        {latestRun.compositeScore?.toFixed(2) ?? "—"}
+                        {renderScore(latestRun.compositeScore)}
                       </TableCell>
                       <TableCell>
-                        {derivedSelfScore != null
-                          ? derivedSelfScore.toFixed(2)
-                          : "—"}
+                        {renderScore(derivedSelfScore)}
                       </TableCell>
                       <TableCell>
                         {latestRun.calibrationGap != null

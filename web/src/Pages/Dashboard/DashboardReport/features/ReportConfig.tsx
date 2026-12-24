@@ -1,3 +1,4 @@
+import { AnimatedNumber } from "@yasserzakywafaa/client-core/web/motion";
 import { Box, Divider, Paper, Typography } from "@mui/material";
 import {
   DimensionWeightsSection,
@@ -89,7 +90,7 @@ const ReportConfig = ({
             },
             { value: 8, label: t("configSections.turnsPerScenarioShort") },
             {
-              value: datapoints.toLocaleString(),
+              value: datapoints,
               label: t("configSections.datapoints"),
             },
           ].map((stat, index, arr) => (
@@ -113,7 +114,10 @@ const ReportConfig = ({
                   fontWeight: 600,
                 }}
               >
-                {stat.value}
+                <AnimatedNumber
+                  value={stat.value}
+                  format={(count) => count.toLocaleString()}
+                />
               </Typography>
               <Typography
                 variant="caption"

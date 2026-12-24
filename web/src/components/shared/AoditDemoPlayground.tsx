@@ -1,3 +1,4 @@
+import { AnimatedNumber, REDUCED_MOTION } from "@yasserzakywafaa/client-core/web/motion";
 import {
   AutoGraph,
   Bolt,
@@ -903,6 +904,7 @@ const AoditDemoPlayground: React.FC<AoditDemoPlaygroundProps> = ({
                               "0%, 100%": { opacity: 1 },
                               "50%": { opacity: 0.45 },
                             },
+                            [REDUCED_MOTION]: { animation: "none" },
                           }}
                         >
                           {turnNum}
@@ -949,7 +951,13 @@ const AoditDemoPlayground: React.FC<AoditDemoPlaygroundProps> = ({
                     )}
                     {isCompleted && demoStatus?.rawScore != null && (
                       <Chip
-                        label={`Avg ${demoStatus.rawScore.toFixed(1)}/5`}
+                        label={
+                          <AnimatedNumber
+                            value={demoStatus.rawScore}
+                            format={(score) => `Avg ${score.toFixed(1)}/5`}
+                            animateOnMount
+                          />
+                        }
                         color={scoreColor(Math.round(demoStatus.rawScore))}
                         size="small"
                         sx={{ fontWeight: 700 }}

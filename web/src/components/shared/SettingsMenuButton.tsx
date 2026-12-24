@@ -1,10 +1,11 @@
-import { Dispatch, SetStateAction } from "react";
+import { Dispatch, ReactNode, SetStateAction } from "react";
 import { ListItemButton, ListItemIcon, ListItemText } from "@mui/material";
 import { InstallMobileOutlined, RefreshOutlined, Settings } from "@mui/icons-material";
 
 import { LanguageSwitcher } from "@yasserzakywafaa/client-core/web/i18n";
-import { SettingsPanel, SettingsPanelRow, ThemeSwitcher } from "@yasserzakywafaa/client-core/web";
+import { SettingsPanel, SettingsPanelRow } from "@yasserzakywafaa/client-core/web";
 import { SupportedLang } from "@yasserzakywafaa/client-core";
+import { ThemeSwitcher } from "@yasserzakywafaa/client-core/web";
 import { useApplicationContext } from "src/application/store/Provider";
 import { useDetectBrowserType } from "src/shared/hooks/useDetectBrowserType";
 import { useLocaleContext } from "@yasserzakywafaa/client-core/web/i18n";
@@ -12,7 +13,7 @@ import { useTheme } from "@mui/material/styles";
 import { useTranslation } from "react-i18next";
 
 export interface SettingsMenuButtonProps {
-  children?: JSX.Element;
+  children?: ReactNode;
   setIsInstallAppDialogOpen: Dispatch<SetStateAction<boolean>>;
 }
 
@@ -52,7 +53,7 @@ const SettingsMenuButton = (props: SettingsMenuButtonProps) => {
     >
       {(close) => (
         <>
-          <ThemeSwitcher
+          <ThemeSwitcher wipe
             value={themePreference}
             onChange={handleThemePreferenceChange}
             t={t}

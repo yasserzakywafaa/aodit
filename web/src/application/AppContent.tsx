@@ -14,6 +14,7 @@ import Ga4ScrollDepth from "src/components/analytics/Ga4ScrollDepth";
 import { LANDING_PAGES } from "./shared/landingPages";
 import LoaderSpinner from "src/components/shared/Loader/LoaderSpinner";
 import { LoaderVariantEnum } from "src/shared/types/types";
+import { Notification } from "src/components/shared/Notification/Notification";
 import NotFoundPage from "../Pages/NotFound/NotFound";
 import ProtectedRoute from "./ProtectedRoute";
 import { ThemeProvider } from "@mui/material/styles";
@@ -171,6 +172,7 @@ const AppContent = () => {
       <CssBaseline />
       <Analytics {...GA4_OPTIONS} />
       {isDesktop && <CustomCursor />}
+      <Notification />
 
       {isWaitingForUser && <LoaderSpinner variant={LoaderVariantEnum.Dots} />}
 

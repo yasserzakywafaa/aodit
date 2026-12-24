@@ -1,3 +1,4 @@
+import { AnimatedNumber, DecodeText, REDUCED_MOTION } from "@yasserzakywafaa/client-core/web/motion";
 import {
   Box,
   Button,
@@ -174,13 +175,11 @@ const DashboardReportRun = () => {
   const datapoints = completedScenarios * 8;
   const avgScore =
     feedItems.length > 0
-      ? (
-          feedItems.reduce(
-            (sum, item) => sum + parseFloat(item.score || "0"),
-            0,
-          ) / feedItems.length
-        ).toFixed(2)
-      : "—";
+      ? feedItems.reduce(
+          (sum, item) => sum + parseFloat(item.score || "0"),
+          0,
+        ) / feedItems.length
+      : null;
 
   // Helper to get per-dimension progress (falls back to uniform estimate if not yet available)
   const getDimProgress = (dim: string) => {
@@ -332,7 +331,7 @@ const DashboardReportRun = () => {
 {t("report:run.completed", { completed: completedScenarios, total: displayTotal })}
             </Typography>
             <Typography variant="caption" color="primary">
-              {progress}%
+              <AnimatedNumber value={progress} format={(percent) => `${percent}%`} />
             </Typography>
           </Box>
         </Box>
@@ -369,7 +368,7 @@ const DashboardReportRun = () => {
                     {dim.toUpperCase()}
                   </Typography>
                   <Typography variant="caption" color="primary">
-                    {dDone}/{dTotal}
+                    <AnimatedNumber value={dDone} format={(done) => `${done}/${dTotal}`} />
                   </Typography>
                 </Box>
                 <Box
@@ -503,6 +502,7 @@ const DashboardReportRun = () => {
                     "50%": { opacity: 1 },
                   },
                   animation: "pulseBorder 1.5s ease infinite",
+                  [REDUCED_MOTION]: { animation: "none" },
                 }}
               >
                 <Box
@@ -516,6 +516,7 @@ const DashboardReportRun = () => {
                       "50%": { opacity: 0.3 },
                     },
                     animation: "dotPulse 1s ease infinite",
+                    [REDUCED_MOTION]: { animation: "none" },
                   }}
                 />
                 <Typography
@@ -540,9 +541,13 @@ const DashboardReportRun = () => {
             {[
               { val: runStatus === "running" ? 1 : 0, key: t("report:run.running") },
               { val: completedScenarios, key: t("report:run.complete") },
-              { val: avgScore, key: t("report:run.avgScore") },
-              { val: datapoints.toLocaleString(), key: t("report:run.datapoints") },
-            ].map(({ val, key }) => (
+              {
+                val: avgScore,
+                key: t("report:run.avgScore"),
+                format: (score: number) => score.toFixed(2),
+              },
+              { val: datapoints, key: t("report:run.datapoints") },
+            ].map(({ val, key, format }) => (
               <Box key={key} sx={{ textAlign: "center" }}>
                 <Typography
                   sx={{
@@ -551,7 +556,14 @@ const DashboardReportRun = () => {
                     lineHeight: 1,
                   }}
                 >
-                  {val}
+                  {val != null ? (
+                    <AnimatedNumber
+                      value={val}
+                      format={format ?? ((count) => count.toLocaleString())}
+                    />
+                  ) : (
+                    "—"
+                  )}
                 </Typography>
                 <Typography variant="caption" sx={{
                   color: "text.primary"
@@ -641,6 +653,7 @@ const DashboardReportRun = () => {
                     to: { opacity: 1, transform: "translateY(0)" },
                   },
                   animation: "fadeIn 0.3s ease",
+                  [REDUCED_MOTION]: { animation: "none" },
                 }),
               }}
             >
@@ -726,6 +739,7 @@ const DashboardReportRun = () => {
                           to: { opacity: 1 },
                         },
                         animation: "turnDot 0.8s ease infinite alternate",
+                        [REDUCED_MOTION]: { animation: "none" },
                       }
                     : {}),
                 }}
@@ -738,7 +752,7 @@ const DashboardReportRun = () => {
           }}>
 {t("report:run.turn")}{" "}
             <Box component="span" sx={{ color: "primary.main" }}>
-              {currentTurnName}
+              <DecodeText text={currentTurnName} />
             </Box>
           </Typography>
           {/* Right side: scenario info or back button */}

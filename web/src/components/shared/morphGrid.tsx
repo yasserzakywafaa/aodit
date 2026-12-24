@@ -25,8 +25,11 @@ export const createMorphRow = (getPath: (id: string) => string) => {
   return MorphRow;
 };
 
-/** The name in a list's first column: a real link, whose text becomes the page's title. */
-export const MorphNameLink = ({ to, name }: { to: string; name: string }) => {
+/**
+ * The name in a list's first column: a real link, whose text becomes the page's title.
+ * Pass the cell's `tabIndex`, so Tab goes through the grid as one stop.
+ */
+export const MorphNameLink = ({ to, name, tabIndex }: { to: string; name: string; tabIndex: 0 | -1 }) => {
   const morph = useMorph(to);
   const morphNavigate = useMorphNavigate();
 
@@ -42,6 +45,7 @@ export const MorphNameLink = ({ to, name }: { to: string; name: string }) => {
       component={Link}
       to={to}
       onClick={handleClick}
+      tabIndex={tabIndex}
       variant="body2"
       underline="hover"
       color="text.primary"

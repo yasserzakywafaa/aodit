@@ -79,7 +79,7 @@ export const getDashboardAgentsDataGridConfig = (
                 height: "100%",
               }}
             >
-              <MorphNameLink to={routes.dashboard.agents.agentById(agentId)} name={agent.name} />
+              <MorphNameLink to={routes.dashboard.agents.agentById(agentId)} name={agent.name} tabIndex={params.tabIndex} />
               <Typography
                 variant="caption"
                 sx={{

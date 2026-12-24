@@ -79,7 +79,7 @@ export const getDashboardReportsDataGridConfig = (
                 height: "100%",
               }}
             >
-              <MorphNameLink to={routes.dashboard.reports.reportById(reportId)} name={report.name} />
+              <MorphNameLink to={routes.dashboard.reports.reportById(reportId)} name={report.name} tabIndex={params.tabIndex} />
               <Typography
                 variant="caption"
                 sx={{

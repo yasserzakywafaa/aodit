@@ -8,6 +8,7 @@ import APP_CONSTANTS from "src/application/shared/app_constants";
 import { Agent } from "src/shared/types/agent";
 import { DashboardAgentStore } from "./store";
 import END_POINTS from "src/application/shared/endpoints";
+import { useRef } from "react";
 
 export interface DashboardAgentManager {
   setUp: (agentId: string) => Promise<void>;
@@ -22,7 +23,15 @@ export interface DashboardAgentManager {
 export const useDashboardAgentManager = (
   store: DashboardAgentStore,
 ): DashboardAgentManager => {
+  /** The agent on screen. The store outlives the page, so answers for another agent are dropped. */
+  const currentId = useRef("");
+
   const setUp = async (agentId: string): Promise<void> => {
+    currentId.current = agentId;
+    if (store.state.agent?._id !== agentId) {
+      store.setAgent(undefined);
+      store.setAgentReports([]);
+    }
     store.setIsFetching(false);
 
     try {
@@ -44,6 +53,7 @@ export const useDashboardAgentManager = (
         { params: { agentId } },
       );
 
+      if (currentId.current !== agentId) return;
       store.setAgent(response.data);
     } catch (error) {
       console.error("❌ Failed to get agent by id:", error);
@@ -53,7 +63,7 @@ export const useDashboardAgentManager = (
           type: ToastTypes.Error,
         });
       }
-      store.setAgent(undefined);
+      if (currentId.current === agentId) store.setAgent(undefined);
     } finally {
       store.setIsFetching(false);
     }
@@ -81,7 +91,7 @@ export const useDashboardAgentManager = (
           status: data.status,
         },
       );
-      store.setAgent(response.data);
+      if (currentId.current === agentId) store.setAgent(response.data);
       Notify({
         content: "Agent updated.",
         type: ToastTypes.Success,
@@ -109,10 +119,10 @@ export const useDashboardAgentManager = (
         { params: { page: 1, limit: 50 } },
       );
       const results = (response.data as any).results ?? response.data;
-      store.setAgentReports(Array.isArray(results) ? results : []);
+      if (currentId.current === agentId) store.setAgentReports(Array.isArray(results) ? results : []);
     } catch (error) {
       console.error("❌ Failed to get agent reports:", error);
-      store.setAgentReports([]);
+      if (currentId.current === agentId) store.setAgentReports([]);
     }
   };
 
